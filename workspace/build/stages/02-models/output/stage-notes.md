@@ -1,5 +1,5 @@
 # Build 02: Models and Admin
-Status: awaiting review
+Status: approved
 Date: 2026-12-08
 
 ## What changed
