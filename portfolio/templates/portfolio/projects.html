@@ -1,0 +1,13 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Projects | {{ block.super }}{% endblock title %}
+
+{% block page_header %}
+  {% include 'portfolio/page_header.html' with title="Projects" subtitle="Everything I built in my AI course, with the problem each one solves." %}
+{% endblock page_header %}
+
+{% block content %}
+  <div class="container py-5">
+    <p>Coming in stage 04.</p>
+  </div>
+{% endblock content %}

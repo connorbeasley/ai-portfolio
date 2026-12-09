@@ -1,0 +1,13 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}About me | {{ block.super }}{% endblock title %}
+
+{% block page_header %}
+  {% include 'portfolio/page_header.html' with title="About me" subtitle="Triple BBA in Finance, Management Information Systems, and International Business, Baylor University, May 2027" %}
+{% endblock page_header %}
+
+{% block content %}
+  <div class="container py-5">
+    <p>Coming in stage 05.</p>
+  </div>
+{% endblock content %}

@@ -1,1 +1,268 @@
-/* Site styles. Design tokens and components are added in build stage 03. */
+/* Site styles. Values come from workspace/_config/design-system.md.
+   Every color is a token on :root; nothing below uses a raw hex value. */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  /* Dark shell */
+  --ink: #0B1220;
+  --ink-raised: #111A2E;
+  --on-ink: #E6EDF7;
+  --on-ink-muted: #94A3B8;
+  --glow: #22D3EE;
+
+  /* Light reading areas */
+  --paper: #FFFFFF;
+  --paper-alt: #F5F7FB;
+  --line: #E3E8F0;
+  --text: #1F2937;
+  --text-muted: #5B6475;
+  --accent: #0E7490;
+  --chip-bg: #EEF2F7;
+
+  /* Fonts */
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ---------- 2. Base and typography ---------- */
+body {
+  /* Flex column keeps the footer at the bottom on short pages. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+main {
+  flex: 1;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+}
+
+h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.text-small {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.text-muted-light {
+  color: var(--text-muted);
+}
+
+/* Long text stays about 70 characters wide so it's easy to read. */
+.readable {
+  max-width: 70ch;
+}
+
+/* Tool chips and category labels. */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ---------- 3. Links and focus ---------- */
+a {
+  color: var(--accent);
+}
+
+/* Visible focus ring on every link and button: accent on light areas... */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ...and glow on dark areas. */
+.on-ink a:focus-visible,
+.on-ink button:focus-visible,
+.on-ink .btn:focus-visible {
+  outline-color: var(--glow);
+}
+
+/* Skip link, shown only when focused with the keyboard. */
+.skip-link:focus {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1100;
+  padding: 0.5rem 1rem;
+  background: var(--glow);
+  color: var(--ink);
+  border-radius: 8px;
+}
+
+/* ---------- 4. Navbar ---------- */
+.site-nav {
+  background: var(--ink);
+}
+
+.site-nav .navbar-brand {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--on-ink);
+}
+
+.site-nav .nav-link {
+  color: var(--on-ink-muted);
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav .nav-link:hover {
+  color: var(--on-ink);
+}
+
+/* The current page: brighter text and a 2px glow underline. */
+.site-nav .nav-link.active {
+  color: var(--on-ink);
+  border-bottom-color: var(--glow);
+}
+
+/* ---------- 5. Page header band ---------- */
+.page-band {
+  background: var(--ink);
+  color: var(--on-ink);
+  padding: 3rem 0 2.5rem;
+}
+
+.page-band h1 {
+  margin-bottom: 0.5rem;
+}
+
+.page-band .subtitle {
+  color: var(--on-ink-muted);
+  margin-bottom: 0;
+}
+
+/* The short glow bar above every page title. */
+.glow-bar {
+  width: 48px;
+  height: 4px;
+  background: var(--glow);
+  border-radius: 2px;
+  margin-bottom: 1rem;
+}
+
+/* ---------- 6. Buttons ---------- */
+.btn {
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* Primary button on light backgrounds. */
+.btn-primary {
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-color: var(--paper);
+  --bs-btn-hover-bg: var(--accent);
+  --bs-btn-hover-border-color: var(--accent);
+  --bs-btn-hover-color: var(--paper);
+  --bs-btn-active-bg: var(--accent);
+  --bs-btn-active-border-color: var(--accent);
+  --bs-btn-active-color: var(--paper);
+}
+
+/* Primary button on dark backgrounds. */
+.btn-glow {
+  --bs-btn-bg: var(--glow);
+  --bs-btn-border-color: var(--glow);
+  --bs-btn-color: var(--ink);
+  --bs-btn-hover-bg: var(--glow);
+  --bs-btn-hover-border-color: var(--glow);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-active-bg: var(--glow);
+  --bs-btn-active-border-color: var(--glow);
+  --bs-btn-active-color: var(--ink);
+}
+
+.btn-primary:hover,
+.btn-glow:hover {
+  opacity: 0.9;
+}
+
+/* Outline button: 1px border in the current text color, no fill. */
+.btn-outline {
+  --bs-btn-color: currentColor;
+  --bs-btn-border-color: currentColor;
+  --bs-btn-hover-color: currentColor;
+  --bs-btn-hover-border-color: currentColor;
+  --bs-btn-active-color: currentColor;
+  --bs-btn-active-border-color: currentColor;
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: var(--paper-alt);
+}
+
+.on-ink .btn-outline:hover {
+  background: var(--ink-raised);
+}
+
+/* On phones, buttons in the page body go full width. */
+@media (max-width: 575.98px) {
+  main .btn {
+    width: 100%;
+  }
+}
+
+/* ---------- 7. Footer ---------- */
+.site-footer {
+  background: var(--ink);
+  color: var(--on-ink-muted);
+  padding: 2.5rem 0;
+  font-size: 0.875rem;
+}
+
+.site-footer a {
+  color: var(--on-ink-muted);
+}
+
+.site-footer a:hover {
+  color: var(--on-ink);
+}
+
+.site-footer .footer-name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--on-ink);
+  font-size: 1rem;
+}
+
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}

@@ -1,6 +1,7 @@
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError
 from django.test import TestCase
+from django.urls import reverse
 
 from .models import Project, Screenshot, Skill
 
@@ -81,3 +82,22 @@ class SlugTests(TestCase):
         make_project(slug='same-slug')
         with self.assertRaises(IntegrityError):
             make_project(slug='same-slug')
+
+
+class LayoutTests(TestCase):
+    """Every nav link works, the current page is marked, and bad URLs get a 404."""
+
+    def test_every_nav_page_loads(self):
+        for name in ['index', 'projects', 'skills', 'resume', 'about', 'contact']:
+            response = self.client.get(reverse(f'portfolio:{name}'))
+            self.assertEqual(response.status_code, 200, name)
+
+    def test_current_page_is_marked(self):
+        response = self.client.get(reverse('portfolio:skills'))
+        # Only one link is marked, and it's the Skills link (\s+ allows any spacing).
+        self.assertContains(response, 'aria-current="page"', count=1)
+        self.assertRegex(response.content.decode(), r'aria-current="page"\s+href="/skills/"')
+
+    def test_bad_url_returns_404(self):
+        response = self.client.get('/nope/')
+        self.assertEqual(response.status_code, 404)

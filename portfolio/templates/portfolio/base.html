@@ -1,0 +1,114 @@
+{% load static %}
+{% load django_bootstrap5 %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Projects from my AI course: chatbots, agents, automations, machine learning, and the Django apps that tie them together.">
+  <title>{% block title %}Connor Beasley - AI Portfolio{% endblock title %}</title>
+
+  {# Fonts: Space Grotesk for headings, Inter for body text, JetBrains Mono for chips. #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap">
+
+  {% bootstrap_css %}
+  {# site.css comes after Bootstrap so my styles win. #}
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+
+  {% with current=request.resolver_match.url_name %}
+  <nav class="navbar navbar-expand-md site-nav on-ink" data-bs-theme="dark" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand" href="{% url 'portfolio:index' %}">Connor Beasley</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#navbarLinks" aria-controls="navbarLinks"
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarLinks">
+        <ul class="navbar-nav ms-auto">
+          {# Each link is marked active when its URL name matches the current page. #}
+          <li class="nav-item">
+            <a class="nav-link {% if current == 'projects' %}active{% endif %}"
+               {% if current == 'projects' %}aria-current="page"{% endif %}
+               href="{% url 'portfolio:projects' %}">Projects</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if current == 'skills' %}active{% endif %}"
+               {% if current == 'skills' %}aria-current="page"{% endif %}
+               href="{% url 'portfolio:skills' %}">Skills</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if current == 'resume' %}active{% endif %}"
+               {% if current == 'resume' %}aria-current="page"{% endif %}
+               href="{% url 'portfolio:resume' %}">Resume</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if current == 'about' %}active{% endif %}"
+               {% if current == 'about' %}aria-current="page"{% endif %}
+               href="{% url 'portfolio:about' %}">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link {% if current == 'contact' %}active{% endif %}"
+               {% if current == 'contact' %}aria-current="page"{% endif %}
+               href="{% url 'portfolio:contact' %}">Contact</a>
+          </li>
+          {# Stage 07: staff-only "Admin" link and "Log out" button go here. #}
+        </ul>
+      </div>
+    </div>
+  </nav>
+  {% endwith %}
+
+  <main id="main">
+    {% block page_header %}{% endblock page_header %}
+
+    {% if messages %}
+      <div class="container pt-4">
+        {% bootstrap_messages %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock content %}
+  </main>
+
+  <footer class="site-footer on-ink">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <p class="footer-name mb-0">Connor Beasley</p>
+        </div>
+        <div class="col-md-4">
+          <ul>
+            <li><a href="mailto:connor_beasley1@baylor.edu">connor_beasley1@baylor.edu</a></li>
+            <li>
+              <a href="https://www.linkedin.com/in/connor-beasley-680685291/" target="_blank" rel="noopener">
+                LinkedIn<span class="visually-hidden"> (opens in new tab)</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/connorbeasley" target="_blank" rel="noopener">
+                GitHub<span class="visually-hidden"> (opens in new tab)</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <p class="mb-1">Built with Django and Bootstrap</p>
+          <a href="https://github.com/connorbeasley/ai-portfolio" target="_blank" rel="noopener">
+            View this site's code<span class="visually-hidden"> (opens in new tab)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  {% bootstrap_javascript %}
+</body>
+</html>

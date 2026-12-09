@@ -1,0 +1,17 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}Page not found | {{ block.super }}{% endblock title %}
+
+{% block page_header %}
+  {% include 'portfolio/page_header.html' with title="Page not found" subtitle="Error 404" %}
+{% endblock page_header %}
+
+{% block content %}
+  <div class="container py-5">
+    <p>That page doesn't exist, but my projects do.</p>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-primary" href="{% url 'portfolio:index' %}">Back to home</a>
+      <a class="btn btn-outline" href="{% url 'portfolio:projects' %}">View projects</a>
+    </div>
+  </div>
+{% endblock content %}
