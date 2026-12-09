@@ -1,5 +1,5 @@
 # Build 03: Site Layout
-Status: awaiting review
+Status: approved
 Date: 2026-12-09
 
 ## What changed
