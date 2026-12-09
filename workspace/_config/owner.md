@@ -1,0 +1,70 @@
+# Owner
+
+Facts about me that appear on the site. This is the only place these facts live. Templates read them from here when a build stage writes page copy; never invent or "improve" them.
+
+Filled by `setup` on Dec 8, 2026, from my answers and my resume (`static/files/connor-beasley-resume.pdf`). Optional rows I left blank were removed.
+
+## Identity
+
+| Field | Value |
+|---|---|
+| Full name | Connor Beasley |
+| Site title | Connor Beasley - AI Portfolio |
+| Headline (one line under my name) | None. Decided Dec 8: leave the line out of the home hero and footer, use the "Degree and school" line as the About page subtitle, and use the home hero's one-sentence site description as the `<meta name="description">`. |
+| School | Baylor University |
+| Major / program | Triple major: Finance, Management Information Systems, and International Business (BBA) |
+| Graduation | May 2027 |
+
+## Links
+
+| Link | Value |
+|---|---|
+| Email | connor_beasley1@baylor.edu |
+| LinkedIn | https://www.linkedin.com/in/connor-beasley-680685291/ |
+| GitHub | https://github.com/connorbeasley |
+
+## About Me
+
+Facts only. Stage 05 turns these into page copy using `voice-rules.md`.
+
+- Who I am in one sentence: Baylor student triple majoring in Finance, Management Information Systems, and International Business, graduating May 2027. (from resume; I said "refer to my LinkedIn")
+- Why I took this AI course / what got me into AI: I wanted to expand my AI knowledge in a formal setting and learn how to apply it to my other interests in life as well as future professional endeavors.
+- What kind of work I want to do: Private equity or private credit, working on AI implementation.
+- Something outside school (sports, interests): Carolina Panthers football, lacrosse (captain and president of Baylor Men's Club Lacrosse), and backpacking.
+
+## Education
+
+| Item | Value |
+|---|---|
+| Degree and school | Triple BBA in Finance, Management Information Systems, and International Business, Baylor University, May 2027 |
+| Relevant coursework | Fundamentals of Valuation, Advanced Python, Database Management (SQL), Large-Cap Practicum, Private Capital Markets, AI: Principles and Applications |
+| Certifications | Microsoft Excel Certified, AI Fluency Certification (Anthropic) |
+| Honors / activities | Dean's Honor List, Hankamer Scholars Program, President and 3x Team Captain of Baylor Men's Club Lacrosse (from resume) |
+
+## Career Goal
+
+I want to work in private equity or private credit on AI implementation, and one day own my own firm.
+
+## Resume
+
+| Item | Value |
+|---|---|
+| PDF file name | `connor-beasley-resume.pdf` (in `static/files/`) |
+| Last updated | November 2026 |
+
+### Summary bullets for the resume page (copied from my resume)
+
+- Built 15+ Python tools with ChatGPT and Claude that automate career fair back-end operations, file generation, data cleaning, and document management for events with 150+ employers
+- Created and tested Copilot agents via prompt engineering and LLM evaluation for 15,000+ students
+- Led migration of financial reporting from Oracle to Sigma BI, writing SQL across 10+ data sets totaling 20+ billion rows and cutting refresh time by 33%
+- Conduct fundamental and industry research on communication services equities for a $20M student-run fund
+- Led Baylor Men's Club Lacrosse to its first Division 1 playoff win and managed a $40,000+ annual budget
+
+### Experience entries to show on the page
+
+| Title | Place | Dates | One line |
+|---|---|---|---|
+| Equity Analyst | Philip M. Dorr Alumni Large-Cap Investment Fund, Waco, TX | Sep 2026 to present | Research communication services equities for a $20M student-run fund |
+| Commercial Banking Intern | Frost Bank, Houston, TX | Jun 2026 to Jul 2026 | Spread financials, drafted credit memos, and assigned risk ratings on loans up to $10M |
+| Data Analyst Assistant | Baylor University Career Center, Waco, TX | Sep 2024 to present | Built 15+ Python tools with ChatGPT and Claude and tested Copilot agents for 15,000+ students |
+| Corporate Finance Intern | Powell Electrical Systems, Houston, TX | Jun 2025 to Aug 2025 | Built a product-line income statement for the CEO and CFO and led an Oracle to Sigma BI migration |
