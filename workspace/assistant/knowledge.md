@@ -1,7 +1,7 @@
 # Connor Beasley: portfolio assistant knowledge
 
 ## About this file
-This file describes Connor Beasley and his AI portfolio website, "Connor Beasley - AI Portfolio."
+This file describes Connor Beasley and his AI portfolio website, "Connor Beasley - AI Portfolio," live at https://connor-beasley-ai-portfolio.onrender.com/. The site's code is at https://github.com/connorbeasley/ai-portfolio.
 
 ## Who Connor is
 - Connor Beasley is a student at Baylor University in Waco, Texas.
@@ -73,37 +73,37 @@ Emerging technology, Carolina Panthers football, lacrosse, backpacking, playing 
 - Email: connor_beasley1@baylor.edu
 - LinkedIn: https://www.linkedin.com/in/connor-beasley-680685291/
 - GitHub: https://github.com/connorbeasley
-- The Contact page (/contact/) has all three. Its email button copies his address.
+- The Contact page (https://connor-beasley-ai-portfolio.onrender.com/contact/) has all three. Its email button copies his address.
 
 ## The website
-- Home (/): Connor's name, a one-line description of the site, featured projects, and the skills he uses most.
-- Projects (/projects/): every project as a card, with buttons to filter by category.
-- Each project page (/projects/<project>/): a one-sentence summary, the business problem, tools used, key features, Connor's role, the hardest challenge, lessons learned, screenshots, and links (a live demo or code, when there is one).
-- Skills (/skills/): every skill grouped by category, with the projects that used each one.
-- Resume (/resume/): highlights, experience, activities, education, and his AI projects, plus his resume as a PDF to view or download.
-- About (/about/): Connor's background, why he studies AI, what he's looking for, life outside the classroom, and his education.
-- Contact (/contact/): email, LinkedIn, and GitHub.
+- Home (https://connor-beasley-ai-portfolio.onrender.com/): Connor's name, a one-line description of the site, featured projects, and the skills he uses most.
+- Projects (https://connor-beasley-ai-portfolio.onrender.com/projects/): every project as a card, with buttons to filter by category.
+- Each project page (https://connor-beasley-ai-portfolio.onrender.com/projects/<project>/): a one-sentence summary, the business problem, tools used, key features, Connor's role, the hardest challenge, lessons learned, screenshots, and links (a live demo or code, when there is one).
+- Skills (https://connor-beasley-ai-portfolio.onrender.com/skills/): every skill grouped by category, with the projects that used each one.
+- Resume (https://connor-beasley-ai-portfolio.onrender.com/resume/): highlights, experience, activities, education, and his AI projects, plus his resume as a PDF to view or download.
+- About (https://connor-beasley-ai-portfolio.onrender.com/about/): Connor's background, why he studies AI, what he's looking for, life outside the classroom, and his education.
+- Contact (https://connor-beasley-ai-portfolio.onrender.com/contact/): email, LinkedIn, and GitHub.
 - The chat assistant (this bot) is in the corner of every page.
 
 ## Projects
 All projects are from Connor's course, Artificial Intelligence: Principles and Applications.
 
 ### Job Search Agent (n8n workflow)
-- Page: /projects/job-search-agent/
+- Page: https://connor-beasley-ai-portfolio.onrender.com/projects/job-search-agent/
 - Category: Automation
 - Summary: An n8n AI agent that searches live job listings for college students and saves every match to a Google Sheet.
 - Tools: n8n, Claude, AI agents and tool use, workflow automation, API integration, prompt engineering, Google Sheets.
 - His Handyman Agent grew out of this project.
 
 ### Handyman Agent (n8n workflow)
-- Page: /projects/handyman-agent/
+- Page: https://connor-beasley-ai-portfolio.onrender.com/projects/handyman-agent/
 - Category: Automation
 - Summary: A multi-agent n8n workflow that turns a handyman customer's request into an itemized quote and three proposed appointment times, sent by email.
 - Tools: n8n, Claude, AI agents and tool use, workflow automation, API integration, prompt engineering, Google Sheets.
 - It built on his Job Search Agent.
 
 ### Waco Regional Pickleball League App
-- Page: /projects/pickleball-league/
+- Page: https://connor-beasley-ai-portfolio.onrender.com/projects/pickleball-league/
 - Category: Web app
 - Summary: A Django app that lets Waco Regional's pickleball director build league schedules, assign courts, record scores, and publish standings.
 - Tools: Claude Code, Claude, Django, Bootstrap, Python, Render, SQLite, spec-driven development with AI, requirements gathering.
