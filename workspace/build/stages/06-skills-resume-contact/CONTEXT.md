@@ -29,7 +29,7 @@ Build the three remaining required pages. Skills is data-driven; Resume and Cont
 | Chips round trip | Clicking a tool chip on any project page lands on the right skill |
 | Resume file | The PDF downloads from `/static/files/<name>.pdf` locally and with DEBUG off after `collectstatic` |
 | Resume fallback | On a phone-width screen the page shows a download button even if the embedded PDF can't display |
-| Contact | Email link opens a mail app with the subject prefilled; every external link opens in a new tab |
+| Contact | "Copy email" copies the address and shows "Copied" (changed Dec 10 from a mailto link); every external link opens in a new tab |
 | Facts | Every resume and contact fact appears in `owner.md` |
 | Tests | Skills groups by category and hides unpublished projects; Resume and Contact return 200 |
 

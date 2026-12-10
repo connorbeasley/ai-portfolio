@@ -431,3 +431,54 @@ button:focus-visible,
     transform: none;
   }
 }
+
+/* ---------- 9. Skills, Resume, Contact (build 06) ---------- */
+
+/* Skill, contact, and resume side cards share the card look. */
+.skill-card,
+.contact-card,
+.resume-side {
+  padding: 1.25rem 1.5rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(11, 18, 32, 0.08);
+}
+
+/* Leave room above a skill card when a chip link jumps to it. */
+.skill-card {
+  scroll-margin-top: 1.5rem;
+}
+
+/* The skill a chip linked to (/skills/#django) gets an outline and a light background. CSS only. */
+.skill-card:target {
+  outline: 2px solid var(--accent);
+  background: var(--chip-bg);
+}
+
+.resume-side {
+  background: var(--paper-alt);
+}
+
+.resume-entry {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.resume-entry:last-child {
+  border-bottom: none;
+}
+
+/* The embedded resume PDF. */
+.resume-pdf {
+  width: 100%;
+  height: 900px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+/* Long addresses wrap instead of pushing the page sideways on phones. */
+.contact-value {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}

@@ -94,5 +94,5 @@ A project can override its category default. Any override must be dark enough fo
 - Never use color alone to show meaning; categories also show a text label.
 - Works at 375px wide: no sideways scrolling, cards stack to one column, navbar collapses, buttons go full width under `sm`.
 - External links open in a new tab with `rel="noopener"` and say so for screen readers (visually hidden "(opens in new tab)").
-- No custom JavaScript. The only scripts are Bootstrap's bundled JS (navbar toggle) and the Chatbase embed (site assistant, build 10).
+- No custom JavaScript, except the Contact page's copy-email script (approved Dec 10; announces "Email address copied" to screen readers). The only other scripts are Bootstrap's bundled JS (navbar toggle) and the Chatbase embed (site assistant, build 10).
 - The chat bubble must not block navigation or buttons at 375px wide.

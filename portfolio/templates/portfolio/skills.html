@@ -8,6 +8,30 @@
 
 {% block content %}
   <div class="container py-5">
-    <p>Coming in stage 06.</p>
+    {% for label, skills in groups %}
+      <section class="{% if not forloop.first %}mt-5{% endif %}">
+        <h2 class="mb-3">{{ label }}</h2>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+          {% for skill in skills %}
+            <div class="col">
+              {# The id lets project chips link straight here, like /skills/#django. #}
+              <article class="skill-card h-100" id="{{ skill.slug }}">
+                <h3 class="mb-1">{{ skill.name }}</h3>
+                {% if skill.note %}
+                  <p class="text-small text-muted-light mb-2">{{ skill.note }}</p>
+                {% endif %}
+                {% if skill.projects.all %}
+                  <p class="text-small mb-0">Used in:
+                    {% for project in skill.projects.all %}
+                      <a href="{% url 'portfolio:project' project.slug %}">{{ project.title }}</a>{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                  </p>
+                {% endif %}
+              </article>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
   </div>
 {% endblock content %}

@@ -206,3 +206,56 @@ class RealFixturesTests(TestCase):
         files = [str(fixtures / 'skills.json')] + sorted(str(p) for p in fixtures.glob('project-*.json'))
         call_command('loaddata', *files, verbosity=0)
         self.assertTrue(Project.objects.filter(is_published=True).exists())
+
+
+class SkillsResumeContactTests(TestCase):
+    """The Skills, Resume, and Contact pages (build 06)."""
+
+    def setUp(self):
+        self.framework = Skill.objects.create(name='Django', slug='django', category='framework', order=1)
+        self.ai_tool = Skill.objects.create(name='Chatbase', slug='chatbase', category='ai-tool', order=1,
+                                            note='Powers the chat assistant.')
+        self.concept = Skill.objects.create(name='Valuation', slug='valuation', category='concept', order=1)
+        self.live = make_project(title='Live Project', slug='live-project', order=1)
+        self.live.tools.set([self.framework])
+        self.draft = make_project(title='Draft Project', slug='draft-project', order=2, is_published=False)
+        self.draft.tools.set([self.framework])
+
+    def test_skill_groups_follow_fixed_order(self):
+        html = self.client.get(reverse('portfolio:skills')).content.decode()
+        positions = [html.index(f'>{label}</h2>') for label in ['AI tools', 'Frameworks and libraries', 'Concepts']]
+        self.assertEqual(positions, sorted(positions))
+
+    def test_empty_category_is_hidden(self):
+        response = self.client.get(reverse('portfolio:skills'))
+        # No language or platform skills were created in setUp.
+        self.assertNotContains(response, '>Languages</h2>')
+        self.assertNotContains(response, '>Platforms and dev tools</h2>')
+
+    def test_used_in_lists_published_projects_only(self):
+        response = self.client.get(reverse('portfolio:skills'))
+        self.assertContains(response, 'href="/projects/live-project/"')
+        self.assertNotContains(response, 'Draft Project')
+
+    def test_skill_cards_have_anchor_ids_and_notes(self):
+        response = self.client.get(reverse('portfolio:skills'))
+        self.assertContains(response, 'id="django"')
+        self.assertContains(response, 'Powers the chat assistant.')
+
+    def test_resume_has_pdf_download_and_published_projects(self):
+        response = self.client.get(reverse('portfolio:resume'))
+        self.assertEqual(response.status_code, 200)
+        self.assertRegex(response.content.decode(), r'href="/static/files/connor-beasley-resume\.pdf" download')
+        self.assertContains(response, 'Live Project')
+        self.assertNotContains(response, 'Draft Project')
+
+    def test_contact_links(self):
+        response = self.client.get(reverse('portfolio:contact'))
+        self.assertEqual(response.status_code, 200)
+        # The email button copies the address instead of opening a mail app.
+        self.assertContains(response, 'id="copy-email" data-email="connor_beasley1@baylor.edu"')
+        self.assertContains(response, 'navigator.clipboard.writeText')
+        self.assertContains(response, 'aria-live="polite"')
+        html = response.content.decode()
+        self.assertRegex(html, r'href="https://www\.linkedin\.com/in/connor-beasley-680685291/" target="_blank" rel="noopener"')
+        self.assertRegex(html, r'href="https://github\.com/connorbeasley" target="_blank" rel="noopener"')

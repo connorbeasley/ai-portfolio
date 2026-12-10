@@ -1,6 +1,7 @@
+from django.db.models import Prefetch
 from django.shortcuts import get_object_or_404, render
 
-from .models import Project
+from .models import Project, Skill
 
 
 def index(request):
@@ -57,15 +58,30 @@ def about(request):
 
 
 def skills(request):
-    """The skills page. A placeholder until build stage 06."""
-    return render(request, 'portfolio/skills.html')
+    """Show every skill, grouped by category, with the published projects that used it."""
+    published = Project.objects.filter(is_published=True).order_by('order')
+    # Load each skill's published projects in one extra query instead of one per skill.
+    skills = Skill.objects.prefetch_related(Prefetch('projects', queryset=published))
+
+    # Group into (category label, skills) in the fixed Skills page order, skipping empty categories.
+    labels = dict(Skill.CATEGORY_CHOICES)
+    groups = []
+    for category in Skill.CATEGORY_ORDER:
+        category_skills = [skill for skill in skills if skill.category == category]
+        if category_skills:
+            groups.append((labels[category], category_skills))
+
+    context = {'groups': groups}
+    return render(request, 'portfolio/skills.html', context)
 
 
 def resume(request):
-    """The resume page. A placeholder until build stage 06."""
-    return render(request, 'portfolio/resume.html')
+    """The resume page. Resume facts live in the template; projects come from the database."""
+    projects = Project.objects.filter(is_published=True).order_by('order')
+    context = {'projects': projects}
+    return render(request, 'portfolio/resume.html', context)
 
 
 def contact(request):
-    """The contact page. A placeholder until build stage 06."""
+    """The contact page: links only, no form."""
     return render(request, 'portfolio/contact.html')

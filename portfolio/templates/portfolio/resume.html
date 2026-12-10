@@ -1,4 +1,5 @@
 {% extends 'portfolio/base.html' %}
+{% load static %}
 
 {% block title %}Resume | {{ block.super }}{% endblock title %}
 
@@ -8,6 +9,87 @@
 
 {% block content %}
   <div class="container py-5">
-    <p>Coming in stage 06.</p>
+
+    <div class="d-flex flex-wrap gap-2 mb-5">
+      <a class="btn btn-primary" href="{% static 'files/connor-beasley-resume.pdf' %}" download>Download PDF</a>
+      <a class="btn btn-outline" href="{% url 'portfolio:projects' %}">View projects</a>
+    </div>
+
+    <div class="row g-5">
+      <div class="col-lg-8">
+        <section>
+          <h2>Highlights</h2>
+          <ul class="readable">
+            <li>Built 15+ Python tools with ChatGPT and Claude that automate career fair back-end operations, file generation, data cleaning, and document management for events with 150+ employers</li>
+            <li>Created and tested Copilot agents via prompt engineering and LLM evaluation for 15,000+ students</li>
+            <li>Led migration of financial reporting from Oracle to Sigma BI, writing SQL across 10+ data sets totaling 20+ billion rows and cutting refresh time by 33%</li>
+            <li>Conduct fundamental and industry research on communication services equities for a $20M student-run fund</li>
+            <li>Led Baylor Men's Club Lacrosse to its first Division 1 playoff win and managed a $40,000+ annual budget</li>
+          </ul>
+        </section>
+
+        <section class="mt-5">
+          <h2>Experience</h2>
+          <div class="resume-entry">
+            <h3 class="mb-0">Equity Analyst</h3>
+            <p class="text-small text-muted-light mb-1">Philip M. Dorr Alumni Large-Cap Investment Fund, Waco, TX &middot; Sep 2026 to present</p>
+            <p class="mb-0">Research communication services equities for a $20M student-run fund</p>
+          </div>
+          <div class="resume-entry">
+            <h3 class="mb-0">Commercial Banking Intern</h3>
+            <p class="text-small text-muted-light mb-1">Frost Bank, Houston, TX &middot; Jun 2026 to Jul 2026</p>
+            <p class="mb-0">Spread financials, drafted credit memos, and assigned risk ratings on loans up to $10M</p>
+          </div>
+          <div class="resume-entry">
+            <h3 class="mb-0">Data Analyst Assistant</h3>
+            <p class="text-small text-muted-light mb-1">Baylor University Career Center, Waco, TX &middot; Sep 2024 to present</p>
+            <p class="mb-0">Built 15+ Python tools with ChatGPT and Claude and tested Copilot agents for 15,000+ students</p>
+          </div>
+          <div class="resume-entry">
+            <h3 class="mb-0">Corporate Finance Intern</h3>
+            <p class="text-small text-muted-light mb-1">Powell Electrical Systems, Houston, TX &middot; Jun 2025 to Aug 2025</p>
+            <p class="mb-0">Built a product-line income statement for the CEO and CFO and led an Oracle to Sigma BI migration</p>
+          </div>
+        </section>
+
+        <section class="mt-5">
+          <h2>Education</h2>
+          <p class="mb-1"><strong>Triple BBA in Finance, Management Information Systems, and International Business, Baylor University, May 2027</strong></p>
+          <p class="mb-1">Honors and activities: Dean's Honor List, Hankamer Scholars Program, President and 3x Team Captain of Baylor Men's Club Lacrosse</p>
+          <p>Certifications: Microsoft Excel Certified, AI Fluency Certification (Anthropic)</p>
+          <h3 class="text-small mono-label category-label mb-2">Relevant coursework</h3>
+          <ul class="chip-list">
+            <li class="chip">Fundamentals of Valuation</li>
+            <li class="chip">Advanced Python</li>
+            <li class="chip">Database Management (SQL)</li>
+            <li class="chip">Large-Cap Practicum</li>
+            <li class="chip">Private Capital Markets</li>
+            <li class="chip">AI: Principles and Applications</li>
+          </ul>
+        </section>
+      </div>
+
+      {% if projects %}
+        <div class="col-lg-4">
+          <aside class="resume-side">
+            <h2>AI projects</h2>
+            <ul class="list-unstyled mb-0">
+              {% for project in projects %}
+                <li class="mb-2"><a href="{% url 'portfolio:project' project.slug %}">{{ project.title }}</a></li>
+              {% endfor %}
+            </ul>
+          </aside>
+        </div>
+      {% endif %}
+    </div>
+
+    {# The embedded PDF shows on tablets and up; phones use the Download PDF button above. #}
+    <section class="d-none d-md-block mt-5">
+      <h2 class="visually-hidden">Resume PDF</h2>
+      <object class="resume-pdf" data="{% static 'files/connor-beasley-resume.pdf' %}" type="application/pdf">
+        <p>Your browser can't show the PDF here. <a href="{% static 'files/connor-beasley-resume.pdf' %}" download>Download the resume PDF</a>.</p>
+      </object>
+    </section>
+
   </div>
 {% endblock content %}

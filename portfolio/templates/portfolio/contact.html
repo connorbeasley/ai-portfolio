@@ -8,6 +8,52 @@
 
 {% block content %}
   <div class="container py-5">
-    <p>Coming in stage 06.</p>
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+      <div class="col">
+        <article class="contact-card h-100">
+          <h2 class="mono-label category-label mb-1">Email</h2>
+          <p class="contact-value">connor_beasley1@baylor.edu</p>
+          <button type="button" class="btn btn-primary" id="copy-email" data-email="connor_beasley1@baylor.edu">Copy email</button>
+          {# Screen readers announce the change here, since the button text alone may not be read. #}
+          <span class="visually-hidden" id="copy-status" aria-live="polite"></span>
+        </article>
+      </div>
+      <div class="col">
+        <article class="contact-card h-100">
+          <h2 class="mono-label category-label mb-1">LinkedIn</h2>
+          <p class="contact-value">linkedin.com/in/connor-beasley-680685291</p>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/connor-beasley-680685291/" target="_blank" rel="noopener">Open LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
+        </article>
+      </div>
+      <div class="col">
+        <article class="contact-card h-100">
+          <h2 class="mono-label category-label mb-1">GitHub</h2>
+          <p class="contact-value">github.com/connorbeasley</p>
+          <a class="btn btn-outline" href="https://github.com/connorbeasley" target="_blank" rel="noopener">Open GitHub<span class="visually-hidden"> (opens in new tab)</span></a>
+        </article>
+      </div>
+    </div>
   </div>
+
+  {# The site's one custom script (approved Dec 10): copy my email address to the clipboard. #}
+  <script>
+    const copyButton = document.getElementById('copy-email');
+    const copyStatus = document.getElementById('copy-status');
+
+    copyButton.addEventListener('click', function () {
+      // Put the address from the button's data-email attribute on the clipboard.
+      navigator.clipboard.writeText(copyButton.dataset.email).then(function () {
+        copyButton.textContent = 'Copied';
+        copyStatus.textContent = 'Email address copied';
+        // After 2 seconds, put the button back the way it was.
+        setTimeout(function () {
+          copyButton.textContent = 'Copy email';
+          copyStatus.textContent = '';
+        }, 2000);
+      }).catch(function () {
+        // Some browsers block clipboard access; the address is still shown above the button.
+        copyButton.textContent = 'Copy failed';
+      });
+    });
+  </script>
 {% endblock content %}

@@ -32,8 +32,8 @@ Resume facts are written into the template from `owner.md`. No Experience model:
 Header band: "Contact", subtitle "The fastest way to reach me is email."
 
 - A row of contact cards (2 columns desktop, 1 mobile), one per filled link in `owner.md` "Links": Email, LinkedIn, GitHub, Phone (only if filled), Other (only if filled).
-- Each card: label, the visible address or handle, and a button ("Send an email", "Open LinkedIn", "Open GitHub", "Call").
-- Email button: `mailto:<EMAIL>?subject=Portfolio%20inquiry`.
+- Each card: label, the visible address or handle, and a button ("Copy email", "Open LinkedIn", "Open GitHub", "Call").
+- Email button (changed Dec 10): copies the address to the clipboard with a short commented script, then reads "Copied" for 2 seconds; a visually hidden `aria-live` line tells screen readers. No mail app opens. (The footer keeps its plain mailto link.)
 - Phone button: `tel:` link.
-- Under the cards: one line, "Interviewing me? Every project page has a live demo or screenshots, so you can follow along." with a link to Projects.
+- Nothing under the cards (decided Dec 10).
 - No form. Contact is links only (decided Dec 8: a database form would lose messages when Render restarts).

@@ -44,7 +44,7 @@ Mirror the Pickleball settings that passed review:
 3. Public pages have no decorator. Staff-only pages: `@login_required`, then `raise Http404` if `not request.user.is_staff`.
 4. ModelForms for anything that saves a model.
 5. Every template extends `portfolio/base.html`. `{% load static %}` and `{% load django_bootstrap5 %}` where needed.
-6. No custom JavaScript. The only scripts on the site are Bootstrap's bundled JS and the Chatbase embed snippet (build 10), pasted exactly as Chatbase provides it. No custom template tags, signals, class-based views, REST APIs, or async code.
+6. No custom JavaScript, with one approved exception (Dec 10): a short commented script on the Contact page that copies my email address to the clipboard. The only other scripts are Bootstrap's bundled JS and the Chatbase embed snippet (build 10), pasted exactly as Chatbase provides it. No custom template tags, signals, class-based views, REST APIs, or async code.
 7. Inline `style` only for one thing: `style="--project-accent: {{ project.accent_color }}"` on a project's wrapper. Everything else goes in `site.css`.
 8. Logout is a small POST form with `{% csrf_token %}` (Django 5 requires POST).
 9. Keep functions short. One-line comment above anything that isn't obvious.
