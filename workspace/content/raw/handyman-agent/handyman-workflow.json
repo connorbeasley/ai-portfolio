@@ -1,0 +1,844 @@
+{
+  "updatedAt": "2026-10-18T22:52:03.918Z",
+  "createdAt": "2026-10-18T17:19:24.099Z",
+  "id": "OFGrysQgQ79FFTQy",
+  "name": "Handyman Workflow",
+  "description": null,
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "REDACTED",
+          "mode": "list",
+          "cachedResultName": "Handyman Services Requests Responses",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1608611146,
+          "mode": "list",
+          "cachedResultName": "Customer_Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED/edit#gid=1608611146"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "d9077d5b-4519-458b-abee-d2e120b79a29",
+      "name": "New Request",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "EJz363MITt54mkpS",
+          "name": "Google Sheets Trigger account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "REDACTED",
+          "mode": "list",
+          "cachedResultName": "Handyman Services Requests Responses",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 673885659,
+          "mode": "list",
+          "cachedResultName": "Service_Prices",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED/edit#gid=673885659"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "08f38607-deb9-47ea-ad28-f2009aeae698",
+      "name": "Get Service Prices",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "sIeB3JzmdAUqVk1V",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "dae9fe6e-f123-41b7-ab0f-f051c9af543b",
+      "name": "Combine Services Prices"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "81acc493-55ce-4c6b-b80a-737e0908f28c",
+              "leftValue": "={{ $json.output.needs_clarification }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "7fff1242-4a5d-4581-abba-394d9b97375d",
+      "name": "Needs Clarification?"
+    },
+    {
+      "parameters": {
+        "sendTo": "REDACTED_PERSONAL_EMAIL",
+        "subject": "=Clarification needed: {{ $('Intake Agent').first().json.output.customer_name }}",
+        "message": "=A request needs review.  Customer: {{ $('Intake Agent').first().json.output.customer_name }} Email: {{ $('Intake Agent').first().json.output.email }} Phone: {{ $('Intake Agent').first().json.output.phone }} Description: {{ $('Intake Agent').first().json.output.original_description }} Reason: {{ $('Intake Agent').first().json.output.clarification_reason }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1264,
+        -96
+      ],
+      "id": "a474d9f9-61bd-4bed-a658-519226316fac",
+      "name": "Email Owner Verification",
+      "webhookId": "0081b7b9-393a-4890-839d-f697d858fcbe",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Q4ke2hb10sUFyiHD",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Customer name: {{ $('New Request').first().json['Customer Name'] }}\nEmail: {{ $('New Request').first().json['Email Address'] }}\nPhone: {{ $('New Request').first().json['Phone Number'] }}\nAddress: {{ $('New Request').first().json['Service Address'] }}\nZIP: {{ $('New Request').first().json['ZIP Code'] }}\nDescription: {{ $('New Request').first().json['Description of Issue'] }}\nRequested date: {{ $('New Request').first().json['Requested Appointment Date'] }}\nPreferred time: {{ $('New Request').first().json['Preferred Appointment Time'] }}\nUrgency: {{ Object.entries($('New Request').first().json).find(([k]) => k.toLowerCase().startsWith('urgency'))?.[1] }}\n\nService catalog: {{ JSON.stringify($json.data) }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are the intake agent for a handyman company. Read the customer's description and choose the single best matching service from the provided catalog. Customers do not use catalog wording, so match on meaning. Only choose services where Active is Yes. Choose the main job the customer wants done. If they ask to replace or install something, choose the replacement or installation service, and treat removing the old item as part of that job. If they only describe a problem, choose the repair service when one exists. Never invent a service or a price. If the description is too vague, covers several unrelated jobs, or matches no active service, set needs_clarification to true, leave service_id and service_name empty, and explain in clarification_reason. Copy the customer's description unchanged into original_description. Dates from the form are MM/DD/YYYY; return requested_date as YYYY-MM-DD. Return only the required JSON. Return urgency as exactly one word: High, Medium, or Low, based on the customer's urgency value"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        672,
+        0
+      ],
+      "id": "8087d063-b658-4388-ab73-09aa18378c2b",
+      "name": "Intake Agent"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "REDACTED",
+          "mode": "list",
+          "cachedResultName": "Handyman Services Requests Responses",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1799852526,
+          "mode": "list",
+          "cachedResultName": "Travel_Fees",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED/edit#gid=1799852526"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1264,
+        96
+      ],
+      "id": "edd7ae58-2ed6-4244-8351-2f67d5f024c2",
+      "name": "Get Travel Fees",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "sIeB3JzmdAUqVk1V",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "REDACTED",
+          "mode": "list",
+          "cachedResultName": "Handyman Services Requests Responses",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1183130330,
+          "mode": "list",
+          "cachedResultName": "Urgency_Fees",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED/edit#gid=1183130330"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1488,
+        96
+      ],
+      "id": "592e4aec-9cab-411d-895f-206a7cefd999",
+      "name": "Get Urgency Fees",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "sIeB3JzmdAUqVk1V",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const num = v => Number(String(v).replace(/[$,]/g, ''));\nconst intake = $('Intake Agent').first().json.output;\nconst services = $('Get Service Prices').all().map(i => i.json);\nconst travelRows = $('Get Travel Fees').all().map(i => i.json);\nconst urgencyRows = $('Get Urgency Fees').all().map(i => i.json);\n\nconst service = services.find(s =>\n  String(s['Service ID']).trim() === intake.service_id &&\n  String(s['Active']).trim().toLowerCase() === 'yes');\n\n// Travel: read each row by position (first column = rule, last column = fee),\n// ignoring n8n's row_number field, so header names don't matter.\nconst travelClean = travelRows.map(r => {\n  const vals = Object.entries(r)\n    .filter(([k]) => k !== 'row_number')\n    .map(([k, v]) => v);\n  return { rule: String(vals[0] ?? ''), fee: vals[vals.length - 1] };\n});\n\nconst zip = String(intake.zip).replace(/\\D/g, '');\nconst travel =\n  travelClean.find(t => zip !== '' && t.rule.replace(/\\D/g, '') === zip) ||\n  travelClean.find(t => t.rule.toUpperCase().includes('DEFAULT'));\n\nconst intakeUrgency = String(intake.urgency).trim().toLowerCase();\nconst urgency = urgencyRows.find(u =>\n  intakeUrgency.startsWith(String(u['Urgency']).trim().toLowerCase()));\n\nif (!service || !travel || !urgency) {\n  throw new Error('Lookup failed - service found: ' + !!service +\n    ' - travel found: ' + !!travel + ' - urgency found: ' + !!urgency +\n    ' - travel rows seen: ' + JSON.stringify(travelClean));\n}\n\nconst base = num(service['Base Price']);\nconst travelFee = num(travel.fee);\nconst urgencyFee = num(urgency['Fee']);\n\nreturn [{ json: {\n  service_id: service['Service ID'],\n  service_name: service['Service Name'],\n  base_price: base,\n  travel_fee: travelFee,\n  urgency_level: urgency['Urgency'],\n  urgency_fee: urgencyFee,\n  total: base + travelFee + urgencyFee\n}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1712,
+        96
+      ],
+      "id": "3534fea1-a8b5-4b86-ab23-d8c5679d39e4",
+      "name": "Calculate Quote"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Service: {{ $('Calculate Quote').first().json.service_name }}\nBase price: {{ $('Calculate Quote').first().json.base_price }}\nTravel fee: {{ $('Calculate Quote').first().json.travel_fee }}\nUrgency level: {{ $('Calculate Quote').first().json.urgency_level }}\nUrgency fee: {{ $('Calculate Quote').first().json.urgency_fee }}\nTotal: {{ $('Calculate Quote').first().json.total }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are the pricing agent for a handyman company. You receive verified figures calculated from the company's price sheets. Never change, recalculate, or round any number. Return the figures exactly as given. Write breakdown_text as a short itemized list with the base price, travel fee, urgency fee, and total, one per line."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1936,
+        96
+      ],
+      "id": "798c69ff-1f97-4e27-b364-e89e016c8483",
+      "name": "Pricing Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-6",
+          "cachedResultName": "Claude Sonnet 4.6"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.5,
+      "position": [
+        1792,
+        304
+      ],
+      "id": "9932d3ba-15f2-4c3f-9349-2d6568d65f47",
+      "name": "Pricing Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "xulzWHRhsJ9iikhl",
+          "name": "Anthropic account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-sonnet-4-6",
+          "mode": "list",
+          "cachedResultName": "Claude Sonnet 4.6"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.5,
+      "position": [
+        544,
+        208
+      ],
+      "id": "f8aa2bd4-d13f-4d70-8dac-cae646edc6ca",
+      "name": "Intake Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "xulzWHRhsJ9iikhl",
+          "name": "Anthropic account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"service_category\": \"Faucet Replacement\",\n  \"base_price\": 120,\n  \"travel_fee\": 0,\n  \"urgency_fee\": 100,\n  \"total\": 220,\n  \"breakdown_text\": \"Base price (Faucet Replacement): $120\\nTravel fee: $0\\nUrgency fee (High): $100\\nTotal: $220\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        2112,
+        304
+      ],
+      "id": "df44218a-d4e3-4930-9c6b-a7347dd8f61c",
+      "name": "Pricing Parser"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"customer_name\": \"John Smith\",\n  \"email\": \"john@example.com\",\n  \"phone\": \"254-555-0100\",\n  \"address\": \"123 Main Street, Waco, TX 76706\",\n  \"zip\": \"76706\",\n  \"original_description\": \"My kitchen faucet is leaking badly.\",\n  \"service_id\": \"S001\",\n  \"service_name\": \"Faucet Replacement\",\n  \"requested_date\": \"2026-10-18\",\n  \"preferred_time\": \"Morning\",\n  \"urgency\": \"High\",\n  \"needs_clarification\": false,\n  \"clarification_reason\": \"\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        848,
+        208
+      ],
+      "id": "fecd502c-b5ed-4fdd-9468-083188798358",
+      "name": "Intake Parser"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Current date and time: {{ $now.toFormat(\"cccc, yyyy-MM-dd, h:mm a\") }} (Central Time)\nRequested date: {{ $('Intake Agent').first().json.output.requested_date }}\nPreferred time: {{ $('Intake Agent').first().json.output.preferred_time }}\nUrgency: {{ $('Intake Agent').first().json.output.urgency }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are the scheduling agent for a handyman company. Propose exactly three appointment slots. These are proposals, not bookings.\n\nTime windows: Morning starts at 8am and ends at 12pm. Afternoon starts at 12pm and ends at 5pm. Evening starts at 5pm and ends at 8pm.\n\nA slot is valid only if both of these are true:\n1. Its window starts at least 2 hours after the current date and time you are given.\n2. It fits the urgency window. High: the window starts within 24 hours of now. Medium: within 48 hours. Low: the date is 3 or 4 calendar days from today.\n\nHow to choose and order the slots:\n1. If the customer's requested date and preferred window is a valid slot, make it Option 1.\n2. Fill the remaining options with the valid slots closest in time to the requested slot, preferring the same day first. Order them by how close they are to the requested slot, not by date.\n3. If the requested slot is not valid, make Option 1 the valid slot closest to it, then continue the same way.\n4. Set conflict to true only if the requested date is in the past or outside the urgency window. Explain in conflict_note in the third person, in one or two sentences. Otherwise set conflict to false and leave conflict_note empty."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2416,
+        96
+      ],
+      "id": "e9e4dbfc-2277-4b72-b851-61a88c8ed551",
+      "name": "Scheduling Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-6",
+          "cachedResultName": "Claude Sonnet 4.6"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.5,
+      "position": [
+        2352,
+        304
+      ],
+      "id": "2561e137-4e77-453f-85e1-7748d8f9d01f",
+      "name": "Scheduling Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "xulzWHRhsJ9iikhl",
+          "name": "Anthropic account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"slots\": [\n    {\"date\": \"2026-10-18\", \"window\": \"Morning (8am to 12pm)\"},\n    {\"date\": \"2026-10-18\", \"window\": \"Afternoon (12pm to 5pm)\"},\n    {\"date\": \"2026-10-19\", \"window\": \"Morning (8am to 12pm)\"}\n  ],\n  \"conflict\": false,\n  \"conflict_note\": \"\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        2592,
+        304
+      ],
+      "id": "4e7fef52-cdd9-4fa6-942c-d3884cbedfc9",
+      "name": "Scheduling Parser"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "7556cca7-ac8f-4b3d-9c7e-cc02756b3fd4",
+              "leftValue": "={{ $json.output.conflict }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2784,
+        96
+      ],
+      "id": "dac848c7-f0ae-4749-92a9-225337f1d707",
+      "name": "Schedule Conflict?"
+    },
+    {
+      "parameters": {
+        "sendTo": "REDACTED_PERSONAL_EMAIL",
+        "subject": "=Schedule conflict: {{ $('Intake Agent').first().json.output.customer_name }}",
+        "message": "=Requested: {{ $('Intake Agent').first().json.output.requested_date }} {{ $('Intake Agent').first().json.output.preferred_time }} Urgency: {{ $('Intake Agent').first().json.output.urgency }} Note: {{ $('Scheduling Agent').first().json.output.conflict_note }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3008,
+        0
+      ],
+      "id": "48e8c9f3-2600-4798-84be-b26df814df56",
+      "name": "Email Owner Conflict",
+      "webhookId": "06c8456d-de4e-4026-82a9-c04a20c38c49",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Q4ke2hb10sUFyiHD",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Customer name: {{ $('Intake Agent').first().json.output.customer_name }}\nWhat the customer described: {{ $('Intake Agent').first().json.output.original_description }}\nService we identified: {{ $('Pricing Agent').first().json.output.service_category }}\nQuote breakdown:\n{{ $('Pricing Agent').first().json.output.breakdown_text }}\nBase: {{ $('Calculate Quote').first().json.base_price }}\nTravel: {{ $('Calculate Quote').first().json.travel_fee }}\nUrgency: {{ $('Calculate Quote').first().json.urgency_fee }}\nTotal: {{ $('Calculate Quote').first().json.total }}\nProposed times: {{ JSON.stringify($('Scheduling Agent').first().json.output.slots) }}\nScheduling note: {{ $('Scheduling Agent').first().json.output.conflict_note }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You write the customer email for a handyman company. Use only the information provided. Do not invent details, names, phone numbers, or promises. Do not name a company. Call the times \"proposed times.\" Never say a time is available or booked.\n\nWrite plain text only. Do not use asterisks, pound signs, or other markdown. Put every line of the email on its own line and leave a blank line between sections. The body must follow this layout exactly:\n\nHi [first name],\n\nThank you for reaching out. Based on your description, we understand you need [service name].\n\nQuote Breakdown:\nBase Price: $[base]\nTravel Fee: $[travel]\nUrgency Fee ([urgency level]): $[urgency fee]\nTotal: $[total]\n\nProposed Appointment Times (nothing is booked yet):\nOption 1: [date and window]\nOption 2: [date and window]\nOption 3: [date and window]\n\nPlease let us know which proposed time works best for you, or if you have any questions about the quote.\n\nWe look forward to hearing from you.\n\nThe Handyman Service Team\n\nIf there is a scheduling note, add one short, polite sentence about it right after the proposed times. In the body field, use real line breaks (newline characters), not the text \"\\n\"."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        3168,
+        256
+      ],
+      "id": "660b7d81-3fa7-4f02-b96a-b7f883e78339",
+      "name": "Communications Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-6",
+          "cachedResultName": "Claude Sonnet 4.6"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.5,
+      "position": [
+        3024,
+        464
+      ],
+      "id": "15bb8cef-f372-4d88-aada-92eff4451534",
+      "name": "Communications Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "xulzWHRhsJ9iikhl",
+          "name": "Anthropic account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"subject\": \"Your handyman quote and proposed appointment times\",\n  \"body\": \"Hi John,\\n\\nThanks for reaching out...\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        3344,
+        464
+      ],
+      "id": "65bf1092-ce6f-4ab1-a37f-a7ba5f69c3d7",
+      "name": "Communications Parser"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('New Request').first().json['Email Address'] }}",
+        "subject": "={{ $('Communications Agent').first().json.output.subject }}",
+        "message": "={{ $('Communications Agent').first().json.output.body.replace(/\\n/g, '<br>') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3536,
+        256
+      ],
+      "id": "70ce1609-c615-49c3-b5b6-216a271048a1",
+      "name": "Send Customer Email",
+      "webhookId": "845662ba-d84d-44fa-afc0-2d90a85bf1ad",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Q4ke2hb10sUFyiHD",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "New Request": {
+      "main": [
+        [
+          {
+            "node": "Get Service Prices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Service Prices": {
+      "main": [
+        [
+          {
+            "node": "Combine Services Prices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine Services Prices": {
+      "main": [
+        [
+          {
+            "node": "Intake Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs Clarification?": {
+      "main": [
+        [
+          {
+            "node": "Email Owner Verification",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Travel Fees",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Intake Agent": {
+      "main": [
+        [
+          {
+            "node": "Needs Clarification?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Travel Fees": {
+      "main": [
+        [
+          {
+            "node": "Get Urgency Fees",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Urgency Fees": {
+      "main": [
+        [
+          {
+            "node": "Calculate Quote",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Quote": {
+      "main": [
+        [
+          {
+            "node": "Pricing Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pricing Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Pricing Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Intake Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Intake Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pricing Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Pricing Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Intake Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Intake Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pricing Agent": {
+      "main": [
+        [
+          {
+            "node": "Scheduling Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scheduling Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Scheduling Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scheduling Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Scheduling Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scheduling Agent": {
+      "main": [
+        [
+          {
+            "node": "Schedule Conflict?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Conflict?": {
+      "main": [
+        [
+          {
+            "node": "Email Owner Conflict",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Communications Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Owner Conflict": {
+      "main": [
+        [
+          {
+            "node": "Communications Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Communications Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Communications Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Communications Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Communications Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Communications Agent": {
+      "main": [
+        [
+          {
+            "node": "Send Customer Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "staticData": {
+    "node:New Request": {
+      "documentId": "1clBTnTr2CLIVJDTOIAnVT0nxs4fsXOGK5Y8kktzmlhw",
+      "sheetId": 1608611146,
+      "lastIndexChecked": 20
+    }
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "pinData": {},
+  "versionId": "a1a6c919-43df-4c16-8669-aacc03420aac",
+  "activeVersionId": "a1a6c919-43df-4c16-8669-aacc03420aac",
+  "versionCounter": 184,
+  "triggerCount": 1,
+  "sourceWorkflowId": null,
+  "tags": [],
+  "shared": [
+    {
+      "updatedAt": "2026-10-18T17:19:24.103Z",
+      "createdAt": "2026-10-18T17:19:24.103Z",
+      "role": "workflow:owner",
+      "workflowId": "OFGrysQgQ79FFTQy",
+      "projectId": "gLZFujGueY39YW85",
+      "project": {
+        "updatedAt": "2026-10-01T19:04:55.799Z",
+        "createdAt": "2026-10-01T18:59:31.562Z",
+        "id": "gLZFujGueY39YW85",
+        "name": "Connor Beasley <connor_beasley1@baylor.edu>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "customTelemetryTags": [],
+        "creatorId": "1fb78497-008c-452d-9b37-99c47b8cbf16"
+      }
+    }
+  ],
+  "versionMetadata": {
+    "name": "Final Final Version VF",
+    "description": "Final"
+  }
+}

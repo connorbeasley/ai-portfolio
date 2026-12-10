@@ -1,0 +1,73 @@
+[
+  {
+    "model": "portfolio.project",
+    "pk": 8,
+    "fields": {
+      "title": "Handyman Agent (n8n workflow)",
+      "slug": "handyman-agent",
+      "order": 3,
+      "category": "automation",
+      "course_label": "Artificial Intelligence: Principles and Applications",
+      "summary": "A multi-agent n8n workflow that turns a handyman customer's request into an itemized quote and three proposed appointment times, sent by email.",
+      "business_problem": "A handyman company gets requests written in customers' own words, and someone has to turn each one into a service, a priced quote, and times that fit. Done by hand, that is the same work repeated for every request, with a chance of a math or scheduling mistake each time.\n\nIn this class exam scenario, four AI agents do those steps automatically, with prices pulled from a Google Sheet the owner can edit and the math done in code. When a request is unclear or a time doesn't work, the workflow emails the owner instead of guessing. The same approach fits any business that answers the same kind of request over and over.",
+      "tools": [
+        2,
+        5,
+        44,
+        43,
+        51,
+        40,
+        39
+      ],
+      "key_features": "A Google Form where customers describe the job in their own words\nFour Claude agents for intake, pricing, scheduling, and the customer email, each with one job\nMatches free-text requests to the service catalog and never invents a service or price\nQuote math done in code from Google Sheets prices, so changing a price changes the next quote\nThree proposed times that follow the urgency window, marked as not yet booked\nEmails the owner instead of guessing when a request is unclear or a time conflicts",
+      "role": "I built it solo as my mid-term exam. The assignment set the four agents, pricing kept in Google Sheets, and the quote math in a Code node, but left how the pieces connect up to us, and I worked that out using an AI plan that I orchestrated. I used Claude instead of the OpenAI models the examples assumed. AI helped me write the JavaScript that calculates the quote.",
+      "challenge": "The hardest part was grasping the scope of the requirements and making sure all the little pieces fit together. Compared with my Job Search Agent, Gmail access and multiple agents were new, and the whole workflow took more time to plan, build, and test. I also had to test each scenario to make sure it covered everything it was supposed to. I solved it through manual testing and by having AI run diagnostics with me.",
+      "lessons_learned": "I learned how to build a more advanced workflow that expands on my first n8n project, and I think it's a more realistic view of something a business could use, with room to expand even further. With this kind of software, taking your time matters, because you can't afford to make a mistake and fix it later down the line. Next time I would plan more before building.",
+      "image": "img/projects/handyman-agent/01-cover.png",
+      "image_alt": "Quote email from the Handyman workflow for a faucet repair: $75 base price, $0 travel fee, $100 high urgency fee, $175 total, and three proposed times on December 11, 2026",
+      "github_url": "",
+      "demo_url": "",
+      "demo_label": "Live demo",
+      "demo_note": "",
+      "related_project": 2,
+      "related_label": "How I got here",
+      "accent_color": "#B45309",
+      "featured": false,
+      "is_published": true,
+      "date_completed": "2026-10-01"
+    }
+  },
+  {
+    "model": "portfolio.screenshot",
+    "pk": 801,
+    "fields": {
+      "project": 8,
+      "image": "img/projects/handyman-agent/02-form.png",
+      "alt_text": "The Handyman Services Request Form in Google Forms, with required fields for customer name, email address, and phone number",
+      "caption": "Requests start here. Each form response lands as a new row in a Google Sheet, which starts the workflow.",
+      "order": 1
+    }
+  },
+  {
+    "model": "portfolio.screenshot",
+    "pk": 802,
+    "fields": {
+      "project": 8,
+      "image": "img/projects/handyman-agent/03-workflow.png",
+      "alt_text": "The Handyman workflow in n8n: a request moves through intake, pricing, scheduling, and communications agents to a Gmail step, with branches that email the owner",
+      "caption": "The full workflow. The two branches near the top email the owner when a request is unclear or a time conflicts.",
+      "order": 2
+    }
+  },
+  {
+    "model": "portfolio.screenshot",
+    "pk": 803,
+    "fields": {
+      "project": 8,
+      "image": "img/projects/handyman-agent/04-run.png",
+      "alt_text": "n8n executions view showing a Dec 10 run that succeeded in 32.4 seconds, with the Communications Agent's output for the faucet repair quote email",
+      "caption": "A successful run on Dec 10, 2026: from form response to sent email in about 32 seconds.",
+      "order": 3
+    }
+  }
+]
