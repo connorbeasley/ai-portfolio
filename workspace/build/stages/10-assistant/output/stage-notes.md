@@ -1,5 +1,5 @@
 # Build 10: Site assistant
-Status: awaiting review
+Status: approved
 Date: 2026-12-10
 
 ## What changed

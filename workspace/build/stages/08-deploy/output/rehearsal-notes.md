@@ -31,3 +31,17 @@ Result: PASS. Nothing was published.
 - Render settings from `render-setup.md`: build command as above, start command `bash start.sh`, `PYTHON_VERSION=3.12.10` (matches local).
 - Environment variables to enter in Render: `SECRET_KEY` (new random key), `PYTHON_VERSION`, `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_EMAIL`, `DJANGO_SUPERUSER_PASSWORD`.
 - Re-run this rehearsal after more projects load or after build 10.
+
+## Final re-run before publish (Dec 10, evening)
+Same steps, now with 3 projects (Job Search, Handyman, Pickleball), 32 skills, and the Chatbase bubble. Nothing was published; the dev database was restored afterward.
+
+| Check | Result |
+|---|---|
+| Fresh start | PASS: 43 objects loaded; 3 projects, 32 skills, 8 screenshots, 1 superuser; every nav page, login, and all 3 project pages return 200 |
+| No sample data | PASS: no "Sample Project" on any page |
+| Re-run safe | PASS: second run reloaded fixtures, skipped the existing superuser; counts unchanged |
+| Production mode | PASS: DEBUG off; WhiteNoise served site.css, a Handyman image, and the resume PDF with the right types |
+| Production 404 | PASS: styled "Page not found" |
+| Deploy check | PASS: only W004 and W008 |
+| No secrets | PASS: only the labeled local-development fallback key in settings.py (used only when DEBUG is on) |
+| Assistant | PASS: Chatbase script on every page, including login |
