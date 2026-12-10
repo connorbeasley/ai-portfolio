@@ -62,5 +62,5 @@ Use n8n to build a "no code" AI agent that helps search for jobs. The submission
 
 ## Gaps
 - [x] Google Sheet screenshot added Dec 10, then replaced with the version after I fixed the Description field.
-- [ ] The raw workflow JSON is the version from before the Description fix. Re-export if you want the repo copy current (non-blocking).
+- [x] Raw workflow JSON re-exported Dec 10 from the n8n Docker container (current version, after the Description fix; Sheet ID redacted).
 - [ ] Featured on the home page? (Pickleball is featured; up to two more.) Non-blocking.

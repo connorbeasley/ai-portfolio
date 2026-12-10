@@ -1,5 +1,11 @@
 {
+  "updatedAt": "2026-12-10T21:10:01.298Z",
+  "createdAt": "2026-10-06T19:58:20.316Z",
+  "id": "t1k1h8MiGktpRwKB",
   "name": "Job Search Agent",
+  "description": null,
+  "active": true,
+  "isArchived": false,
   "nodes": [
     {
       "parameters": {
@@ -155,17 +161,15 @@
         },
         "sheetName": {
           "__rl": true,
-          "value": "gid=0",
-          "mode": "list",
-          "cachedResultName": "Sheet1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED/edit#gid=0"
+          "value": "Sheet1",
+          "mode": "name"
         },
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "Job ID": "={{ $json.id }}",
-            "Title": "={{ $json.title }}",
             "Company": "={{ $json.company }}",
+            "Title": "={{ $json.title }}",
+            "Job ID": "={{ $json.id }}",
             "Location": "={{ $json.location }}",
             "Salary Min": "={{ $json.salary_min }}",
             "Salary Max": "={{ $json.salary_max }}",
@@ -275,8 +279,8 @@
       "name": "Append or update row in sheet",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "sIeB3JzmdAUqVk1V",
-          "name": "Google Sheets account"
+          "id": "p9SyZrfR1pb6SchK",
+          "name": "Google Sheets account 3"
         }
       }
     },
@@ -317,7 +321,6 @@
       }
     }
   ],
-  "pinData": {},
   "connections": {
     "When chat message received": {
       "main": [
@@ -424,18 +427,45 @@
       ]
     }
   },
-  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "9ba72f6f-bdfa-47f0-a17c-1db8890e7752",
+  "staticData": null,
   "meta": {
-    "templateCredsSetupCompleted": true,
-    "instanceId": "863dff46618efeca0bde06af10ebee079249e30b0e4901920d770c245666676a"
+    "templateCredsSetupCompleted": true
   },
   "nodeGroups": [],
-  "id": "t1k1h8MiGktpRwKB",
-  "tags": []
+  "pinData": {},
+  "versionId": "e282f8e7-ab49-4df6-8f97-b61b35b166b0",
+  "activeVersionId": "e282f8e7-ab49-4df6-8f97-b61b35b166b0",
+  "versionCounter": 191,
+  "triggerCount": 1,
+  "sourceWorkflowId": null,
+  "tags": [],
+  "shared": [
+    {
+      "updatedAt": "2026-10-06T19:58:20.330Z",
+      "createdAt": "2026-10-06T19:58:20.330Z",
+      "role": "workflow:owner",
+      "workflowId": "t1k1h8MiGktpRwKB",
+      "projectId": "gLZFujGueY39YW85",
+      "project": {
+        "updatedAt": "2026-10-01T19:04:55.799Z",
+        "createdAt": "2026-10-01T18:59:31.562Z",
+        "id": "gLZFujGueY39YW85",
+        "name": "Connor Beasley <connor_beasley1@baylor.edu>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "customTelemetryTags": [],
+        "creatorId": "1fb78497-008c-452d-9b37-99c47b8cbf16"
+      }
+    }
+  ],
+  "versionMetadata": {
+    "name": "VersionFinalFinalFinalFinalFinal",
+    "description": "The final one for real\n"
+  }
 }
