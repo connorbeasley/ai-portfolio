@@ -37,4 +37,4 @@ Date: 2026-12-10
 ## Open questions / TODOs
 - After each new project loads, rewrite the Projects section of knowledge.md, copy it to knowledge.txt, and re-upload in Chatbase.
 - After `build 08 publish`: add the live URL in front of every path, re-upload, and add the onrender.com domain in Chatbase if an allowlist is set.
-- Update the resume PDF with the AWS role, Hawk Investment Club, and the "Senior Data Analyst Assistant" title.
+- The resume PDF stays as is (Connor, Dec 10): the AWS role, Hawk Investment Club, and the "Senior Data Analyst Assistant" title appear on the site and in the assistant only.
