@@ -251,6 +251,11 @@ class SkillsResumeContactTests(TestCase):
         self.assertContains(response, 'Live Project')
         self.assertNotContains(response, 'Draft Project')
 
+    def test_resume_shows_campus_leader_and_investment_club(self):
+        response = self.client.get(reverse('portfolio:resume'))
+        self.assertContains(response, 'Student Builder Campus Leader')
+        self.assertContains(response, 'Hawk Investment Club')
+
     def test_contact_links(self):
         response = self.client.get(reverse('portfolio:contact'))
         self.assertEqual(response.status_code, 200)

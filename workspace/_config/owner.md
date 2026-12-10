@@ -81,3 +81,10 @@ My words (Dec 9, 2026), the main source for the About page and the site assistan
 | Commercial Banking Intern | Frost Bank, Houston, TX | Jun 2026 to Jul 2026 | Spread financials, drafted credit memos, and assigned risk ratings on loans up to $10M |
 | Senior Data Analyst Assistant (current title per me, Dec 10; the Nov 2026 PDF says "Data Analyst Assistant") | Baylor University Career Center, Waco, TX | Sep 2024 to present | Built 15+ Python tools with ChatGPT and Claude and tested Copilot agents for 15,000+ students |
 | Corporate Finance Intern | Powell Electrical Systems, Houston, TX | Jun 2025 to Aug 2025 | Built a product-line income statement for the CEO and CFO and led an Oracle to Sigma BI migration |
+| Student Builder Campus Leader (SBCL) (added Dec 10 per me; not on the Nov 2026 PDF yet) | AWS, through The TEAM, Waco, TX | Mar 2026 to Nov 2026 | Wrote articles and social media posts and spoke to campus groups and classes to promote the AWS program |
+
+SBCL detail (me, Dec 10): I wrote articles, published social media posts for awareness, interacted on campus with several groups such as fraternities, club sports, and did class announcements about the opportunity.
+
+### Activities not on the Nov 2026 PDF yet (me, Dec 10)
+
+- Hawk Investment Club, member since July 2026: a student investment club unaffiliated with Baylor, started by a friend. We research stocks and invest money together, managing over $40,000. No formal roles; every member has equal voting power.
