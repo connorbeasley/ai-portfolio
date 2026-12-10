@@ -87,4 +87,4 @@ SBCL detail (me, Dec 10): I wrote articles, published social media posts for awa
 
 ### Activities not on the Nov 2026 PDF yet (me, Dec 10)
 
-- Hawk Investment Club, member since July 2026: a student investment club unaffiliated with Baylor, started by a friend. We research stocks and invest money together, managing over $40,000. No formal roles; every member has equal voting power.
+- Hawk Investment Club, member since July 2026: a student investment club unaffiliated with Baylor, started by a friend. We research stocks and invest money together, managing over $30,000 (corrected Dec 10 from $40,000). No formal roles; every member has equal voting power.
