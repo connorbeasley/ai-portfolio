@@ -1,5 +1,5 @@
 # Build 08: Deploy (Part B, publish)
-Status: awaiting review
+Status: approved
 Date: 2026-12-10
 
 Live site: https://connor-beasley-ai-portfolio.onrender.com/
@@ -24,8 +24,8 @@ Repo: https://github.com/connorbeasley/ai-portfolio
 | Live pages | PASS: Home, Projects, Skills, Resume, About, Contact, login, and all 3 project pages return 200 |
 | Live static | PASS: site.css (text/css), a Handyman image (image/png), the resume PDF (application/pdf) |
 | Live 404 | PASS: `/nope/` returns 404 with the styled "Page not found" page |
-| Live login | PENDING: Connor logs in at /users/login/ with the Render superuser |
-| Live assistant | PASS (script): Chatbase script on every live page, including the 404. Connor confirms the bubble answers on the live site |
+| Live login | PASS: Connor logged in at /users/login/ with the Render superuser |
+| Live assistant | PASS: Chatbase script on every live page, including the 404; Connor confirmed the bubble answers on the live site |
 | README | PASS: live link, repo link, local run steps checked (the loaddata wildcard fails in PowerShell, so the note is needed) |
 
 ## Manual test steps
