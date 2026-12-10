@@ -255,6 +255,7 @@ class SkillsResumeContactTests(TestCase):
         response = self.client.get(reverse('portfolio:resume'))
         self.assertContains(response, 'Student Builder Campus Leader')
         self.assertContains(response, 'Hawk Investment Club')
+        self.assertContains(response, 'President and 3x Team Captain')
 
     def test_contact_links(self):
         response = self.client.get(reverse('portfolio:contact'))
