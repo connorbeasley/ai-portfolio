@@ -14,6 +14,9 @@ Filled by `setup` on Dec 8, 2026, from my answers and my resume (`static/files/c
 | School | Baylor University |
 | Major / program | Triple major: Finance, Management Information Systems, and International Business (BBA) |
 | Graduation | May 2027 |
+| Location | Waco, Texas (shown in the About page profile hero) |
+| Headshot | Coming: I'm adding a headshot plus 1 to 2 interest photos (for example lacrosse, backpacking) to `workspace/content/raw/_site/`. Build 05 copies them to `static/img/owner/`. |
+| About page hero contact lines | Email, LinkedIn, Location (no phone) |
 
 ## Links
 
@@ -29,7 +32,7 @@ Facts only. Stage 05 turns these into page copy using `voice-rules.md`.
 
 - Who I am in one sentence: Baylor student triple majoring in Finance, Management Information Systems, and International Business, graduating May 2027. (from resume; I said "refer to my LinkedIn")
 - Why I took this AI course / what got me into AI: I wanted to expand my AI knowledge in a formal setting and learn how to apply it to my other interests in life as well as future professional endeavors.
-- What kind of work I want to do: Private equity or private credit, working on AI implementation.
+- What kind of work I want to do: Private equity or private credit, working on AI implementation. Full detail in "Career Goal" below.
 - Something outside school (sports, interests): Carolina Panthers football, lacrosse (captain and president of Baylor Men's Club Lacrosse), and backpacking.
 
 ## Education
@@ -44,6 +47,11 @@ Facts only. Stage 05 turns these into page copy using `voice-rules.md`.
 ## Career Goal
 
 I want to work in private equity or private credit on AI implementation, and one day own my own firm.
+
+My words (Dec 9, 2026), the main source for the About page and the site assistant:
+- Private equity: a management-style role where I could help apply AI within portfolio companies, or work on the transactional side.
+- Private credit: I'm very interested in it after doing lending with Frost Bank during my summer internship, especially how it works with different types of structures, not just small companies.
+- I would also consider an AI consulting job, or a role in a related finance field (equity analysis, wealth management, asset management, and similar).
 
 ## Resume
 

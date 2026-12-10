@@ -22,7 +22,7 @@ Two parts. **Part A (`build 08 rehearsal`)** runs the exact production setup on 
 4. Re-run Part A one last time.
 5. Checkpoint: ask me to create the GitHub repo and the Render web service by hand (steps in `render-setup.md`). Don't type passwords or keys yourself; I enter them in Render.
 6. After I confirm the deploy finished, check the live site (or ask me to) against the Part B audit.
-7. Add the live URL and repo URL to the README and the footer, commit, push (Render redeploys).
+7. Add the live URL and repo URL to the README and the footer. Add the live URL to `workspace/assistant/knowledge.md` and remind me to re-upload it in Chatbase (and to add the live domain if the bot restricts domains). Commit, push (Render redeploys).
 8. Write `output/stage-notes.md`. Stop.
 
 ## Audit
@@ -40,6 +40,7 @@ Two parts. **Part A (`build 08 rehearsal`)** runs the exact production setup on 
 | B | Live static | CSS, project images, and the resume PDF load on the live site |
 | B | Live 404 | A bad URL shows the styled 404 page |
 | B | Live login | I can log in with the superuser from Render's environment variables |
+| B | Live assistant | The chat bubble opens on the live site and answers a question about me |
 | B | README | Live link, repo link, and local run steps are correct |
 
 ## Outputs

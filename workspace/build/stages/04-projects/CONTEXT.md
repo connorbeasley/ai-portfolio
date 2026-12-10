@@ -26,11 +26,11 @@ Build the Projects list and the project detail page. This is the core of the gra
 | Check | Pass condition |
 |---|---|
 | Section order | Detail page shows D1 to D10 in assignment order, with headings matching `projects-spec.md` |
-| No empty sections | A blank optional field (github, demo, related project) hides its element; required fields are never blank |
+| No empty sections | A blank optional field (github, demo, course_label) hides its element; required fields are never blank |
 | Published only | Unpublished projects don't appear in the list, and their detail URL returns 404 for visitors |
 | Filter | `?category=ml` shows only ML projects; an unknown category shows all projects with no error |
 | Chips | Each tool chip links to `/skills/#<skill-slug>` |
-| Accent | Card top border and detail header use the project's `accent_color`; deed-card style renders for `header_style = deed-card` |
+| Accent | Card top border and detail header use the project's `accent_color` |
 | Images | Every `<img>` has alt text and loads; a missing image file doesn't crash the page |
 | External links | GitHub/demo open in a new tab with `rel="noopener"` and screen-reader "(opens in new tab)" |
 | Mobile | Cards stack to one column at 375px; detail page has no sideways scroll |

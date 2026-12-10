@@ -10,7 +10,7 @@ Turn one project's intake file into the exact text for its detail page, plus int
 | Config | `../../../_config/voice-rules.md` | Full file | How every word must read |
 | Reference | `references/field-guide.md` | Full file | What each field must do, length, examples |
 | Reference | `references/draft-format.md` | Full file | Output template |
-| Registry | `../../project-registry.md` | This project's row | category, accent, header style, related project, featured |
+| Registry | `../../project-registry.md` | This project's row | category, accent, featured |
 
 ## Process
 

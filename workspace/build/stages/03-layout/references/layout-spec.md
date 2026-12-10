@@ -16,12 +16,13 @@ Page `<title>` format: `<Page name> | <Site title>` (Home uses just the site tit
 - Google Fonts link for the three families in the design system.
 - `{% bootstrap_css %}`, then `{% static 'css/site.css' %}` (site CSS after Bootstrap so it wins).
 - `{% bootstrap_javascript %}` at the end of `body`.
+- Added by later stages: the Bootstrap Icons stylesheet after Bootstrap's CSS (build 05), and the Chatbase embed snippet as the very last thing before `</body>` (build 10).
 
 ## Navbar
 
 - Skip link first in the body: "Skip to main content" (visually hidden until focused), jumps to `<main id="main">`.
 - Brand: my name, links to Home.
-- Links, in order: Projects, Skills, Resume, About, Contact. (Projects first: it's what interviewers want.)
+- Links, in order: Projects, Skills, Resume, About, Contact. (Projects first: it's what interviewers want.) Build 05 adds a small icon before each link, like my professor's example site.
 - Right side, only when a staff user is logged in: "Admin" link to `/admin/` and a "Log out" POST button (added in stage 07; leave a comment where it goes).
 - Active link: compare `request.resolver_match.url_name` to each link's name.
 

@@ -31,7 +31,8 @@ ai-portfolio/
 │   │   └── questionnaire.md       (one-time: fills owner.md)
 │   ├── build/                     (TRACK A: build the site once)
 │   │   ├── CONTEXT.md
-│   │   └── stages/01-setup ... 09-qa/   (CONTEXT.md, references/, output/)
+│   │   └── stages/01-setup ... 10-assistant/   (CONTEXT.md, references/, output/)
+│   ├── assistant/                 (site chat assistant: knowledge.md, bot-setup.md; made in build 10)
 │   └── content/                   (TRACK B: run once per project)
 │       ├── CONTEXT.md
 │       ├── project-registry.md    (slug, id, order, category per project)
@@ -43,7 +44,7 @@ ai-portfolio/
 
 ## Two tracks
 
-- **Build track** (`workspace/build/`): one-time. Stages 01 to 09 build the site. Code goes in the Django project. Each stage also writes `output/stage-notes.md`.
+- **Build track** (`workspace/build/`): one-time. Stages 01 to 10 build the site. Stage 10 (the Chatbase site assistant, P1) was added Dec 9 and runs out of number order: after the projects are loaded, before `build 08 rehearsal`. Code goes in the Django project. Each stage also writes `output/stage-notes.md`.
 - **Content track** (`workspace/content/`): repeatable. Each portfolio project runs intake, then draft, then load. The load stage writes a fixture file the site reads. Adding a new project later never requires code changes.
 
 ## Projects arrive over time
@@ -73,7 +74,7 @@ Not every project's files are available when the build starts. That's expected.
 Print it like:
 ```
 BUILD    01 DONE | 02 DONE | 03 PENDING | ...
-CONTENT  monopoly-assistant  intake DONE  draft PENDING  load PENDING
+CONTENT  pickleball-league  intake DONE  draft PENDING  load PENDING
 ```
 
 ## Routing
@@ -90,7 +91,7 @@ CONTENT  monopoly-assistant  intake DONE  draft PENDING  load PENDING
 2. **Load only what the stage's Inputs table lists.** Don't read other stages' references or outputs unless the table says to.
 3. **Docs over outputs.** Learn patterns from `_config/` and `references/`, never by copying another stage's output.
 4. **Finish a stage like this:** run its Audit table, write `output/stage-notes.md` (what changed, files touched, audit results, manual test steps), then stop. Don't start the next stage until I say so. I add `Status: approved` myself.
-5. **Commit once per stage.** Message format: `build 04: projects pages` or `content monopoly-assistant: load`.
+5. **Commit once per stage.** Message format: `build 04: projects pages` or `content pickleball-league: load`.
 6. **Never invent facts about my projects or me.** Project text comes only from content track outputs. If something is missing, leave a visible `TODO` and ask me.
 7. **My edits win.** If I edited an output file, use my version as-is.
 8. **Ask, don't guess.** If a spec is unclear or seems wrong, ask. Don't add features a spec doesn't ask for. Don't change code the current stage doesn't mention.
@@ -100,8 +101,9 @@ CONTENT  monopoly-assistant  intake DONE  draft PENDING  load PENDING
 
 | When | Build track | Content track |
 |---|---|---|
-| Dec 8 night | `setup`, build 01 to 03 | Intake + draft for monopoly-assistant, learning-log, pickleball-league |
-| Dec 9 | Build 04 to 06, then `build 08 rehearsal` (local only) | Intake + draft for n8n, AI Studio, LangChain, scikit-learn; load all |
-| Dec 10 | Build 07, 09 QA (local), then `build 08 publish` **by mid-afternoon**, then 09 live checks, submit | Final edits |
+| Dec 8 night | `setup`, build 01 to 03 | |
+| Dec 10 morning | Build 04 to 06 as projects load | Intake, draft, load for pickleball-league, n8n, AI Studio, LangChain, scikit-learn |
+| Dec 10 midday | Build 10 (site assistant, with every project loaded), build 07, then `build 08 rehearsal` (local only) | Final edits |
+| Dec 10 afternoon | `build 08 publish` **by mid-afternoon**, then 09 QA (local and live), submit | |
 
 The site goes on Render only once, when it's done. Before that, `build 08 rehearsal` runs the exact production setup locally (DEBUG off, collectstatic, fresh database from fixtures, gunicorn) so most Render problems show up early without publishing anything. Publish with hours to spare: a first Render deploy can take 10+ minutes, and any fix needs another full deploy.

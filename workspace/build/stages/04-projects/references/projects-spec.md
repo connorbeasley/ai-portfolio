@@ -17,13 +17,9 @@
 
 ## Project detail page
 
-Header band (style depends on `header_style`):
-- `standard`: category label, `<h1>` title (D1), `course_label` if set, summary (D2) as the lead line, `date_completed` as "Completed <Mon YYYY>" if set. Accent as the 6px bottom edge.
-- `deed-card`: same content inside the deed card described in the design system. The strip label reads "PROJECT DEED".
+Header band (one style for every project): category label, `<h1>` title (D1), `course_label` if set, summary (D2) as the lead line, `date_completed` as "Completed <Mon YYYY>" if set. Accent as the 6px bottom edge.
 
 Action row right under the header (only buttons whose URL is set): demo button (`demo_label`) as primary, "View code on GitHub" as outline. `demo_note` in small muted text under the buttons.
-
-If `related_project` is set: a callout right under the action row: `related_label` linking to that project.
 
 Body sections in this exact order, each an `<h2>` with the accent bar:
 

@@ -48,7 +48,6 @@ Registry id: <id>
 ## demo_url
 ## demo_label
 ## demo_note
-## related_label
 ## date_completed
 <YYYY-MM-DD, first of the month is fine>
 
@@ -61,4 +60,4 @@ Registry id: <id>
 ### Weak spots to be ready for
 ```
 
-Fields that come from the registry and are not repeated here: category, order, accent_color, header_style, featured, related_project.
+Fields that come from the registry and are not repeated here: category, order, accent_color, featured.

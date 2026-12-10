@@ -32,17 +32,11 @@ class Project(models.Model):
     """One portfolio project. Each field feeds one section of the detail page."""
 
     CATEGORY_CHOICES = [
-        ('chatbot', 'Chatbot'),
         ('automation', 'Automation'),
         ('agent', 'AI agent'),
         ('media', 'Generative media'),
         ('ml', 'Machine learning'),
         ('web', 'Web app'),
-    ]
-
-    HEADER_STYLE_CHOICES = [
-        ('standard', 'Standard'),
-        ('deed-card', 'Deed card'),
     ]
 
     title = models.CharField(max_length=100)
@@ -65,20 +59,12 @@ class Project(models.Model):
     demo_url = models.URLField(blank=True)
     demo_label = models.CharField(max_length=50, default='Live demo')
     demo_note = models.CharField(max_length=200, blank=True)
-    # Links Part 1 and Part 2 projects. related_name='+' means no reverse link is needed.
-    related_project = models.ForeignKey(
-        'self', null=True, blank=True, on_delete=models.SET_NULL, related_name='+'
-    )
-    related_label = models.CharField(max_length=100, blank=True)
     # Must be a 6-digit hex color like #6D28D9.
     accent_color = models.CharField(
         max_length=7,
         validators=[RegexValidator(
             r'^#[0-9A-Fa-f]{6}$', 'Enter a hex color like #6D28D9.'
         )],
-    )
-    header_style = models.CharField(
-        max_length=20, choices=HEADER_STYLE_CHOICES, default='standard'
     )
     featured = models.BooleanField(default=False)
     is_published = models.BooleanField(default=True)

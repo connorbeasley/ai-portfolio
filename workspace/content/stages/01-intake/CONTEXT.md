@@ -10,7 +10,7 @@ Collect every fact about one project into a single file: what's in the raw folde
 | Existing intake | `output/<slug>.md` | Full file, if it exists | Seeded or partial intake to finish, not restart |
 | Reference | `references/intake-checklist.md` | "Every project" and the section for this project's type | What to collect and ask |
 | Reference | `references/intake-format.md` | Full file | Output template |
-| Registry | `../../project-registry.md` | This project's row | id, category, related project |
+| Registry | `../../project-registry.md` | This project's row | id, category, featured |
 | Registry | `../../skills-registry.md` | Full table | Match tools to skill slugs |
 
 ## Process

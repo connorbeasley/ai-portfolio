@@ -1,6 +1,6 @@
 # Build Track
 
-Builds the Django site once, in order. Each stage is small enough to finish and test in one sitting.
+Builds the Django site once, in order. Each stage is small enough to finish and test in one sitting. Exception: stage 10 was added on Dec 9 and runs out of number order (after the projects are loaded, before `build 08 rehearsal`).
 
 ## Stages
 
@@ -15,6 +15,7 @@ Builds the Django site once, in order. Each stage is small enough to finish and 
 | `stages/07-auth/` | Login, logout, staff draft preview, edit form | 04 | Edit form only; keep login |
 | `stages/08-deploy/` | Part A: local production rehearsal. Part B: publish to Render | A: 04. B: everything else done | No |
 | `stages/09-qa/` | Requirement check, mobile/accessibility pass, demo script | All | No |
+| `stages/10-assistant/` | Chatbase site assistant (P1): knowledge file, bot setup guide, chat bubble on every page | 04 to 06, projects loaded | No (it is P1). Run before `build 08 rehearsal` so the rehearsal tests it |
 
 ## Every stage follows the same loop
 

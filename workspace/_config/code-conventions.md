@@ -12,6 +12,8 @@ How every line of Python and every template is written. I learned Django by buil
 | Static files on Render | `whitenoise` | Serves CSS and project images with DEBUG off |
 | Server | `gunicorn` | Same as my other Render apps |
 | Database | SQLite, rebuilt on every deploy from fixtures | Content lives in the repo; nothing can expire |
+| Icons | Bootstrap Icons, one pinned CDN stylesheet in `base.html` (added in build 05) | Pairs with Bootstrap; no JavaScript, no Python package |
+| Chat assistant (P1) | Chatbase embed snippet at the end of `base.html` (build 10) | Professor's requirement: an assistant bubble on every page |
 
 `requirements.txt` holds exactly: Django, django-bootstrap5, whitenoise, gunicorn (plus their dependencies from `pip freeze`). No other packages.
 
@@ -42,7 +44,7 @@ Mirror the Pickleball settings that passed review:
 3. Public pages have no decorator. Staff-only pages: `@login_required`, then `raise Http404` if `not request.user.is_staff`.
 4. ModelForms for anything that saves a model.
 5. Every template extends `portfolio/base.html`. `{% load static %}` and `{% load django_bootstrap5 %}` where needed.
-6. No custom JavaScript. No custom template tags, signals, class-based views, REST APIs, or async code.
+6. No custom JavaScript. The only scripts on the site are Bootstrap's bundled JS and the Chatbase embed snippet (build 10), pasted exactly as Chatbase provides it. No custom template tags, signals, class-based views, REST APIs, or async code.
 7. Inline `style` only for one thing: `style="--project-accent: {{ project.accent_color }}"` on a project's wrapper. Everything else goes in `site.css`.
 8. Logout is a small POST form with `{% csrf_token %}` (Django 5 requires POST).
 9. Keep functions short. One-line comment above anything that isn't obvious.

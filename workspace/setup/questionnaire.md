@@ -51,4 +51,4 @@ Read this when I type `setup`. Ask ALL questions below in one message so I can a
 2. Add Q8 skills to `content/skills-registry.md`.
 3. Search `_config/` for any `{{` left. If any remain, list them and ask.
 4. Show me the finished `owner.md` "Identity" and "Links" tables to confirm.
-5. Tell me: "Setup done. Next: `build 01`, or `content monopoly-assistant` to start project content."
+5. Tell me: "Setup done. Next: `build 01`, or `content pickleball-league` to start project content."

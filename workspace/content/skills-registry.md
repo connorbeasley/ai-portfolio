@@ -4,34 +4,34 @@ Every skill or tool that can appear on the site. `id` is the fixture primary key
 
 Categories: `ai-tool`, `framework`, `language`, `platform`, `concept` (labels in build 02 `models.md`).
 
-| id | slug | name | category | order | status | used by (slugs) |
-|---|---|---|---|---|---|---|
-| 1 | chatbase | Chatbase | ai-tool | 1 | confirmed | monopoly-assistant |
+| id | slug | name | category | order | status | used by (slugs) | note (shown on Skills page) |
+|---|---|---|---|---|---|---|---|
+| 1 | chatbase | Chatbase | ai-tool | 1 | confirmed | (site assistant, build 10) | Powers the chat assistant on every page of this site. |
 | 2 | n8n | n8n | ai-tool | 2 | confirmed | n8n-agents |
 | 3 | google-ai-studio | Google AI Studio | ai-tool | 3 | confirmed | ai-studio-media |
 | 4 | claude-code | Claude Code | ai-tool | 4 | confirmed | pickleball-league |
 | 5 | claude | Claude | ai-tool | 5 | confirmed | (setup: me) |
 | 6 | chatgpt | ChatGPT | ai-tool | 6 | confirmed | (setup: me) |
 | 7 | microsoft-copilot | Microsoft Copilot | ai-tool | 7 | confirmed | (setup: me) |
-| 10 | django | Django | framework | 1 | confirmed | learning-log, pickleball-league |
-| 11 | bootstrap | Bootstrap | framework | 2 | confirmed | learning-log, pickleball-league |
+| 10 | django | Django | framework | 1 | confirmed | pickleball-league |
+| 11 | bootstrap | Bootstrap | framework | 2 | confirmed | pickleball-league |
 | 12 | langchain | LangChain | framework | 3 | candidate | langchain-agent |
 | 13 | scikit-learn | scikit-learn | framework | 4 | candidate | ml-scikit-learn |
 | 14 | pandas | pandas | framework | 5 | candidate | ml-scikit-learn |
-| 20 | python | Python | language | 1 | confirmed | learning-log, pickleball-league |
-| 21 | html-css | HTML and CSS | language | 2 | confirmed | learning-log, pickleball-league |
+| 20 | python | Python | language | 1 | confirmed | pickleball-league |
+| 21 | html-css | HTML and CSS | language | 2 | confirmed | pickleball-league |
 | 22 | sql | SQL | language | 3 | confirmed | (setup: me) |
-| 30 | git-github | Git and GitHub | platform | 1 | confirmed | learning-log, pickleball-league |
-| 31 | render | Render | platform | 2 | confirmed | learning-log, pickleball-league |
-| 32 | sqlite | SQLite | platform | 3 | confirmed | learning-log, pickleball-league |
+| 30 | git-github | Git and GitHub | platform | 1 | confirmed | pickleball-league |
+| 31 | render | Render | platform | 2 | confirmed | pickleball-league |
+| 32 | sqlite | SQLite | platform | 3 | confirmed | pickleball-league |
 | 33 | vs-code | VS Code | platform | 4 | confirmed | pickleball-league |
 | 34 | jupyter | Jupyter / Colab notebooks | platform | 5 | candidate | ml-scikit-learn |
 | 35 | excel | Excel (financial modeling, VBA) | platform | 6 | confirmed | (setup: me) |
 | 36 | power-bi | Power BI | platform | 7 | confirmed | (setup: me) |
 | 37 | sigma-bi | Sigma BI | platform | 8 | confirmed | (setup: me) |
 | 38 | financial-data-platforms | Bloomberg, FactSet, Capital IQ, LSEG | platform | 9 | confirmed | (setup: me) |
-| 40 | prompt-engineering | Prompt engineering | concept | 1 | confirmed | monopoly-assistant |
-| 41 | knowledge-bases | Knowledge base design (RAG) | concept | 2 | confirmed | monopoly-assistant |
+| 40 | prompt-engineering | Prompt engineering | concept | 1 | confirmed | (site assistant, build 10) |
+| 41 | knowledge-bases | Knowledge base design (RAG) | concept | 2 | confirmed | (site assistant, build 10) |
 | 42 | spec-driven-development | Spec-driven development with AI | concept | 3 | confirmed | pickleball-league |
 | 43 | workflow-automation | Workflow automation | concept | 4 | candidate | n8n-agents |
 | 44 | ai-agents | AI agents and tool use | concept | 5 | confirmed | n8n-agents, langchain-agent (also on resume) |
@@ -48,3 +48,4 @@ Categories: `ai-tool`, `framework`, `language`, `platform`, `concept` (labels in
 - New skill: next free id in its category's range (1 to 9 AI tools, 10 to 19 frameworks, 20 to 29 languages, 30 to 39 platforms, 40 to 59 concepts).
 - `used by` is a planning note. The real link comes from each project fixture's `tools` list.
 - Skills I add during `setup` (Excel, SQL, etc.) get `confirmed` and an empty `used by`.
+- `note` is optional. Content 03-load copies it into `skills.json`; a blank note is `""`. Rows with no note cell have a blank note.

@@ -13,13 +13,6 @@ Ask only what the raw files and repo don't already answer. Ask everything in one
 8. Screenshots: what do you have, and can you capture the one that best proves it works?
 9. **In my words** (always ask): why would a business care; what was the hardest part; how you solved it; what you learned; what you'd do differently.
 
-## Chatbot (Chatbase)
-- Names of every knowledge source file, and where each came from.
-- Your custom instructions (paste or screenshot). Did they separate official rules from strategy opinions?
-- Conversation starters and welcome message, as published.
-- A question it answered well, a follow-up it handled, and a question it correctly said it didn't know (screenshot each).
-- Help page link. Plan type and remaining message credits.
-
 ## n8n agents
 - One page or two (see registry note)? Which agent is stronger?
 - What starts each workflow (trigger), and what's the final output?
@@ -50,7 +43,7 @@ Ask only what the raw files and repo don't already answer. Ask everything in one
 - Notebook or repo link; a chart (confusion matrix, feature importance, predictions vs actual).
 - What the numbers mean for a business decision.
 
-## Django apps (Learning Log, Pickleball)
+## Django app (Pickleball)
 - Repo link and live link (already known: see the seeded intake).
 - Which parts followed the course step by step, and which parts you designed yourself.
 - For Pickleball: how you used Claude Code (specs, CLAUDE.md, plan mode) and which logic you can explain line by line.

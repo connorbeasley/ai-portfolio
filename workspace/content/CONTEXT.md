@@ -16,7 +16,7 @@ Turns raw material about each project into a detail page, without touching code.
 
 | File | Holds |
 |---|---|
-| `project-registry.md` | One row per project: slug, fixed id, order, category, accent, header style, related project, required or extra |
+| `project-registry.md` | One row per project: slug, fixed id, order, category, accent, featured, required or extra |
 | `skills-registry.md` | One row per skill or tool: fixed id, slug, name, category, status |
 
 ## Raw folders

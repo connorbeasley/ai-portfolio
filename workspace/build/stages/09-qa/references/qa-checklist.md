@@ -8,7 +8,9 @@ Run every check twice: locally with DEBUG off (set `RENDER=1` and `SECRET_KEY=x`
 |---|---|
 | R1 to R7 | Each page loads from the navbar on desktop and mobile |
 | R8 | Models, views, templates used throughout; login works; staff-only pages are protected |
-| P1 to P6 | Each required project has a published detail page; P6 shows "Campus SkillSwap" in its `course_label` |
+| P1 | The Chatbase bubble appears on every page (desktop and phone) and passes the build 10 test questions |
+| P2 to P5 | Each required project has a published detail page |
+| P6 | The Pickleball page is published (Dec 10 decision: it covers the Django requirement; the Learning Log has no page) |
 | D1 to D10 | Open every project page; all ten items present in order; no TODO text visible |
 | M1, M2 | Project model with the suggested fields (mapping in build 02 `models.md`); Skill model exists |
 | X1 to X5 | Consistent header bands, cards, buttons on every page; every page reachable in 2 clicks from Home |
@@ -24,7 +26,8 @@ Run every check twice: locally with DEBUG off (set `RENDER=1` and `SECRET_KEY=x`
 | Images exist | For every `image` path in every fixture, the file exists under `static/` |
 | Alt text | No empty or "image"/"screenshot" alt text |
 | Links work | Every GitHub and demo URL opens (I check these by hand; list them for me) |
-| Demo health | Each live demo (Chatbase, n8n, etc.) works today and still has credits |
+| Demo health | Each live demo (n8n, etc.) works today and still has credits; the Chatbase site assistant has message credits left |
+| Assistant facts | Ask the bot 5 questions (job goals, an experience, a project, where the resume is, one off-topic question); every answer matches the site or says it doesn't know |
 
 ## Visual and accessibility checks
 
@@ -40,5 +43,5 @@ Run every check twice: locally with DEBUG off (set `RENDER=1` and `SECRET_KEY=x`
 
 1. Open the live site 5 minutes early to wake it up.
 2. Click through every project page once.
-3. Open each live demo once.
+3. Open each live demo once, and ask the site assistant one question.
 4. Have the GitHub repo open in a second tab.

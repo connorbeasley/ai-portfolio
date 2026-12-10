@@ -58,4 +58,4 @@ Django Project II: take the Learning Log framework and build a new site, a leagu
 - [ ] All "In my words" answers
 - [ ] Screenshots
 - [ ] README fixes (see build `09-qa/references/linked-repo-fixes.md`)
-- [ ] Course label: "Django Project, Part 2"
+- [ ] Course label: decide at intake (Dec 10: no Campus SkillSwap mention; the page stands on its own)

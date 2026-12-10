@@ -19,10 +19,10 @@ A clear, concise, professional college student. Confident about what I built, ho
 
 | Do | Don't |
 |---|---|
-| "I trained the bot on the official rules and four strategy video transcripts." | "The bot was trained on a comprehensive knowledge base to deliver robust answers." |
+| "I wrote 25 numbered specs and had Claude Code build them one at a time." | "I leveraged cutting-edge AI to build a comprehensive solution." |
 | "The schedule builder never puts a team in two games at once." | "The app seamlessly optimizes scheduling to empower directors." |
-| "Auto-generated captions made the transcripts messy, so answers were vague until I cleaned them." | "I faced many challenges but overcame them through perseverance." |
-| "Monopoly isn't a business, but a rules bot is the same thing a game company needs for support." | "This revolutionary chatbot transforms the board game industry." |
+| "Four courts were shared by every division, so the first schedule put one court in two games at once." | "I faced many challenges but overcame them through perseverance." |
+| "Any club or rec center running a league has the same problem: who plays where, and when." | "This revolutionary app transforms the world of sports." |
 
 ## Length and format
 

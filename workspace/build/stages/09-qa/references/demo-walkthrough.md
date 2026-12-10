@@ -8,6 +8,7 @@ Fill this into `output/demo-walkthrough.md`. Target: 5 to 7 minutes, then questi
 ## 1. Home (30 seconds)
 - Who I am in one sentence (from `owner.md` headline).
 - "Every project here has the business problem, my role, the hardest part, and what I learned."
+- Point out the chat bubble: "You can also ask my assistant anything about my experience or this site." Ask it one question live.
 
 ## 2. The project I lead with (2 minutes)
 - Project: <pick the strongest; default Pickleball or whichever I can explain best>
@@ -22,6 +23,7 @@ For each: project, problem, one thing to show, one lesson.
 ## 4. How I built this site (1 minute)
 - Django: Project and Skill models, function-based views, templates, login for drafts.
 - Content lives in fixtures in git, loaded on every deploy, because Render's free disk resets.
+- The assistant is a Chatbase bot embedded on every page. Its knowledge file is built from the same facts as the site, so the two never disagree.
 - Built with Claude Code using a staged workspace (this repo's `workspace/` folder): specs first, one stage at a time, tests each stage.
 
 ## 5. Likely questions (fill from each project's "Interview prep")

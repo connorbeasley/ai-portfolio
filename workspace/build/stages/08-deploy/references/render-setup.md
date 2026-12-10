@@ -56,10 +56,17 @@ Environment variables (entered in Render only, never committed):
 
 Don't set `DEBUG`. Render sets `RENDER` on its own, which turns debug off.
 
+## Chatbase after publishing (I do this)
+
+1. If the bot limits which websites can embed it, add the live `onrender.com` address in Chatbase.
+2. Re-upload `workspace/assistant/knowledge.md` after Claude adds the live URL, so the bot can give full links.
+3. Optional: add the live site as a Website source in Chatbase so it can read the pages directly.
+
 ## Free tier facts that matter for the interview
 
 - The service sleeps after about 15 minutes with no visitors. The first visit after that takes up to a minute. **Open the site 5 minutes before the interview.**
 - Anything changed on the live site (edit form, admin) disappears on the next restart. That's by design: git holds the real content.
+- The chat assistant uses Chatbase message credits. Check how many are left the morning of the interview.
 
 ## Troubleshooting
 

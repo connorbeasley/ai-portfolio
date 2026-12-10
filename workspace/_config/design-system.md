@@ -37,13 +37,21 @@ Load from Google Fonts in `base.html`: Space Grotesk (600, 700), Inter (400, 500
 
 Long text (project sections, about page) is capped at about 70 characters per line (`max-width: 70ch`).
 
+## Icons
+
+Bootstrap Icons (one pinned stylesheet link in `base.html`, added in build 05), used the way my professor's example site uses icons: before each nav link, before section headings on the About page, and before each contact line in the profile hero. Icons are decoration, so each gets `aria-hidden="true"` and always sits next to visible text. A more distinctive icon style may replace this later; keep icon use in templates simple so it's easy to swap.
+
+## Motion
+
+CSS only, subtle, 0.2 to 0.3s: cards lift slightly on hover (2px up, slightly stronger shadow), links and buttons fade. No scroll-triggered effects (those need JavaScript). Everything is turned off under `@media (prefers-reduced-motion: reduce)`.
+
 ## Spacing and Layout
 
 - Bootstrap 5 grid and `.container` (max 1140px).
 - Page sections: `py-5`. Gap between cards: `g-4`.
 - Corner radius: 12px for cards and panels, 999px for chips and pills, 8px for buttons.
 - Shadows: one soft shadow on cards (`0 1px 3px rgba(11,18,32,.08)`), slightly stronger on hover. No other shadows.
-- Every page except Home starts with a short dark **page header band** (title + one-line subtitle), then light content.
+- Every page except Home and About starts with a short dark **page header band** (title + one-line subtitle), then light content. About opens with the **profile hero** instead.
 
 ## Components
 
@@ -58,7 +66,10 @@ Long text (project sections, about page) is capped at about 70 characters per li
 | Primary button | `--accent` background, white text. On dark backgrounds use `--glow` background with `--ink` text. |
 | Outline button | 1px border in current text color, transparent background. |
 | Detail section | h2 with a small accent bar to its left, then the text. Sections separated by `--line` dividers. |
-| Callout | `--paper-alt` panel with a 4px left border in the project accent. Used for "Part 1 / Part 2" links and the demo fallback note. |
+| Callout | `--paper-alt` panel with a 4px left border in the project accent. Used for the demo fallback note. |
+| Profile hero (About page) | Modeled on my professor's Profile page. Dark (`--ink`), full width. Round headshot on the left (about 220px, 4px `--on-ink` border, soft shadow); on the right: name (h1), the degree line in `--on-ink-muted`, then contact lines (email, LinkedIn, location), each with an icon. Stacks and centers below `md`. Without a headshot file, a round "CB" initials badge (`--ink-raised` circle, `--glow` letters) takes its place. |
+| Bio card (About page) | White card, `--line` border, radius 12px, soft shadow. Optional square photo on the left (about 260px, `object-fit: cover`, radius 12px), then an h3 with an icon and one short paragraph. The photo moves above the text below `md`. Cards stack with `g-4` spacing. |
+| Chat bubble (site assistant) | Chatbase's own widget, bottom-right on every page. Its colors are set in Chatbase to match the site (`--ink` bubble, `--glow` or `--accent` highlights). Not styled from `site.css`. |
 
 ## Project Accents
 
@@ -66,7 +77,6 @@ Each project has an `accent_color` (from its fixture). It colors the card's top 
 
 | Category | Default accent | Contrast with white |
 |---|---|---|
-| Chatbot | `#6D28D9` violet | 7.1 |
 | Automation (n8n) | `#B45309` amber | 5.0 |
 | AI agent (LangChain) | `#047857` green | 5.5 |
 | Generative media | `#BE185D` pink | 6.0 |
@@ -75,9 +85,7 @@ Each project has an `accent_color` (from its fixture). It colors the card's top 
 
 A project can override its category default. Any override must be dark enough for white text (4.5:1 or better).
 
-**Header styles** (`header_style` field):
-- `standard`: dark band, title in `--on-ink`, accent as a 6px bottom edge.
-- `deed-card`: for the Monopoly project. A white card centered on the dark band, thin `--ink` border, with a solid accent strip across the top holding a small uppercase label ("TITLE DEED" style) in white, and the project title below in `--text`. Original styling only: no Monopoly logos, mascot, or official artwork anywhere.
+**Detail header:** dark band, title in `--on-ink`, accent as a 6px bottom edge. Every project uses this one style.
 
 ## Accessibility and Responsive Rules
 
@@ -86,4 +94,5 @@ A project can override its category default. Any override must be dark enough fo
 - Never use color alone to show meaning; categories also show a text label.
 - Works at 375px wide: no sideways scrolling, cards stack to one column, navbar collapses, buttons go full width under `sm`.
 - External links open in a new tab with `rel="noopener"` and say so for screen readers (visually hidden "(opens in new tab)").
-- No custom JavaScript. Bootstrap's bundled JS (for the navbar toggle) is the only script.
+- No custom JavaScript. The only scripts are Bootstrap's bundled JS (navbar toggle) and the Chatbase embed (site assistant, build 10).
+- The chat bubble must not block navigation or buttons at 375px wide.

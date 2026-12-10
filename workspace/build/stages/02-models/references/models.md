@@ -35,8 +35,8 @@ Canonical definitions. Content fixtures (`content/stages/03-load`) are written a
 | `title` | CharField(100) | D1 | |
 | `slug` | SlugField, unique | | URL: `/projects/<slug>/` |
 | `order` | PositiveIntegerField | | Display order on lists |
-| `category` | CharField(20), choices | | `chatbot` Chatbot, `automation` Automation, `agent` AI agent, `media` Generative media, `ml` Machine learning, `web` Web app |
-| `course_label` | CharField(120), blank | | Small line under the title, ties the page to the assignment. Example: "Django Project, Part 1 (Campus SkillSwap assignment)" |
+| `category` | CharField(20), choices | | `automation` Automation, `agent` AI agent, `media` Generative media, `ml` Machine learning, `web` Web app |
+| `course_label` | CharField(120), blank | | Small line under the title, ties the page to the assignment. Example: "Django Project II" |
 | `summary` | CharField(200) | D2 | One sentence |
 | `business_problem` | TextField | D3 | |
 | `tools` | ManyToManyField(Skill), related_name `projects` | D4 | |
@@ -44,16 +44,13 @@ Canonical definitions. Content fixtures (`content/stages/03-load`) are written a
 | `role` | TextField | D6 | |
 | `challenge` | TextField | D7 | |
 | `lessons_learned` | TextField | D8 | |
-| `image` | CharField(200) | D9 | Static path, example `img/projects/monopoly-assistant/cover.png` |
+| `image` | CharField(200) | D9 | Static path, example `img/projects/pickleball-league/01-cover.png` |
 | `image_alt` | CharField(200) | D9 | Required |
 | `github_url` | URLField, blank | D10 | |
 | `demo_url` | URLField, blank | D10 | |
 | `demo_label` | CharField(50), default "Live demo" | D10 | Button text |
-| `demo_note` | CharField(200), blank | D10 | Example: "Opens Chatbase in a new tab." |
-| `related_project` | ForeignKey('self'), null, blank, SET_NULL, related_name `+` | | For Part 1 / Part 2 links |
-| `related_label` | CharField(100), blank | | Example: "Part 2: Waco Regional Pickleball League App" |
+| `demo_note` | CharField(200), blank | D10 | Example: "Demo logins are in the README." |
 | `accent_color` | CharField(7) | | Validated with a RegexValidator: `^#[0-9A-Fa-f]{6}$` |
-| `header_style` | CharField(20), choices, default `standard` | | `standard`, `deed-card` (see design system) |
 | `featured` | BooleanField, default False | | Shown on the home page |
 | `is_published` | BooleanField, default True | | Hidden from the public when False |
 | `date_completed` | DateField, null, blank | | Shown as "Completed Nov 2026" |
@@ -63,6 +60,8 @@ Methods:
 - `features_list()` returns `key_features` split into lines, trimmed, blanks removed.
 
 Default ordering: `order`.
+
+**Removed Dec 9:** `header_style` (it only existed for a special header style that no project uses anymore). Migration `0002_remove_header_style`. Also removed Dec 10: the `chatbot` category choice (P1 is the site assistant, not a project). Migration `0003`. Also removed Dec 10: `related_project` and `related_label` (they only linked the Learning Log to Pickleball, and the Learning Log was dropped). Migration `0004`.
 
 **Why images are text paths, not ImageField:** Render's free disk resets on every restart, so uploaded files would vanish. Images live in `static/img/projects/<slug>/` in the repo, and templates use `{% static project.image %}`.
 

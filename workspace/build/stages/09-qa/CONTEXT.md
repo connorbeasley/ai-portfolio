@@ -7,12 +7,13 @@ Check the finished site against every assignment requirement, fix what fails, cl
 | Source | File/Location | Section/Scope | Why |
 |---|---|---|---|
 | Reference | `references/qa-checklist.md` | Full file | Every check to run |
-| Reference | `references/linked-repo-fixes.md` | Full file | Fixes for the Learning Log and Pickleball repos |
+| Reference | `references/linked-repo-fixes.md` | Full file | Fixes for the Pickleball repo |
 | Reference | `references/demo-walkthrough.md` | Full file | Interview walkthrough template |
 | Assignment | `../../../shared/assignment.md` | Full file | The requirement IDs being checked |
 | Config | `../../../_config/voice-rules.md` | "Hard constraints" | Text scan |
 | Content | `../../../content/project-registry.md` | Full file | Which projects must be live |
 | Content | `../../../content/stages/02-draft/output/` | "Interview prep" section of each file | Walkthrough talking points |
+| Assistant | `../10-assistant/references/assistant-spec.md` | "Test questions" | P1 checks |
 
 ## Process
 
