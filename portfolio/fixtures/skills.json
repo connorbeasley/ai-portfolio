@@ -1,0 +1,321 @@
+[
+  {
+    "model": "portfolio.skill",
+    "pk": 1,
+    "fields": {
+      "name": "Chatbase",
+      "slug": "chatbase",
+      "category": "ai-tool",
+      "order": 1,
+      "note": "Powers the chat assistant on every page of this site."
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 2,
+    "fields": {
+      "name": "n8n",
+      "slug": "n8n",
+      "category": "ai-tool",
+      "order": 2,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 3,
+    "fields": {
+      "name": "Google AI Studio",
+      "slug": "google-ai-studio",
+      "category": "ai-tool",
+      "order": 3,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 4,
+    "fields": {
+      "name": "Claude Code",
+      "slug": "claude-code",
+      "category": "ai-tool",
+      "order": 4,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 5,
+    "fields": {
+      "name": "Claude",
+      "slug": "claude",
+      "category": "ai-tool",
+      "order": 5,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 6,
+    "fields": {
+      "name": "ChatGPT",
+      "slug": "chatgpt",
+      "category": "ai-tool",
+      "order": 6,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 7,
+    "fields": {
+      "name": "Microsoft Copilot",
+      "slug": "microsoft-copilot",
+      "category": "ai-tool",
+      "order": 7,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 10,
+    "fields": {
+      "name": "Django",
+      "slug": "django",
+      "category": "framework",
+      "order": 1,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 11,
+    "fields": {
+      "name": "Bootstrap",
+      "slug": "bootstrap",
+      "category": "framework",
+      "order": 2,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 20,
+    "fields": {
+      "name": "Python",
+      "slug": "python",
+      "category": "language",
+      "order": 1,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 21,
+    "fields": {
+      "name": "HTML and CSS",
+      "slug": "html-css",
+      "category": "language",
+      "order": 2,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 22,
+    "fields": {
+      "name": "SQL",
+      "slug": "sql",
+      "category": "language",
+      "order": 3,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 30,
+    "fields": {
+      "name": "Git and GitHub",
+      "slug": "git-github",
+      "category": "platform",
+      "order": 1,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 31,
+    "fields": {
+      "name": "Render",
+      "slug": "render",
+      "category": "platform",
+      "order": 2,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 32,
+    "fields": {
+      "name": "SQLite",
+      "slug": "sqlite",
+      "category": "platform",
+      "order": 3,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 33,
+    "fields": {
+      "name": "VS Code",
+      "slug": "vs-code",
+      "category": "platform",
+      "order": 4,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 35,
+    "fields": {
+      "name": "Excel (financial modeling, VBA)",
+      "slug": "excel",
+      "category": "platform",
+      "order": 6,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 36,
+    "fields": {
+      "name": "Power BI",
+      "slug": "power-bi",
+      "category": "platform",
+      "order": 7,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 37,
+    "fields": {
+      "name": "Sigma BI",
+      "slug": "sigma-bi",
+      "category": "platform",
+      "order": 8,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 38,
+    "fields": {
+      "name": "Bloomberg, FactSet, Capital IQ, LSEG",
+      "slug": "financial-data-platforms",
+      "category": "platform",
+      "order": 9,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 40,
+    "fields": {
+      "name": "Prompt engineering",
+      "slug": "prompt-engineering",
+      "category": "concept",
+      "order": 1,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 41,
+    "fields": {
+      "name": "Knowledge base design (RAG)",
+      "slug": "knowledge-bases",
+      "category": "concept",
+      "order": 2,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 42,
+    "fields": {
+      "name": "Spec-driven development with AI",
+      "slug": "spec-driven-development",
+      "category": "concept",
+      "order": 3,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 44,
+    "fields": {
+      "name": "AI agents and tool use",
+      "slug": "ai-agents",
+      "category": "concept",
+      "order": 5,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 46,
+    "fields": {
+      "name": "Requirements gathering",
+      "slug": "requirements-gathering",
+      "category": "concept",
+      "order": 7,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 47,
+    "fields": {
+      "name": "Valuation",
+      "slug": "valuation",
+      "category": "concept",
+      "order": 8,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 48,
+    "fields": {
+      "name": "Equity research",
+      "slug": "equity-research",
+      "category": "concept",
+      "order": 9,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 49,
+    "fields": {
+      "name": "Financial modeling",
+      "slug": "financial-modeling",
+      "category": "concept",
+      "order": 10,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 50,
+    "fields": {
+      "name": "Credit analysis",
+      "slug": "credit-analysis",
+      "category": "concept",
+      "order": 11,
+      "note": ""
+    }
+  }
+]

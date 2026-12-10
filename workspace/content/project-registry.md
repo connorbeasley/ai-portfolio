@@ -19,5 +19,5 @@ One row per project. The `id` is the fixture primary key and never changes once 
 - **n8n (id 2):** I built two n8n agents. Decide at intake: one page covering both (simplest, fills P2), or two pages (the stronger one keeps id 2, the other becomes id 8 as an extra).
 - **Featured:** the home page shows up to 3. Pickleball is featured; pick up to two more after intake (whichever projects I can demo best).
 - **Order:** follows the assignment's list. Change freely; only the `order` column moves.
-- **Pickleball `course_label`:** decide at intake. No Campus SkillSwap mention (Dec 10 decision).
+- **`course_label` for every project (Dec 10 decision):** "Artificial Intelligence: Principles and Applications". No Campus SkillSwap mention on the Pickleball page.
 - **Accents:** category defaults from `_config/design-system.md`.

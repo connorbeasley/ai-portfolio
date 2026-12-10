@@ -1,0 +1,72 @@
+[
+  {
+    "model": "portfolio.project",
+    "pk": 7,
+    "fields": {
+      "title": "Waco Regional Pickleball League App",
+      "slug": "pickleball-league",
+      "order": 7,
+      "category": "web",
+      "course_label": "Artificial Intelligence: Principles and Applications",
+      "summary": "A Django app that lets Waco Regional's pickleball director build league schedules, assign courts, record scores, and publish standings.",
+      "business_problem": "The Director of Pickleball at Waco Regional visited our class to describe the problems she was having with her current app.\n\nHer events mean building schedules for several divisions, fitting them onto four courts without double-booking anyone, and keeping standings right when teams forfeit or drop out. Our assignment was to turn her nontechnical requests into a working website. This app builds round-robin schedules, blocks court conflicts, and updates standings from the scores people enter.",
+      "tools": [
+        10,
+        20,
+        4,
+        42,
+        46,
+        11,
+        32,
+        31
+      ],
+      "key_features": "One-click round-robin schedules that rotate opponents across weeks\nCourt and time assignment that never books a team or a court twice at once, across divisions sharing four courts\nScramble nights where every player partners every other player once\nScore checks for points to win, win by two, and no ties\nStandings ranked by win percentage, then points, then point differential, with the order shown on the page\nPublic schedules and standings for spectators, with separate tools for the director, co-admins, and players",
+      "role": "I built it solo, starting from the requests the director described in class. I gave Claude Code instructions for writing 25 numbered specs and had it build them one at a time in plan mode. I reviewed every plan before it ran and tested each feature myself and with Claude. My own review on Dec 1 led to 12 more specs that fixed double-booking, standings order, and forfeits. Login and page structure follow patterns from earlier in the course; the scheduling, courts, scramble, and standings come from her requirements.",
+      "challenge": "The hardest part was planning before building: organizing the director's requests so the app had sound bones. Her requests were nontechnical, and I was working from my own paraphrased notes of her visit. Some decisions she never stated, like treating a one-day event as a one-week tournament or counting a forfeit as a win with no points. Writing those choices into numbered specs before any code let me check the plan piece by piece. I haven't shown her the finished site yet, so her feedback will be the real test.",
+      "lessons_learned": "I learned how to organize a lot of information and hand it to an AI tool clearly enough to get working code back. I also went much deeper with Django and learned where Claude Code works well. Next time I would record the requirements meeting. Then my notes and the AI could work from the client's exact words, not my paraphrase.",
+      "image": "img/projects/pickleball-league/01-cover.png",
+      "image_alt": "Court board for a Saturday tournament division: 15 games across three courts from 9:00 to 11:00 AM, each with its final score",
+      "github_url": "https://github.com/connorbeasley/Django_Project_2-Pickleball",
+      "demo_url": "https://django-project-2-pickleball.onrender.com/",
+      "demo_label": "Open live site",
+      "demo_note": "Demo logins are in the GitHub README. The site can take up to a minute to wake up.",
+      "accent_color": "#0E7490",
+      "featured": true,
+      "is_published": true,
+      "date_completed": "2026-12-01"
+    }
+  },
+  {
+    "model": "portfolio.screenshot",
+    "pk": 701,
+    "fields": {
+      "project": 7,
+      "image": "img/projects/pickleball-league/02-standings.png",
+      "alt_text": "Standings table for six teams, with the ranking order (win %, points scored, point differential) listed above it",
+      "caption": "The ranking order sits above the table. Two teams tied at 4-1 with 52 points are separated by point differential.",
+      "order": 1
+    }
+  },
+  {
+    "model": "portfolio.screenshot",
+    "pk": 702,
+    "fields": {
+      "project": 7,
+      "image": "img/projects/pickleball-league/03-scramble-rounds.png",
+      "alt_text": "Scramble schedule showing rounds every 30 minutes, with partners changing each round and scores entered by players",
+      "caption": "In a scramble, partners change every round, and players enter their own scores.",
+      "order": 2
+    }
+  },
+  {
+    "model": "portfolio.screenshot",
+    "pk": 703,
+    "fields": {
+      "project": 7,
+      "image": "img/projects/pickleball-league/04-director-tools.png",
+      "alt_text": "Director view of a division with buttons to add or drop teams and build the schedule, plus a message blocking a schedule with too many games",
+      "caption": "The director's tools. The app refuses to build a schedule with more games than a night can hold.",
+      "order": 3
+    }
+  }
+]
