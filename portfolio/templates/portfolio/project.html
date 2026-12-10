@@ -23,8 +23,12 @@
 {% block content %}
   <div class="container py-5" style="--project-accent: {{ project.accent_color }}">
 
-    {# Action row: only buttons whose URL is set. #}
-    {% if project.demo_url or project.github_url %}
+    {% if not project.is_published %}
+      <div class="callout mb-4">Draft: only you can see this page.</div>
+    {% endif %}
+
+    {# Action row: only buttons whose URL is set, plus Edit for staff. #}
+    {% if project.demo_url or project.github_url or user.is_staff %}
       <div class="d-flex flex-wrap gap-2">
         {% if project.demo_url %}
           <a class="btn btn-primary" href="{{ project.demo_url }}" target="_blank" rel="noopener">
@@ -35,6 +39,9 @@
           <a class="btn btn-outline" href="{{ project.github_url }}" target="_blank" rel="noopener">
             View code on GitHub<span class="visually-hidden"> (opens in new tab)</span>
           </a>
+        {% endif %}
+        {% if user.is_staff %}
+          <a class="btn btn-outline" href="{% url 'portfolio:edit_project' project.slug %}"><i class="bi bi-pencil" aria-hidden="true"></i> Edit</a>
         {% endif %}
       </div>
       {% if project.demo_note %}

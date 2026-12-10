@@ -1,0 +1,22 @@
+{% extends 'portfolio/base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}Log in | {{ block.super }}{% endblock title %}
+
+{% block page_header %}
+  {% include 'portfolio/page_header.html' with title="Log in" subtitle="For the site owner only." %}
+{% endblock page_header %}
+
+{% block content %}
+  <div class="container py-5">
+    <div class="login-box">
+      <form method="post" action="{% url 'users:login' %}">
+        {% csrf_token %}
+        {% bootstrap_form form %}
+        {# After logging in, go back to the page that asked for it (or home). #}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="btn btn-primary">Log in</button>
+      </form>
+    </div>
+  </div>
+{% endblock content %}

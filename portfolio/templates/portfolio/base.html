@@ -62,7 +62,19 @@
                {% if current == 'contact' %}aria-current="page"{% endif %}
                href="{% url 'portfolio:contact' %}"><i class="bi bi-envelope" aria-hidden="true"></i> Contact</a>
           </li>
-          {# Stage 07: staff-only "Admin" link and "Log out" button go here. #}
+          {# Staff only: a link to the admin and a logout button. Visitors see nothing here. #}
+          {% if user.is_staff %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'admin:index' %}"><i class="bi bi-gear" aria-hidden="true"></i> Admin</a>
+            </li>
+            <li class="nav-item">
+              {# Logout must be a POST form in Django 5, so it's a small form styled like a link. #}
+              <form method="post" action="{% url 'users:logout' %}" class="m-0">
+                {% csrf_token %}
+                <button type="submit" class="nav-link nav-logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Log out</button>
+              </form>
+            </li>
+          {% endif %}
         </ul>
       </div>
     </div>

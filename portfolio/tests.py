@@ -313,3 +313,59 @@ class HomeAboutTests(TestCase):
         icons = re.findall(r'<i class="bi [^"]+"([^>]*)>', html)
         self.assertTrue(icons)
         self.assertTrue(all('aria-hidden="true"' in attrs for attrs in icons))
+
+
+class StaffToolsTests(TestCase):
+    """Draft preview and the edit form are for staff only (build 07)."""
+
+    def setUp(self):
+        from django.contrib.auth.models import User
+        self.staff = User.objects.create_user('staff', password='pw-staff-123456', is_staff=True)
+        self.visitor = User.objects.create_user('visitor', password='pw-visitor-123456')
+        self.live = make_project(title='Live Project', slug='live-project', order=1)
+        self.draft = make_project(title='Draft Project', slug='draft-project', order=2, is_published=False)
+
+    def test_drafts_hidden_when_logged_out(self):
+        self.assertNotContains(self.client.get(reverse('portfolio:projects')), 'Draft Project')
+        response = self.client.get(reverse('portfolio:project', args=['draft-project']))
+        self.assertEqual(response.status_code, 404)
+
+    def test_drafts_visible_to_staff(self):
+        self.client.force_login(self.staff)
+        response = self.client.get(reverse('portfolio:projects'))
+        self.assertContains(response, 'Draft Project')
+        self.assertContains(response, 'class="draft-badge">Draft</span>')
+        detail = self.client.get(reverse('portfolio:project', args=['draft-project']))
+        self.assertContains(detail, 'Draft: only you can see this page.')
+
+    def test_edit_redirects_logged_out_visitors_to_login(self):
+        url = reverse('portfolio:edit_project', args=['live-project'])
+        response = self.client.get(url)
+        self.assertRedirects(response, f"{reverse('users:login')}?next={url}")
+
+    def test_edit_is_404_for_non_staff(self):
+        self.client.force_login(self.visitor)
+        response = self.client.get(reverse('portfolio:edit_project', args=['live-project']))
+        self.assertEqual(response.status_code, 404)
+
+    def test_staff_can_edit_summary(self):
+        self.client.force_login(self.staff)
+        url = reverse('portfolio:edit_project', args=['live-project'])
+        data = {
+            'summary': 'A new summary.', 'business_problem': 'Problem.', 'key_features': 'One',
+            'role': 'Role.', 'challenge': 'Challenge.', 'lessons_learned': 'Lessons.',
+            'is_published': 'on',
+        }
+        response = self.client.post(url, data, follow=True)
+        self.assertRedirects(response, reverse('portfolio:project', args=['live-project']))
+        self.assertContains(response, 'Saved.')
+        self.assertContains(response, 'A new summary.')
+
+    def test_staff_links_only_for_staff(self):
+        self.assertNotContains(self.client.get(reverse('portfolio:index')), 'Log out')
+        self.client.force_login(self.visitor)
+        self.assertNotContains(self.client.get(reverse('portfolio:index')), 'Log out')
+        self.client.force_login(self.staff)
+        response = self.client.get(reverse('portfolio:index'))
+        self.assertContains(response, 'Log out')
+        self.assertContains(response, 'href="/admin/"')

@@ -638,3 +638,35 @@ button:focus-visible,
     transform: none;
   }
 }
+
+/* ---------- 11. Login and staff tools (build 07) ---------- */
+
+.login-box {
+  max-width: 420px;
+}
+
+/* Callout: light panel with a 4px left border in the project accent (or the site accent). */
+.callout {
+  padding: 1rem 1.25rem;
+  background: var(--paper-alt);
+  border-left: 4px solid var(--project-accent, var(--accent));
+  border-radius: 8px;
+}
+
+/* "Draft" badge on cards that only staff can see. */
+.draft-badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--text-muted);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 0.7rem;
+}
+
+/* The logout button looks like the other nav links. */
+.nav-logout {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+}

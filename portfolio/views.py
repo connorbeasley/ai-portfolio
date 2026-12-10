@@ -1,7 +1,18 @@
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.db.models import Count, Prefetch, Q
-from django.shortcuts import get_object_or_404, render
+from django.http import Http404
+from django.shortcuts import get_object_or_404, redirect, render
 
+from .forms import ProjectForm
 from .models import Project, Skill
+
+
+def visible_projects(request):
+    """Visitors see published projects only; staff also see drafts."""
+    if request.user.is_staff:
+        return Project.objects.all()
+    return Project.objects.filter(is_published=True)
 
 
 def index(request):
@@ -26,8 +37,8 @@ def index(request):
 
 
 def projects(request):
-    """Show all published projects, optionally filtered by category."""
-    projects = Project.objects.filter(is_published=True).order_by('order')
+    """Show all published projects (plus drafts for staff), optionally filtered by category."""
+    projects = visible_projects(request).order_by('order')
     # prefetch_related loads every project's tools in one extra query instead of one per card.
     projects = projects.prefetch_related('tools')
 
@@ -51,12 +62,12 @@ def projects(request):
 
 
 def project(request, slug):
-    """Show one published project, with links to its neighbors by order."""
-    project = get_object_or_404(Project, slug=slug, is_published=True)
-    published = Project.objects.filter(is_published=True)
-    # The closest published project before and after this one, by order.
-    previous_project = published.filter(order__lt=project.order).order_by('-order').first()
-    next_project = published.filter(order__gt=project.order).order_by('order').first()
+    """Show one project (drafts only for staff), with links to its neighbors by order."""
+    visible = visible_projects(request)
+    project = get_object_or_404(visible, slug=slug)
+    # The closest visible project before and after this one, by order.
+    previous_project = visible.filter(order__lt=project.order).order_by('-order').first()
+    next_project = visible.filter(order__gt=project.order).order_by('order').first()
 
     context = {
         'project': project,
@@ -66,6 +77,26 @@ def project(request, slug):
         'next_project': next_project,
     }
     return render(request, 'portfolio/project.html', context)
+
+
+@login_required
+def edit_project(request, slug):
+    """Staff-only form to fix a project's text from the site (code-conventions Pattern 3)."""
+    if not request.user.is_staff:
+        raise Http404
+    project = get_object_or_404(Project, slug=slug)
+    if request.method != 'POST':
+        # First visit: show the form filled with the current text.
+        form = ProjectForm(instance=project)
+    else:
+        # Submitted: check the data and save it.
+        form = ProjectForm(instance=project, data=request.POST)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Saved.')
+            return redirect('portfolio:project', slug=project.slug)
+    context = {'project': project, 'form': form}
+    return render(request, 'portfolio/edit_project.html', context)
 
 
 def about(request):
