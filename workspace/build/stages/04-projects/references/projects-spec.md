@@ -36,6 +36,8 @@ Body sections in this exact order, each an `<h2>` with the accent bar:
 
 D1 and D2 live in the header, so the page shows all ten.
 
+After D10, only if `related_project` is set and the visitor can see it (published, or staff): an `<h2>` with `related_label` as its text, then a callout with the related project's title as a link and its summary.
+
 Footer of the detail page: "Previous project" and "Next project" links by `order` (published only), plus "All projects". No previous on the first, no next on the last.
 
 ## Missing image safety

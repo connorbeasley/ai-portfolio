@@ -60,4 +60,4 @@ Registry id: <id>
 ### Weak spots to be ready for
 ```
 
-Fields that come from the registry and are not repeated here: category, order, accent_color, featured.
+Fields that come from the registry and are not repeated here: category, order, accent_color, featured, related_project, related_label.

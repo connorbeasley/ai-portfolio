@@ -7,7 +7,7 @@ Turn one approved draft into a fixture file and put its images where the site ca
 | Source | File/Location | Section/Scope | Why |
 |---|---|---|---|
 | Previous stage | `../02-draft/output/<slug>.md` | Every section except "Interview prep" (must say `Status: approved`) | The page content |
-| Registry | `../../project-registry.md` | This project's row | id, order, category, accent, featured |
+| Registry | `../../project-registry.md` | This project's row, plus the related project's row | id, order, category, accent, featured, related id and label |
 | Registry | `../../skills-registry.md` | Full table | Skill ids for `tools`; rows for `skills.json` |
 | Raw images | `../../raw/<slug>/` | Only files named in the draft's screenshot table | Images to copy |
 | Reference | `references/fixture-format.md` | Full file | Exact JSON shape and rules |
@@ -32,6 +32,7 @@ Turn one approved draft into a fixture file and put its images where the site ca
 | Tools | Every slug in the draft's `tools` maps to a `confirmed` skill id |
 | Images | Every `image` path exists under `static/` |
 | Text match | Fixture text matches the draft exactly (no rewording at this stage) |
+| Related | `related_project` is set only if that project's fixture exists, otherwise `null`. When the second of two related projects loads, regenerate the first one's fixture too so they point at each other |
 | Line breaks | Paragraphs in long fields are separated by `\n\n`; key features by `\n` |
 | Tests | `python manage.py test` passes |
 

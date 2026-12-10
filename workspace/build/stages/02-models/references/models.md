@@ -50,6 +50,8 @@ Canonical definitions. Content fixtures (`content/stages/03-load`) are written a
 | `demo_url` | URLField, blank | D10 | |
 | `demo_label` | CharField(50), default "Live demo" | D10 | Button text |
 | `demo_note` | CharField(200), blank | D10 | Example: "Demo logins are in the README." |
+| `related_project` | ForeignKey('self'), null, blank, SET_NULL, related_name `+` | | Optional link to a connected project, shown at the bottom of the page (added back Dec 10, migration 0005) |
+| `related_label` | CharField(100), blank | | Heading over that link, e.g. "What came from this" or "How I got here" |
 | `accent_color` | CharField(7) | | Validated with a RegexValidator: `^#[0-9A-Fa-f]{6}$` |
 | `featured` | BooleanField, default False | | Shown on the home page |
 | `is_published` | BooleanField, default True | | Hidden from the public when False |
@@ -61,7 +63,7 @@ Methods:
 
 Default ordering: `order`.
 
-**Removed Dec 9:** `header_style` (it only existed for a special header style that no project uses anymore). Migration `0002_remove_header_style`. Also removed Dec 10: the `chatbot` category choice (P1 is the site assistant, not a project). Migration `0003`. Also removed Dec 10: `related_project` and `related_label` (they only linked the Learning Log to Pickleball, and the Learning Log was dropped). Migration `0004`.
+**Removed Dec 9:** `header_style` (it only existed for a special header style that no project uses anymore). Migration `0002_remove_header_style`. Also removed Dec 10: the `chatbot` category choice (P1 is the site assistant, not a project). Migration `0003`. Also removed Dec 10: `related_project` and `related_label` (migration `0004`), then added back the same day for the two n8n projects, with `related_label` now used as the section heading (migration `0005`).
 
 **Why images are text paths, not ImageField:** Render's free disk resets on every restart, so uploaded files would vanish. Images live in `static/img/projects/<slug>/` in the repo, and templates use `{% static project.image %}`.
 

@@ -68,9 +68,14 @@ def project(request, slug):
     # The closest visible project before and after this one, by order.
     previous_project = visible.filter(order__lt=project.order).order_by('-order').first()
     next_project = visible.filter(order__gt=project.order).order_by('order').first()
+    # Only link a related project this visitor can actually open (no links to hidden drafts).
+    related_project = None
+    if project.related_project_id and visible.filter(pk=project.related_project_id).exists():
+        related_project = project.related_project
 
     context = {
         'project': project,
+        'related_project': related_project,
         'tools': project.tools_in_order(),
         'screenshots': project.screenshots.all(),
         'previous_project': previous_project,

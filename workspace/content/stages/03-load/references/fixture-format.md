@@ -34,6 +34,8 @@ Django fixture JSON: a list of objects, each with `model`, `pk`, and `fields`. F
     "demo_url": "https://django-project-2-pickleball.onrender.com/",
     "demo_label": "Open live site",
     "demo_note": "",
+    "related_project": null,
+    "related_label": "",
     "accent_color": "#0E7490",
     "featured": true,
     "is_published": true,
@@ -48,9 +50,9 @@ Django fixture JSON: a list of objects, each with `model`, `pk`, and `fields`. F
 
 - `pk`: project = registry id. Screenshots = id * 100 + 1, 2, 3 in display order. Skills = skills registry id.
 - `tools`: list of skill pks in the draft's order. (The page sorts chips by skill order; the list order doesn't matter to Django.)
-- Blank optional text fields are `""`, never `null`. A blank `date_completed` is `null`.
+- Blank optional text fields are `""`, never `null`. A blank `date_completed` or `related_project` is `null`.
 - `is_published`: `true` unless I say a project should stay a draft.
-- `accent_color`, `featured`, `order`, `category`: from the registry, never from the draft.
+- `accent_color`, `featured`, `order`, `category`, `related_project`, `related_label`: from the registry, never from the draft.
 - Skill `note`: from the skills registry's `note` column (blank cell = `""`).
 - Escape quotes inside strings (`\"`). Use straight quotes in the JSON syntax; curly quotes inside text are fine.
 - Fixtures load all together in one `loaddata` call, so a project can point at skills defined in `skills.json`.

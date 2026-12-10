@@ -62,6 +62,13 @@ class Project(models.Model):
     demo_url = models.URLField(blank=True)
     demo_label = models.CharField(max_length=50, default='Live demo')
     demo_note = models.CharField(max_length=200, blank=True)
+    # Optional link to a connected project, shown at the bottom of the page under related_label.
+    # related_name='+' means the other project doesn't get a reverse link back automatically.
+    related_project = models.ForeignKey(
+        'self', null=True, blank=True, on_delete=models.SET_NULL, related_name='+'
+    )
+    # The heading over that link, like "What came from this" or "How I got here".
+    related_label = models.CharField(max_length=100, blank=True)
     # Must be a 6-digit hex color like #6D28D9.
     accent_color = models.CharField(
         max_length=7,

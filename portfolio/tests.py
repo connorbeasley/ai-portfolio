@@ -369,3 +369,31 @@ class StaffToolsTests(TestCase):
         response = self.client.get(reverse('portfolio:index'))
         self.assertContains(response, 'Log out')
         self.assertContains(response, 'href="/admin/"')
+
+
+class RelatedProjectTests(TestCase):
+    """The optional link to a connected project at the bottom of a project page."""
+
+    def setUp(self):
+        from django.contrib.auth.models import User
+        self.staff = User.objects.create_user('staff', password='pw-staff-123456', is_staff=True)
+        self.first = make_project(title='First Agent', slug='first-agent', order=1)
+        self.second = make_project(title='Second Agent', slug='second-agent', order=2,
+                                   related_project=self.first, related_label='How I got here')
+
+    def test_related_section_shows_heading_and_link(self):
+        response = self.client.get(reverse('portfolio:project', args=['second-agent']))
+        self.assertContains(response, '>How I got here</h2>')
+        self.assertContains(response, 'href="/projects/first-agent/">First Agent</a>')
+
+    def test_no_section_without_related_project(self):
+        response = self.client.get(reverse('portfolio:project', args=['first-agent']))
+        self.assertNotContains(response, 'How I got here')
+
+    def test_hidden_for_visitors_when_related_is_a_draft(self):
+        Project.objects.filter(slug='first-agent').update(is_published=False)
+        visitor_view = self.client.get(reverse('portfolio:project', args=['second-agent']))
+        self.assertNotContains(visitor_view, 'How I got here')
+        self.client.force_login(self.staff)
+        staff_view = self.client.get(reverse('portfolio:project', args=['second-agent']))
+        self.assertContains(staff_view, 'How I got here')

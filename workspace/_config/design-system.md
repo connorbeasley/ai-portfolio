@@ -66,7 +66,7 @@ CSS only, subtle, 0.2 to 0.3s: cards lift slightly on hover (2px up, slightly st
 | Primary button | `--accent` background, white text. On dark backgrounds use `--glow` background with `--ink` text. |
 | Outline button | 1px border in current text color, transparent background. |
 | Detail section | h2 with a small accent bar to its left, then the text. Sections separated by `--line` dividers. |
-| Callout | `--paper-alt` panel with a 4px left border in the project accent. Used for the demo fallback note. |
+| Callout | `--paper-alt` panel with a 4px left border in the project accent. Used for related-project links at the bottom of a project page, the draft notice, and the edit-form note. |
 | Profile hero (About page) | Modeled on my professor's Profile page. Dark (`--ink`), full width. Round headshot on the left (about 220px, 4px `--on-ink` border, soft shadow); on the right: name (h1), the degree line in `--on-ink-muted`, then contact lines (email, LinkedIn, location), each with an icon. Stacks and centers below `md`. Without a headshot file, a round "CB" initials badge (`--ink-raised` circle, `--glow` letters) takes its place. |
 | Bio card (About page) | White card, `--line` border, radius 12px, soft shadow. Optional square photo on the left (about 260px, `object-fit: cover`, radius 12px), then an h3 with an icon and one short paragraph. The photo moves above the text below `md`. Cards stack with `g-4` spacing. |
 | Chat bubble (site assistant) | Chatbase's own widget, bottom-right on every page. Its colors are set in Chatbase to match the site (`--ink` bubble, `--glow` or `--accent` highlights). Not styled from `site.css`. |

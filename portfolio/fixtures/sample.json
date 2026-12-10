@@ -52,6 +52,8 @@
     "demo_label": "Try the sample",
     "demo_note": "Opens example.com in a new tab.",
     "accent_color": "#1D4ED8",
+    "related_project": 901,
+    "related_label": "How I got here",
     "featured": false,
     "is_published": true,
     "date_completed": "2026-12-01"}},

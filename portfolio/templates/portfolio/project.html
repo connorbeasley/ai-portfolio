@@ -131,6 +131,17 @@
       {% endif %}
     </section>
 
+    {# Optional link to a connected project, like "What came from this". #}
+    {% if related_project %}
+      <section class="detail-section">
+        <h2 class="section-heading">{{ project.related_label }}</h2>
+        <div class="callout readable">
+          <a class="fw-semibold" href="{% url 'portfolio:project' related_project.slug %}">{{ related_project.title }}</a>
+          <p class="mb-0 mt-1">{{ related_project.summary }}</p>
+        </div>
+      </section>
+    {% endif %}
+
     {# Previous / next by order, plus a way back to the list. #}
     <nav class="project-pager" aria-label="More projects">
       <div>
