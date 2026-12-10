@@ -94,6 +94,12 @@ class LayoutTests(TestCase):
             response = self.client.get(reverse(f'portfolio:{name}'))
             self.assertEqual(response.status_code, 200, name)
 
+    def test_every_page_has_the_chat_assistant(self):
+        # The Chatbase snippet lives in base.html, so every page that extends it gets the bubble.
+        for name in ['index', 'projects', 'skills', 'resume', 'about', 'contact']:
+            response = self.client.get(reverse(f'portfolio:{name}'))
+            self.assertContains(response, 'chatbase.co', msg_prefix=name)
+
     def test_current_page_is_marked(self):
         response = self.client.get(reverse('portfolio:skills'))
         # Only one link is marked, and it's the Skills link (\s+ allows any spacing).
