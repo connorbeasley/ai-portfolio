@@ -221,6 +221,17 @@
   },
   {
     "model": "portfolio.skill",
+    "pk": 39,
+    "fields": {
+      "name": "Google Sheets",
+      "slug": "google-sheets",
+      "category": "platform",
+      "order": 10,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
     "pk": 40,
     "fields": {
       "name": "Prompt engineering",
@@ -249,6 +260,17 @@
       "slug": "spec-driven-development",
       "category": "concept",
       "order": 3,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 43,
+    "fields": {
+      "name": "Workflow automation",
+      "slug": "workflow-automation",
+      "category": "concept",
+      "order": 4,
       "note": ""
     }
   },
@@ -315,6 +337,17 @@
       "slug": "credit-analysis",
       "category": "concept",
       "order": 11,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 51,
+    "fields": {
+      "name": "API integration",
+      "slug": "api-integration",
+      "category": "concept",
+      "order": 12,
       "note": ""
     }
   }

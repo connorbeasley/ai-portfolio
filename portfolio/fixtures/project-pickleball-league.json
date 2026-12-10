@@ -30,6 +30,8 @@
       "demo_url": "https://django-project-2-pickleball.onrender.com/",
       "demo_label": "Open live site",
       "demo_note": "Demo logins are in the GitHub README. The site can take up to a minute to wake up.",
+      "related_project": null,
+      "related_label": "",
       "accent_color": "#0E7490",
       "featured": true,
       "is_published": true,

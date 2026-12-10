@@ -7,10 +7,10 @@ Categories: `ai-tool`, `framework`, `language`, `platform`, `concept` (labels in
 | id | slug | name | category | order | status | used by (slugs) | note (shown on Skills page) |
 |---|---|---|---|---|---|---|---|
 | 1 | chatbase | Chatbase | ai-tool | 1 | confirmed | (site assistant, build 10) | Powers the chat assistant on every page of this site. |
-| 2 | n8n | n8n | ai-tool | 2 | confirmed | n8n-agents |
+| 2 | n8n | n8n | ai-tool | 2 | confirmed | job-search-agent, handyman-agent |
 | 3 | google-ai-studio | Google AI Studio | ai-tool | 3 | confirmed | ai-studio-media |
 | 4 | claude-code | Claude Code | ai-tool | 4 | confirmed | pickleball-league |
-| 5 | claude | Claude | ai-tool | 5 | confirmed | (setup: me) |
+| 5 | claude | Claude | ai-tool | 5 | confirmed | job-search-agent (Claude Haiku 5.5 inside n8n) |
 | 6 | chatgpt | ChatGPT | ai-tool | 6 | confirmed | (setup: me) |
 | 7 | microsoft-copilot | Microsoft Copilot | ai-tool | 7 | confirmed | (setup: me) |
 | 10 | django | Django | framework | 1 | confirmed | pickleball-league |
@@ -30,17 +30,19 @@ Categories: `ai-tool`, `framework`, `language`, `platform`, `concept` (labels in
 | 36 | power-bi | Power BI | platform | 7 | confirmed | (setup: me) |
 | 37 | sigma-bi | Sigma BI | platform | 8 | confirmed | (setup: me) |
 | 38 | financial-data-platforms | Bloomberg, FactSet, Capital IQ, LSEG | platform | 9 | confirmed | (setup: me) |
+| 39 | google-sheets | Google Sheets | platform | 10 | confirmed | job-search-agent |
 | 40 | prompt-engineering | Prompt engineering | concept | 1 | confirmed | (site assistant, build 10) |
 | 41 | knowledge-bases | Knowledge base design (RAG) | concept | 2 | confirmed | (site assistant, build 10) |
 | 42 | spec-driven-development | Spec-driven development with AI | concept | 3 | confirmed | pickleball-league |
-| 43 | workflow-automation | Workflow automation | concept | 4 | candidate | n8n-agents |
-| 44 | ai-agents | AI agents and tool use | concept | 5 | confirmed | n8n-agents, langchain-agent (also on resume) |
+| 43 | workflow-automation | Workflow automation | concept | 4 | confirmed | job-search-agent, handyman-agent |
+| 44 | ai-agents | AI agents and tool use | concept | 5 | confirmed | job-search-agent, handyman-agent, langchain-agent (also on resume) |
 | 45 | model-evaluation | Model training and evaluation | concept | 6 | candidate | ml-scikit-learn |
 | 46 | requirements-gathering | Requirements gathering | concept | 7 | confirmed | pickleball-league |
 | 47 | valuation | Valuation | concept | 8 | confirmed | (setup: me) |
 | 48 | equity-research | Equity research | concept | 9 | confirmed | (setup: me) |
 | 49 | financial-modeling | Financial modeling | concept | 10 | confirmed | (setup: me) |
 | 50 | credit-analysis | Credit analysis | concept | 11 | confirmed | (setup: me) |
+| 51 | api-integration | API integration | concept | 12 | confirmed | job-search-agent (Adzuna jobs API, Google OAuth) |
 
 ## Rules
 

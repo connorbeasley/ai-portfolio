@@ -1,0 +1,62 @@
+[
+  {
+    "model": "portfolio.project",
+    "pk": 2,
+    "fields": {
+      "title": "Job Search Agent (n8n workflow)",
+      "slug": "job-search-agent",
+      "order": 2,
+      "category": "automation",
+      "course_label": "Artificial Intelligence: Principles and Applications",
+      "summary": "An n8n AI agent that searches live job listings for college students and saves every match to a Google Sheet.",
+      "business_problem": "College students looking for jobs or internships search listing sites by hand, then copy anything promising into their own tracker.\n\nThis agent does both steps from one chat message. It asks for the student's major, interests, and location, searches real US listings through the Adzuna API, and saves each match to a Google Sheet. The same pattern, an AI agent that calls a data source and logs the results, fits many business tasks beyond job searching.",
+      "tools": [
+        2,
+        5,
+        44,
+        43,
+        51,
+        40,
+        39
+      ],
+      "key_features": "A chat where a student describes the job they want in plain language\nAsks for major, interests, and location before searching if they're missing\nSearches real US job listings through the Adzuna API and broadens the search on its own when nothing matches\nReports only jobs the API actually returned, never invented ones\nSaves every match to a nine-column Google Sheet, updating rows instead of duplicating them\nRemembers the conversation so follow-up requests build on earlier ones",
+      "role": "I built it solo in n8n as a class assignment. I connected the chat trigger, the AI agent, Claude Haiku 5.5, memory, the Adzuna search tool, and Google Sheets. I wrote the agent's instructions, including when to broaden a search and to never invent jobs. AI helped me write the JavaScript that turns the agent's job list into spreadsheet rows.",
+      "challenge": "The hardest part was all the small things I had never done before, like signing in to Google with OAuth and connecting my API key inside the workflow. Getting each node to receive data in the right format took several tries. I also tried an open-source model first before switching to Claude. I worked through it by trial and error, with help from AI.",
+      "lessons_learned": "The biggest lesson was to work methodically, one piece at a time. When I asked AI for help, I learned to give it as much context as possible so its help actually fit my workflow. Next time I would keep it simple from the start, skip the open-source model, and plan the workflow more before building.",
+      "image": "img/projects/job-search-agent/01-cover.png",
+      "image_alt": "n8n workflow after a successful run: a chat trigger feeds an AI agent with a Claude model, memory, and an Adzuna job search tool, and 8 jobs flow into a Google Sheet",
+      "github_url": "",
+      "demo_url": "",
+      "demo_label": "Live demo",
+      "demo_note": "",
+      "related_project": null,
+      "related_label": "",
+      "accent_color": "#B45309",
+      "featured": false,
+      "is_published": true,
+      "date_completed": "2026-10-01"
+    }
+  },
+  {
+    "model": "portfolio.screenshot",
+    "pk": 201,
+    "fields": {
+      "project": 2,
+      "image": "img/projects/job-search-agent/02-workflow.png",
+      "alt_text": "The Job Search Agent workflow in n8n's editor, showing each node from the chat trigger to the Google Sheets step",
+      "caption": "The workflow in n8n's editor. The agent's model, memory, search tool, and output format connect below it.",
+      "order": 1
+    }
+  },
+  {
+    "model": "portfolio.screenshot",
+    "pk": 202,
+    "fields": {
+      "project": 2,
+      "image": "img/projects/job-search-agent/03-sheet.png",
+      "alt_text": "Google Sheet with eight job rows, including private credit and private equity roles in Charlotte and Dallas, under columns for job ID, title, company, location, salary, link, and posted date",
+      "caption": "The Google Sheet after asking for entry-level private equity or private credit roles in Charlotte or Dallas: eight jobs, one row each.",
+      "order": 2
+    }
+  }
+]
