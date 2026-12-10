@@ -1,7 +1,58 @@
 {% extends 'portfolio/base.html' %}
 
+{% block page_header %}
+  {# Home uses its own hero instead of the page header band. #}
+  <section class="home-hero on-ink">
+    <div class="container">
+      <p class="mono-label hero-label mb-3">AI portfolio</p>
+      <h1 class="hero-name">Connor Beasley</h1>
+      <p class="hero-sentence readable">Projects from my AI course: automations, AI agents, generative media, machine learning, and a Django web app.</p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <a class="btn btn-glow" href="{% url 'portfolio:projects' %}">View projects</a>
+        <a class="btn btn-outline" href="{% url 'portfolio:resume' %}">Resume</a>
+      </div>
+    </div>
+  </section>
+{% endblock page_header %}
+
 {% block content %}
-  <div class="container py-5">
-    <p>Portfolio coming soon.</p>
-  </div>
+  <section class="py-5">
+    <div class="container">
+      <h2 class="mb-4">Featured projects</h2>
+      {% if featured_projects %}
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+          {% for project in featured_projects %}
+            <div class="col">
+              {% include 'portfolio/project_card.html' %}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+      <p class="mt-4 mb-0"><a href="{% url 'portfolio:projects' %}">See all projects</a></p>
+    </div>
+  </section>
+
+  {% if top_skills %}
+    <section class="py-5 section-alt">
+      <div class="container">
+        <h2 class="mb-4">What I work with</h2>
+        <ul class="chip-list">
+          {% for skill in top_skills %}
+            <li><a class="chip chip-link" href="{% url 'portfolio:skills' %}#{{ skill.slug }}">{{ skill.name }}</a></li>
+          {% endfor %}
+        </ul>
+        <p class="mt-3 mb-0"><a href="{% url 'portfolio:skills' %}">All skills</a></p>
+      </div>
+    </section>
+  {% endif %}
+
+  <section class="cta-band on-ink">
+    <div class="container">
+      <p class="cta-line">Want to talk about any of these projects?</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-glow" href="{% url 'portfolio:contact' %}">Contact me</a>
+        <a class="btn btn-outline" href="{% url 'portfolio:about' %}">About me</a>
+      </div>
+    </div>
+  </section>
 {% endblock content %}

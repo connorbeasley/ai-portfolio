@@ -1,12 +1,28 @@
-from django.db.models import Prefetch
+from django.db.models import Count, Prefetch, Q
 from django.shortcuts import get_object_or_404, render
 
 from .models import Project, Skill
 
 
 def index(request):
-    """The home page. A placeholder until build stage 05."""
-    return render(request, 'portfolio/index.html')
+    """The home page: featured projects and the skills I use most."""
+    published = Project.objects.filter(is_published=True).order_by('order')
+    featured_projects = published.filter(featured=True).prefetch_related('tools')[:3]
+    # If nothing is marked featured, show the first three projects instead.
+    if not featured_projects:
+        featured_projects = published.prefetch_related('tools')[:3]
+
+    # Count how many published projects use each skill, keep skills used at least once,
+    # and rank by that count (ties broken by name). Top 12 only.
+    top_skills = (
+        Skill.objects
+        .annotate(project_count=Count('projects', filter=Q(projects__is_published=True)))
+        .filter(project_count__gt=0)
+        .order_by('-project_count', 'name')[:12]
+    )
+
+    context = {'featured_projects': featured_projects, 'top_skills': top_skills}
+    return render(request, 'portfolio/index.html', context)
 
 
 def projects(request):
@@ -53,7 +69,7 @@ def project(request, slug):
 
 
 def about(request):
-    """The about page. A placeholder until build stage 05."""
+    """The about page. Its text lives in the template because it rarely changes."""
     return render(request, 'portfolio/about.html')
 
 

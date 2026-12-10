@@ -19,6 +19,9 @@
   --accent: #0E7490;
   --chip-bg: #EEF2F7;
 
+  /* Faint grid lines in the home hero (the glow color at 4% opacity). */
+  --grid-line: rgba(34, 211, 238, 0.04);
+
   /* Fonts */
   --font-heading: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
@@ -481,4 +484,157 @@ button:focus-visible,
 .contact-value {
   font-weight: 500;
   overflow-wrap: anywhere;
+}
+
+/* ---------- 10. Home and About (build 05) ---------- */
+
+/* Icons sit a little apart from their text. */
+.bi {
+  margin-right: 0.15rem;
+}
+
+/* Home hero: dark, full width, with a faint grid pattern drawn in CSS (no images). */
+.home-hero {
+  background-color: var(--ink);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--on-ink);
+  padding: 5rem 0 4.5rem;
+}
+
+.hero-label {
+  color: var(--glow);
+}
+
+.hero-name {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.hero-sentence {
+  color: var(--on-ink-muted);
+  font-size: 1.15rem;
+  margin-bottom: 0;
+}
+
+/* Light alternate section background. */
+.section-alt {
+  background: var(--paper-alt);
+}
+
+/* Call to action band at the bottom of Home. */
+.cta-band {
+  background: var(--ink-raised);
+  color: var(--on-ink);
+  padding: 3rem 0;
+}
+
+.cta-line {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* About page profile hero, modeled on my professor's Profile page. */
+.profile-hero {
+  background: var(--ink);
+  color: var(--on-ink);
+  padding: 3.5rem 0;
+}
+
+.profile-hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.profile-hero .subtitle {
+  color: var(--on-ink-muted);
+}
+
+.profile-hero a {
+  color: var(--on-ink);
+}
+
+/* Stand-in for the headshot: a round "CB" badge. */
+.initials-badge {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 4px solid var(--on-ink);
+  background: var(--ink-raised);
+  color: var(--glow);
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  font-weight: 700;
+}
+
+.contact-lines {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact-lines li {
+  margin-bottom: 0.35rem;
+  overflow-wrap: anywhere;
+}
+
+/* Headings with an icon in front. */
+.icon-heading .bi {
+  color: var(--accent);
+}
+
+/* Bio cards stacked down the About page. */
+.bio-card {
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(11, 18, 32, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bio-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(11, 18, 32, 0.12);
+}
+
+/* Phones: smaller name, and the profile hero stacks and centers. */
+@media (max-width: 767.98px) {
+  .hero-name {
+    font-size: 2.25rem;
+  }
+
+  .profile-hero-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .initials-badge {
+    width: 140px;
+    height: 140px;
+    font-size: 2.75rem;
+  }
+}
+
+/* Respect visitors who turn off motion. */
+@media (prefers-reduced-motion: reduce) {
+  .bio-card {
+    transition: none;
+  }
+
+  .bio-card:hover {
+    transform: none;
+  }
 }

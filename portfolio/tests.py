@@ -1,3 +1,5 @@
+import re
+
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError
 from django.test import TestCase
@@ -259,3 +261,55 @@ class SkillsResumeContactTests(TestCase):
         html = response.content.decode()
         self.assertRegex(html, r'href="https://www\.linkedin\.com/in/connor-beasley-680685291/" target="_blank" rel="noopener"')
         self.assertRegex(html, r'href="https://github\.com/connorbeasley" target="_blank" rel="noopener"')
+
+
+class HomeAboutTests(TestCase):
+    """The Home and About pages (build 05)."""
+
+    def setUp(self):
+        self.used = Skill.objects.create(name='Django', slug='django', category='framework')
+        self.draft_only = Skill.objects.create(name='Secret Tool', slug='secret-tool', category='ai-tool')
+        self.featured = make_project(title='Featured One', slug='featured-one', order=1, featured=True)
+        self.featured.tools.set([self.used])
+        self.plain = make_project(title='Plain Two', slug='plain-two', order=2)
+        self.hidden = make_project(title='Hidden Three', slug='hidden-three', order=3,
+                                   featured=True, is_published=False)
+        self.hidden.tools.set([self.draft_only])
+
+    def test_home_shows_published_featured_only(self):
+        response = self.client.get(reverse('portfolio:index'))
+        self.assertContains(response, 'Featured One')
+        self.assertNotContains(response, 'Plain Two')
+        self.assertNotContains(response, 'Hidden Three')
+
+    def test_home_falls_back_to_first_three(self):
+        Project.objects.update(featured=False)
+        response = self.client.get(reverse('portfolio:index'))
+        self.assertContains(response, 'Featured One')
+        self.assertContains(response, 'Plain Two')
+        self.assertNotContains(response, 'Hidden Three')
+
+    def test_home_top_skills_come_from_published_projects(self):
+        response = self.client.get(reverse('portfolio:index'))
+        self.assertContains(response, 'href="/skills/#django"')
+        self.assertNotContains(response, 'Secret Tool')
+
+    def test_about_profile_flow(self):
+        response = self.client.get(reverse('portfolio:about'))
+        self.assertEqual(response.status_code, 200)
+        html = response.content.decode()
+        for text in ['Connor Beasley', 'mailto:connor_beasley1@baylor.edu',
+                     'linkedin.com/in/connor-beasley-680685291', 'Waco, Texas']:
+            self.assertIn(text, html)
+        # The four cards appear, in this order.
+        headings = ['Background', 'Why AI', "What I'm looking for", 'Outside the classroom']
+        positions = [html.find(heading) for heading in headings]
+        self.assertTrue(all(position > 0 for position in positions))
+        self.assertEqual(positions, sorted(positions))
+
+    def test_icons_are_hidden_from_screen_readers(self):
+        html = self.client.get(reverse('portfolio:about')).content.decode()
+        self.assertIn('bootstrap-icons@1.11.3', html)
+        icons = re.findall(r'<i class="bi [^"]+"([^>]*)>', html)
+        self.assertTrue(icons)
+        self.assertTrue(all('aria-hidden="true"' in attrs for attrs in icons))

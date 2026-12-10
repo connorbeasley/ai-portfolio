@@ -3,11 +3,75 @@
 {% block title %}About me | {{ block.super }}{% endblock title %}
 
 {% block page_header %}
-  {% include 'portfolio/page_header.html' with title="About me" subtitle="Triple BBA in Finance, Management Information Systems, and International Business, Baylor University, May 2027" %}
+  {# Profile hero, modeled on my professor's Profile page. Replaces the page header band here. #}
+  <section class="profile-hero on-ink">
+    <div class="container">
+      <div class="profile-hero-inner">
+        {# Initials badge until a headshot is added to static/img/owner/. #}
+        <div class="initials-badge" aria-hidden="true">CB</div>
+        <div>
+          <h1 class="mb-1">Connor Beasley</h1>
+          <p class="subtitle mb-3">Triple BBA in Finance, Management Information Systems, and International Business, Baylor University, May 2027</p>
+          <ul class="contact-lines">
+            <li><i class="bi bi-envelope" aria-hidden="true"></i> <a href="mailto:connor_beasley1@baylor.edu">connor_beasley1@baylor.edu</a></li>
+            <li><i class="bi bi-linkedin" aria-hidden="true"></i> <a href="https://www.linkedin.com/in/connor-beasley-680685291/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a></li>
+            <li><i class="bi bi-geo-alt" aria-hidden="true"></i> Waco, Texas</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 {% endblock page_header %}
 
 {% block content %}
   <div class="container py-5">
-    <p>Coming in stage 05.</p>
+
+    <section>
+      <h2 class="icon-heading mb-4"><i class="bi bi-person" aria-hidden="true"></i> About me</h2>
+
+      <article class="bio-card">
+        <h3 class="icon-heading"><i class="bi bi-mortarboard" aria-hidden="true"></i> Background</h3>
+        <p class="readable mb-0">I'm a Baylor University student triple majoring in Finance, Management Information Systems, and International Business, and I graduate in May 2027. I love sports such as football and lacrosse and do my best effort to stay busy on campus: I work as a Senior Data Analyst Assistant for Baylor's Career Center while also leading the Men's Club Lacrosse Team as a President and 3x Captain. I also have served as philanthropy and alumni chair for my fraternity as well as serving on the executive board. This semester, I've spent a majority of my time working as an equity analyst for Baylor's $20M Large Cap Fund as well as looking for a job!</p>
+      </article>
+
+      <article class="bio-card">
+        <h3 class="icon-heading"><i class="bi bi-cpu" aria-hidden="true"></i> Why AI</h3>
+        <p class="readable mb-0">I took AI: Principles and Applications to expand my AI knowledge in a formal setting. I wanted to learn how to apply it to my other interests and to the work I want to do after graduation. The projects on this site are what I built along the way.</p>
+      </article>
+
+      <article class="bio-card">
+        <h3 class="icon-heading"><i class="bi bi-briefcase" aria-hidden="true"></i> What I'm looking for</h3>
+        <p class="readable mb-0">I want to work in private equity, either in a management-style role helping portfolio companies apply AI or on the transactional side. Private credit interests me too, especially after my lending internship at Frost Bank this past summer. I want to learn how it works across different structures, not just for small companies. I'd also consider AI consulting or a related finance role in equity analysis, wealth management, or asset management. One day, I want to own my own firm.</p>
+      </article>
+
+      <article class="bio-card">
+        <h3 class="icon-heading"><i class="bi bi-trophy" aria-hidden="true"></i> Outside the classroom</h3>
+        <p class="readable mb-0">Lacrosse is by far my biggest commitment outside class but it's also the most rewarding for me. Other than that, I love to spend my free time staying active in other ways, whether it be backpacking, playing other sports, or traveling. I'm also a huge Carolina Panthers fan.</p>
+      </article>
+    </section>
+
+    <section class="mt-5">
+      <h2 class="icon-heading mb-4"><i class="bi bi-book" aria-hidden="true"></i> Education</h2>
+      <article class="bio-card">
+        <p class="mb-1"><strong>Triple BBA in Finance, Management Information Systems, and International Business, Baylor University, May 2027</strong></p>
+        <p class="mb-1">Honors and activities: Dean's Honor List, Hankamer Scholars Program, President and 3x Team Captain of Baylor Men's Club Lacrosse</p>
+        <p>Certifications: Microsoft Excel Certified, AI Fluency Certification (Anthropic)</p>
+        <h3 class="mono-label category-label mb-2">Relevant coursework</h3>
+        <ul class="chip-list mb-0">
+          <li class="chip">Fundamentals of Valuation</li>
+          <li class="chip">Advanced Python</li>
+          <li class="chip">Database Management (SQL)</li>
+          <li class="chip">Large-Cap Practicum</li>
+          <li class="chip">Private Capital Markets</li>
+          <li class="chip">AI: Principles and Applications</li>
+        </ul>
+      </article>
+    </section>
+
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <a class="btn btn-primary" href="{% url 'portfolio:resume' %}">Resume</a>
+      <a class="btn btn-outline" href="{% url 'portfolio:contact' %}">Contact</a>
+    </div>
+
   </div>
 {% endblock content %}

@@ -33,7 +33,12 @@ Facts only. Stage 05 turns these into page copy using `voice-rules.md`.
 - Who I am in one sentence: Baylor student triple majoring in Finance, Management Information Systems, and International Business, graduating May 2027. (from resume; I said "refer to my LinkedIn")
 - Why I took this AI course / what got me into AI: I wanted to expand my AI knowledge in a formal setting and learn how to apply it to my other interests in life as well as future professional endeavors.
 - What kind of work I want to do: Private equity or private credit, working on AI implementation. Full detail in "Career Goal" below.
-- Something outside school (sports, interests): Carolina Panthers football, lacrosse (captain and president of Baylor Men's Club Lacrosse), and backpacking.
+- Something outside school (sports, interests): Carolina Panthers football, lacrosse (captain and president of Baylor Men's Club Lacrosse), backpacking, playing other sports, and traveling. I love sports such as football and lacrosse.
+- Fraternity: served on the executive board and as philanthropy and alumni chair. (me, Dec 10; the resume lists "Executive Board & Philanthropy Chair, Sigma Alpha Epsilon, Aug 2024 to Dec 2025")
+
+My words for the About page (Dec 10, use as written):
+- Background: I'm a Baylor University student triple majoring in Finance, Management Information Systems, and International Business, and I graduate in May 2027. I love sports such as football and lacrosse and do my best effort to stay busy on campus: I work as a Senior Data Analyst Assistant for Baylor's Career Center while also leading the Men's Club Lacrosse Team as a President and 3x Captain. I also have served as philanthropy and alumni chair for my fraternity as well as serving on the executive board. This semester, I've spent a majority of my time working as an equity analyst for Baylor's $20M Large Cap Fund as well as looking for a job!
+- Outside the classroom: Lacrosse is by far my biggest commitment outside class but it's also the most rewarding for me. Other than that, I love to spend my free time staying active in other ways, whether it be backpacking, playing other sports, or traveling. I'm also a huge Carolina Panthers fan.
 
 ## Education
 
@@ -74,5 +79,5 @@ My words (Dec 9, 2026), the main source for the About page and the site assistan
 |---|---|---|---|
 | Equity Analyst | Philip M. Dorr Alumni Large-Cap Investment Fund, Waco, TX | Sep 2026 to present | Research communication services equities for a $20M student-run fund |
 | Commercial Banking Intern | Frost Bank, Houston, TX | Jun 2026 to Jul 2026 | Spread financials, drafted credit memos, and assigned risk ratings on loans up to $10M |
-| Data Analyst Assistant | Baylor University Career Center, Waco, TX | Sep 2024 to present | Built 15+ Python tools with ChatGPT and Claude and tested Copilot agents for 15,000+ students |
+| Senior Data Analyst Assistant (current title per me, Dec 10; the Nov 2026 PDF says "Data Analyst Assistant") | Baylor University Career Center, Waco, TX | Sep 2024 to present | Built 15+ Python tools with ChatGPT and Claude and tested Copilot agents for 15,000+ students |
 | Corporate Finance Intern | Powell Electrical Systems, Houston, TX | Jun 2025 to Aug 2025 | Built a product-line income statement for the CEO and CFO and led an Oracle to Sigma BI migration |
