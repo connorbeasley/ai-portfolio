@@ -34,9 +34,10 @@
       <div class="collapse navbar-collapse" id="navbarLinks">
         <ul class="navbar-nav ms-auto">
           {# Each link is marked active when its URL name matches the current page. #}
+          {# Projects also counts a single project's page ('project') as part of its section. #}
           <li class="nav-item">
-            <a class="nav-link {% if current == 'projects' %}active{% endif %}"
-               {% if current == 'projects' %}aria-current="page"{% endif %}
+            <a class="nav-link {% if current == 'projects' or current == 'project' %}active{% endif %}"
+               {% if current == 'projects' or current == 'project' %}aria-current="page"{% endif %}
                href="{% url 'portfolio:projects' %}">Projects</a>
           </li>
           <li class="nav-item">

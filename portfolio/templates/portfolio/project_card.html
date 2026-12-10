@@ -1,0 +1,25 @@
+{# One project card. Needs: project. Used on the Projects page and (build 05) the Home page. #}
+{# position-relative keeps the stretched link inside this card, even if site.css hasn't loaded. #}
+<article class="project-card position-relative h-100" style="--project-accent: {{ project.accent_color }}">
+  <p class="mono-label category-label mb-2">{{ project.get_category_display }}</p>
+  <h3 class="mb-1">{{ project.title }}</h3>
+  {% if project.course_label %}
+    <p class="text-small text-muted-light mb-2">{{ project.course_label }}</p>
+  {% endif %}
+  <p class="mb-3">{{ project.summary }}</p>
+
+  {% with tools=project.tools_in_order %}
+    {# Chips are plain text here: the whole card is already one link. #}
+    <ul class="chip-list mb-3">
+      {% for skill in tools|slice:":4" %}
+        <li class="chip">{{ skill.name }}</li>
+      {% endfor %}
+      {% if tools|length > 4 %}
+        <li class="chip-more">+{{ tools|length|add:"-4" }} more</li>
+      {% endif %}
+    </ul>
+  {% endwith %}
+
+  {# stretched-link makes this link cover the whole card. #}
+  <a class="stretched-link card-link" href="{% url 'portfolio:project' project.slug %}">View project<span class="visually-hidden">: {{ project.title }}</span></a>
+</article>

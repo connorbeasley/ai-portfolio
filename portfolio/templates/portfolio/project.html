@@ -1,0 +1,143 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}{{ project.title }} | {{ block.super }}{% endblock title %}
+
+{% block page_header %}
+  {# D1 and D2 live in the header band. #}
+  <section class="page-band project-band on-ink" style="--project-accent: {{ project.accent_color }}">
+    <div class="container">
+      <p class="mono-label category-label-dark mb-2">{{ project.get_category_display }}</p>
+      <h1>{{ project.title }}</h1>
+      {% if project.course_label %}
+        <p class="text-small band-meta mb-2">{{ project.course_label }}</p>
+      {% endif %}
+      <p class="lead subtitle readable">{{ project.summary }}</p>
+      {% if project.date_completed %}
+        <p class="text-small band-meta mb-0 mt-2">Completed {{ project.date_completed|date:"M Y" }}</p>
+      {% endif %}
+    </div>
+  </section>
+{% endblock page_header %}
+
+{% block content %}
+  <div class="container py-5" style="--project-accent: {{ project.accent_color }}">
+
+    {# Action row: only buttons whose URL is set. #}
+    {% if project.demo_url or project.github_url %}
+      <div class="d-flex flex-wrap gap-2">
+        {% if project.demo_url %}
+          <a class="btn btn-primary" href="{{ project.demo_url }}" target="_blank" rel="noopener">
+            {{ project.demo_label }}<span class="visually-hidden"> (opens in new tab)</span>
+          </a>
+        {% endif %}
+        {% if project.github_url %}
+          <a class="btn btn-outline" href="{{ project.github_url }}" target="_blank" rel="noopener">
+            View code on GitHub<span class="visually-hidden"> (opens in new tab)</span>
+          </a>
+        {% endif %}
+      </div>
+      {% if project.demo_note %}
+        <p class="text-small text-muted-light mt-2 mb-0">{{ project.demo_note }}</p>
+      {% endif %}
+    {% endif %}
+
+    {# D3 to D10, in assignment order. #}
+    <section class="detail-section">
+      <h2 class="section-heading">The business problem</h2>
+      <div class="readable">{{ project.business_problem|linebreaks }}</div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="section-heading">Tools used</h2>
+      <ul class="chip-list">
+        {% for skill in tools %}
+          <li><a class="chip chip-link" href="{% url 'portfolio:skills' %}#{{ skill.slug }}">{{ skill.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="section-heading">Key features</h2>
+      <ul class="readable">
+        {% for feature in project.features_list %}
+          <li>{{ feature }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="section-heading">My role</h2>
+      <div class="readable">{{ project.role|linebreaks }}</div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="section-heading">Biggest challenge</h2>
+      <div class="readable">{{ project.challenge|linebreaks }}</div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="section-heading">What I learned</h2>
+      <div class="readable">{{ project.lessons_learned|linebreaks }}</div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="section-heading">Screenshots</h2>
+      <div class="row row-cols-1 row-cols-md-2 g-4">
+        <div class="col">
+          <figure class="shot mb-0">
+            <a href="{% static project.image %}" target="_blank" rel="noopener">
+              <img src="{% static project.image %}" alt="{{ project.image_alt }}" class="img-fluid">
+              <span class="visually-hidden"> (opens full size in new tab)</span>
+            </a>
+          </figure>
+        </div>
+        {% for shot in screenshots %}
+          <div class="col">
+            <figure class="shot mb-0">
+              <a href="{% static shot.image %}" target="_blank" rel="noopener">
+                <img src="{% static shot.image %}" alt="{{ shot.alt_text }}" class="img-fluid" loading="lazy">
+                <span class="visually-hidden"> (opens full size in new tab)</span>
+              </a>
+              {% if shot.caption %}
+                <figcaption class="text-small text-muted-light mt-2">{{ shot.caption }}</figcaption>
+              {% endif %}
+            </figure>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2 class="section-heading">Links</h2>
+      {% if project.demo_url or project.github_url %}
+        <ul>
+          {% if project.demo_url %}
+            <li><a href="{{ project.demo_url }}" target="_blank" rel="noopener">{{ project.demo_label }}<span class="visually-hidden"> (opens in new tab)</span></a></li>
+          {% endif %}
+          {% if project.github_url %}
+            <li><a href="{{ project.github_url }}" target="_blank" rel="noopener">View code on GitHub<span class="visually-hidden"> (opens in new tab)</span></a></li>
+          {% endif %}
+        </ul>
+      {% else %}
+        <p>This project has no public link. Screenshots above show it working.</p>
+      {% endif %}
+    </section>
+
+    {# Previous / next by order, plus a way back to the list. #}
+    <nav class="project-pager" aria-label="More projects">
+      <div>
+        {% if previous_project %}
+          <a href="{% url 'portfolio:project' previous_project.slug %}">&larr; Previous project<span class="d-block text-small text-muted-light">{{ previous_project.title }}</span></a>
+        {% endif %}
+      </div>
+      <a href="{% url 'portfolio:projects' %}">All projects</a>
+      <div class="text-end">
+        {% if next_project %}
+          <a href="{% url 'portfolio:project' next_project.slug %}">Next project &rarr;<span class="d-block text-small text-muted-light">{{ next_project.title }}</span></a>
+        {% endif %}
+      </div>
+    </nav>
+
+  </div>
+{% endblock content %}

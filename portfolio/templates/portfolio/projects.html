@@ -8,6 +8,36 @@
 
 {% block content %}
   <div class="container py-5">
-    <p>Coming in stage 04.</p>
+
+    {# Filter pills: plain links, no JavaScript. #}
+    <nav aria-label="Filter projects by category">
+      <ul class="filter-list mb-4">
+        <li>
+          <a class="filter-pill {% if not current_category %}active{% endif %}"
+             {% if not current_category %}aria-current="true"{% endif %}
+             href="{% url 'portfolio:projects' %}">All</a>
+        </li>
+        {% for key, label in categories %}
+          <li>
+            <a class="filter-pill {% if key == current_category %}active{% endif %}"
+               {% if key == current_category %}aria-current="true"{% endif %}
+               href="{% url 'portfolio:projects' %}?category={{ key }}">{{ label }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    {% if projects %}
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for project in projects %}
+          <div class="col">
+            {% include 'portfolio/project_card.html' %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>No projects in this category yet. <a href="{% url 'portfolio:projects' %}">See all projects</a>.</p>
+    {% endif %}
+
   </div>
 {% endblock content %}

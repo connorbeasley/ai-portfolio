@@ -13,6 +13,9 @@ class Skill(models.Model):
         ('concept', 'Concepts'),
     ]
 
+    # The order categories appear on the Skills page and in tool chips.
+    CATEGORY_ORDER = ['ai-tool', 'framework', 'language', 'platform', 'concept']
+
     name = models.CharField(max_length=50, unique=True)
     # Used as the anchor id on the Skills page, like /skills/#django
     slug = models.SlugField(unique=True)
@@ -81,6 +84,12 @@ class Project(models.Model):
         """Return key_features as a list: one trimmed string per non-blank line."""
         lines = self.key_features.splitlines()
         return [line.strip() for line in lines if line.strip()]
+
+    def tools_in_order(self):
+        """Return this project's tools in Skills page order: category first, then order, then name."""
+        def sort_key(skill):
+            return (Skill.CATEGORY_ORDER.index(skill.category), skill.order, skill.name)
+        return sorted(self.tools.all(), key=sort_key)
 
 
 class Screenshot(models.Model):

@@ -266,3 +266,168 @@ button:focus-visible,
   padding: 0;
   margin: 0;
 }
+
+/* ---------- 8. Projects (build 04) ---------- */
+
+/* Category labels: muted on light, muted-light on dark. Text, not color alone, shows the category. */
+.category-label {
+  color: var(--text-muted);
+}
+
+.category-label-dark,
+.band-meta {
+  color: var(--on-ink-muted);
+}
+
+/* Project card: white, thin border, 4px top border in the project's accent color. */
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--project-accent);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(11, 18, 32, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(11, 18, 32, 0.12);
+}
+
+/* Push the "View project" link to the bottom so cards in a row line up. */
+.project-card .card-link {
+  margin-top: auto;
+  font-weight: 600;
+}
+
+/* Tool chips. */
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: var(--chip-bg);
+  color: var(--text);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.chip-link {
+  text-decoration: none;
+}
+
+.chip-link:hover {
+  background: var(--line);
+  color: var(--text);
+}
+
+.chip-more {
+  align-self: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* Category filter pills. */
+.filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+.filter-pill {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.filter-pill:hover {
+  background: var(--paper-alt);
+  color: var(--text);
+}
+
+.filter-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+
+/* Project detail header band: the accent shows as a 6px bottom edge. */
+.project-band {
+  border-bottom: 6px solid var(--project-accent);
+}
+
+/* Detail sections: separated by thin dividers. */
+.detail-section {
+  padding-top: 2rem;
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Section heading with a small accent bar to its left. */
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.section-heading::before {
+  content: "";
+  width: 4px;
+  height: 1.2em;
+  background: var(--project-accent, var(--accent));
+  border-radius: 2px;
+}
+
+/* Screenshots. */
+.shot img {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+/* Previous / All / Next links under a project. */
+.project-pager {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: start;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.project-pager a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Respect visitors who turn off motion. */
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    transition: none;
+  }
+
+  .project-card:hover,
+  .project-card:focus-within {
+    transform: none;
+  }
+}
