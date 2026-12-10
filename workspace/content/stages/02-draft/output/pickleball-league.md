@@ -17,7 +17,7 @@ The Director of Pickleball at Waco Regional visited our class to describe the pr
 Her events mean building schedules for several divisions, fitting them onto four courts without double-booking anyone, and keeping standings right when teams forfeit or drop out. Our assignment was to turn her nontechnical requests into a working website. This app builds round-robin schedules, blocks court conflicts, and updates standings from the scores people enter.
 
 ## tools
-django, python, claude-code, spec-driven-development, requirements-gathering, bootstrap, sqlite, render
+django, python, claude-code, claude, spec-driven-development, requirements-gathering, bootstrap, sqlite, render
 
 ## key_features
 One-click round-robin schedules that rotate opponents across weeks

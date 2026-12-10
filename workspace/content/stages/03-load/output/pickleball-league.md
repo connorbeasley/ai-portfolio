@@ -33,3 +33,6 @@ None are over 1 MB or wider than 2000px.
 
 ## For build 04
 - Tool chips: models.md orders skills by category (alphabetical), then order. On this page that shows AI tool and concept chips before Django and Python, though the draft lists Django and Python first. Decide in build 04 whether chips follow the draft order or a fixed category order.
+
+## Update Dec 10
+- Added the `claude` skill to the tools (I used Claude on this project as well as Claude Code). Fixture regenerated; all fixtures load on a fresh database; 52 tests pass.

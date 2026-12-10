@@ -31,7 +31,7 @@ Django Project II. The Director of Pickleball at Waco Regional, a real person, c
   - Dropout handling: a dropped team's unplayed games become forfeits (README)
   - Roles: staff director, co-admins, players, public spectator view (README)
   - Join by code, link, or in-app invite with an inbox (README)
-- Tools (skill slugs): python, django, bootstrap, html-css, sqlite, git-github, render, vs-code, claude-code, spec-driven-development, requirements-gathering (repo)
+- Tools (skill slugs): python, django, bootstrap, html-css, sqlite, git-github, render, vs-code, claude-code, claude, spec-driven-development, requirements-gathering (repo; claude added Dec 10: I also used Claude itself on this project, per me)
 - Numbers or evidence: 7 models; 25 numbered spec files; 117 automated tests, all passing on Dec 8, 2026; about 1,500 lines in views and helpers (repo, test run)
 - Process: wrote a CLAUDE.md with code rules (function-based views, the course's URL/view/template pattern, no JavaScript, no new packages, "I have to understand and explain every line"), then had Claude Code implement one spec at a time in plan mode, one commit per spec. I did a review on Dec 1 that led to specs 14 to 25, which fixed double-booking, standings order, forfeits, dates, and deploy security. (repo, me)
 - Repo link: https://github.com/connorbeasley/Django_Project_2-Pickleball

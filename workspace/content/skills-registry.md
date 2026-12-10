@@ -10,7 +10,7 @@ Categories: `ai-tool`, `framework`, `language`, `platform`, `concept` (labels in
 | 2 | n8n | n8n | ai-tool | 2 | confirmed | job-search-agent, handyman-agent |
 | 3 | google-ai-studio | Google AI Studio | ai-tool | 3 | confirmed | ai-studio-media |
 | 4 | claude-code | Claude Code | ai-tool | 4 | confirmed | pickleball-league |
-| 5 | claude | Claude | ai-tool | 5 | confirmed | job-search-agent (Claude Haiku 5.5 inside n8n) |
+| 5 | claude | Claude | ai-tool | 5 | confirmed | job-search-agent (Claude Haiku 5.5 inside n8n), handyman-agent (Claude Sonnet 4.6 inside n8n), pickleball-league |
 | 6 | chatgpt | ChatGPT | ai-tool | 6 | confirmed | (setup: me) |
 | 7 | microsoft-copilot | Microsoft Copilot | ai-tool | 7 | confirmed | (setup: me) |
 | 10 | django | Django | framework | 1 | confirmed | pickleball-league |
