@@ -46,7 +46,7 @@ n8n workflow after a successful run: a chat trigger feeds an AI agent with a Cla
 | order | image | alt_text | caption |
 |---|---|---|---|
 | 1 | img/projects/job-search-agent/02-workflow.png | The Job Search Agent workflow in n8n's editor, showing each node from the chat trigger to the Google Sheets step | The workflow in n8n's editor. The agent's model, memory, search tool, and output format connect below it. |
-| 2 | img/projects/job-search-agent/03-sheet.png | Google Sheet with eight job rows, including private credit and private equity roles in Charlotte and Dallas, under columns for job ID, title, company, location, salary, link, and posted date | The Google Sheet after asking for entry-level private equity or private credit roles in Charlotte or Dallas: eight jobs, one row each. |
+| 2 | img/projects/job-search-agent/03-sheet.png | Google Sheet with 14 private equity and private credit jobs in Charlotte, Dallas, and Highland Park, each row filled in under columns for job ID, title, company, location, salary, link, posted date, and description | The Google Sheet after asking for entry-level private equity or private credit roles in Charlotte or Dallas: one row per job, every column filled in. |
 
 ## github_url
 
@@ -81,5 +81,5 @@ For a class assignment, I built a job-search agent in n8n without writing an app
 ### Weak spots to be ready for
 - No public demo: it runs on my computer; screenshots show it working.
 - The "Error in workflow" message in the chat panel of the run screenshot.
-- In the sheet screenshot, the Description column shows dates instead of descriptions (it repeats Posted). Honest answer: the job data reached the sheet, but one field's mapping didn't come through right; I'd fix the description value in the agent's output or the Code node.
+- An earlier run put dates in the Description column; I fixed it so descriptions fill in correctly (the sheet screenshot on the page is after the fix). Be ready to say what you changed.
 - The JavaScript was AI-assisted: know what it does (turns the agent's jobs list into one row per job).

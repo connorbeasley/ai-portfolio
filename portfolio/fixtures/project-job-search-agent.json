@@ -54,8 +54,8 @@
     "fields": {
       "project": 2,
       "image": "img/projects/job-search-agent/03-sheet.png",
-      "alt_text": "Google Sheet with eight job rows, including private credit and private equity roles in Charlotte and Dallas, under columns for job ID, title, company, location, salary, link, and posted date",
-      "caption": "The Google Sheet after asking for entry-level private equity or private credit roles in Charlotte or Dallas: eight jobs, one row each.",
+      "alt_text": "Google Sheet with 14 private equity and private credit jobs in Charlotte, Dallas, and Highland Park, each row filled in under columns for job ID, title, company, location, salary, link, posted date, and description",
+      "caption": "The Google Sheet after asking for entry-level private equity or private credit roles in Charlotte or Dallas: one row per job, every column filled in.",
       "order": 2
     }
   }

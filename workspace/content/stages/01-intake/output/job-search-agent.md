@@ -8,7 +8,7 @@ Last updated: 2026-12-10
 |---|---|---|
 | `raw/job-search-agent/job-search-agent-workflow.json` | n8n workflow export (Google Sheet ID redacted; no API keys in the export, credentials are stored in n8n) | Nodes, system prompt, tool setup, model, sheet columns |
 | `raw/job-search-agent/job-search-canvas.png` | Editor view of the workflow before a run | Screenshot (how it's built) |
-| `raw/job-search-agent/job-search-sheet.png` | Google Sheet after the prompt "Search for entry level private equity or private credit roles in either Charlotte, North Carolina, or Dallas, Texas": 8 rows (Selby Jennings, Truist, Fifth Third Bank, Deloitte, Bank of America, McGuireWoods, East West Bank, LP Analyst). The Description column holds dates instead of descriptions | Screenshot (assignment step 4) |
+| `raw/job-search-agent/job-search-sheet.png` | Google Sheet after the prompt "Search for entry level private equity or private credit roles in either Charlotte, North Carolina, or Dallas, Texas": 14 rows (Selby Jennings, Corient, Cresset Capital, McGuireWoods, Fortress Investment Group, Truist, LP Analyst, Goldman Sachs, Hemans., Deloitte, Barings) with every column filled in, including Description. Replaced Dec 10 after I fixed the Description field, which an earlier run filled with dates | Screenshot (assignment step 4) |
 | `raw/job-search-agent/job-search-run.png` | The same workflow after a successful run: green checks, "8 items" into the sheet, the agent's output panel with its reply | Screenshot (proof it ran) |
 | Chat with me, Dec 10 | Assignment, my part, my answers | Facts, "In my words" |
 
@@ -61,5 +61,6 @@ Use n8n to build a "no code" AI agent that helps search for jobs. The submission
 | `job-search-canvas.png` | 02-workflow.png | The workflow in the editor | The Job Search Agent workflow in n8n's editor, showing each node from the chat trigger to the Google Sheets step |
 
 ## Gaps
-- [x] Google Sheet screenshot added Dec 10. Note: its Description column shows dates (interview prep covers it).
+- [x] Google Sheet screenshot added Dec 10, then replaced with the version after I fixed the Description field.
+- [ ] The raw workflow JSON is the version from before the Description fix. Re-export if you want the repo copy current (non-blocking).
 - [ ] Featured on the home page? (Pickleball is featured; up to two more.) Non-blocking.

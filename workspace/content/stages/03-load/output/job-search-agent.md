@@ -12,7 +12,7 @@ Registry id: 2
 |---|---|---|
 | `job-search-run.png` | `01-cover.png` | 273 KB, 1918x1002 |
 | `job-search-canvas.png` | `02-workflow.png` | 209 KB, 1918x1066 |
-| `job-search-sheet.png` | `03-sheet.png` | 229 KB, 1917x1005 |
+| `job-search-sheet.png` | `03-sheet.png` | replaced Dec 10 with the screenshot after the Description fix |
 
 ## Audit
 | Check | Result |
@@ -28,5 +28,5 @@ Registry id: 2
 
 ## Notes
 - Raw workflow JSON in the repo has the Google Sheet ID redacted; it never contained API keys (n8n keeps credentials out of exports).
-- The sheet screenshot's Description column shows dates; interview prep covers it.
+- The sheet screenshot was replaced with the version after the Description fix.
 - Assistant knowledge refresh: skipped, build 10 hasn't run yet.
