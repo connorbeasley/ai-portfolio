@@ -40,10 +40,10 @@ Date: 2026-12-10
 | `check --deploy` | PASS | n/a | Only W004, W008 (and W009 from the throwaway local key) |
 | Tests | PASS | n/a | 55 tests |
 | External links | PASS | PASS | Both repos, both code folders, Pickleball demo, GitHub profile return 200. LinkedIn blocks automated checks (999): Connor checks by hand |
-| 375px layout, keyboard focus | Connor | Connor | Manual: phone width on every page; Tab through Home and one project |
-| Linked repo: Pickleball | see below | | DEBUG is off in production; settings keep a hard-coded fallback SECRET_KEY |
+| 375px layout, keyboard focus | SKIPPED | SKIPPED | Connor's written OK to skip (Dec 10) |
+| Linked repo: Pickleball | SKIPPED | | DEBUG is off in production; fallback SECRET_KEY noted below. Connor's written OK to skip the fixes (Dec 10) |
 
-## Linked repo fixes (Pickleball, Connor decides)
+## Linked repo fixes (Pickleball): skipped per Connor, Dec 10
 | Priority | Fix |
 |---|---|
 | Should | `settings.py` falls back to a committed `django-insecure-...` key if `SECRET_KEY` isn't set. Confirm Render has `SECRET_KEY` set for that service (then production never uses the fallback), and optionally raise an error instead of falling back when DEBUG is off, like this portfolio does |
@@ -59,5 +59,4 @@ Date: 2026-12-10
 5. Ask the bubble: "What kind of job is Connor looking for?" and "What's a good lasagna recipe?"
 
 ## Open questions / TODOs
-- Homecoming tool list to confirm.
-- Re-upload `knowledge.txt` in Chatbase if not done since the movie project loaded.
+- None. Connor said not to worry about the manual checks, the Pickleball repo fixes, the Homecoming tool list, or the Chatbase re-upload (Dec 10).
