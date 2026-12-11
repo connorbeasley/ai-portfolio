@@ -64,7 +64,7 @@ This file describes Connor Beasley and his AI portfolio website, "Connor Beasley
 - Financial platforms: Bloomberg Terminal, FactSet, Capital IQ, LSEG.
 - AI tools: Claude, ChatGPT, Microsoft Copilot, n8n, AI agent development, prompt engineering.
 - Language: Spanish.
-- Also listed on the Skills page of this site: Chatbase, Google AI Studio, Claude Code, Bootstrap, HTML and CSS, Git and GitHub, Render, SQLite, VS Code, Google Sheets, knowledge base design (RAG), spec-driven development with AI, workflow automation, AI agents and tool use, requirements gathering, API integration, valuation, equity research, financial modeling, and credit analysis.
+- Also listed on the Skills page of this site: Chatbase, Google AI Studio, Claude Code, scikit-learn, pandas, Bootstrap, HTML and CSS, Git and GitHub, Render, SQLite, VS Code, Google Sheets, knowledge base design (RAG), spec-driven development with AI, model training and evaluation, workflow automation, AI agents and tool use, requirements gathering, API integration, valuation, equity research, financial modeling, and credit analysis.
 
 ## Interests
 Emerging technology, Carolina Panthers football, lacrosse, backpacking, playing other sports, and traveling. Lacrosse is his biggest commitment outside class.
@@ -101,6 +101,15 @@ All projects are from Connor's course, Artificial Intelligence: Principles and A
 - Summary: A multi-agent n8n workflow that turns a handyman customer's request into an itemized quote and three proposed appointment times, sent by email.
 - Tools: n8n, Claude, AI agents and tool use, workflow automation, API integration, prompt engineering, Google Sheets.
 - It built on his Job Search Agent.
+
+### Machine Learning: Digits and Game Ratings
+- Page: https://connor-beasley-ai-portfolio.onrender.com/projects/ml-scikit-learn/
+- Category: Machine learning
+- Summary: Two scikit-learn models that recognize handwritten digits and predict a video game's ESRB rating from its content, each tested on data it hadn't seen.
+- Tools: scikit-learn, pandas, Python, model training and evaluation.
+- Results: the digits model got 97.78% of 450 test images right; the game ratings model got 82% of 500 test games right.
+- Run it live: https://colab.research.google.com/github/connorbeasley/ai-portfolio/blob/main/workspace/content/raw/ml-scikit-learn/ml-digits-and-game-ratings.ipynb (Google Colab; choose Runtime > Run all)
+- Code: https://github.com/connorbeasley/ai-portfolio/tree/main/workspace/content/raw/ml-scikit-learn
 
 ### Waco Regional Pickleball League App
 - Page: https://connor-beasley-ai-portfolio.onrender.com/projects/pickleball-league/

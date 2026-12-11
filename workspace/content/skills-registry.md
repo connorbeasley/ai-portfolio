@@ -16,8 +16,8 @@ Categories: `ai-tool`, `framework`, `language`, `platform`, `concept` (labels in
 | 10 | django | Django | framework | 1 | confirmed | pickleball-league |
 | 11 | bootstrap | Bootstrap | framework | 2 | confirmed | pickleball-league |
 | 12 | langchain | LangChain | framework | 3 | candidate | langchain-agent |
-| 13 | scikit-learn | scikit-learn | framework | 4 | candidate | ml-scikit-learn |
-| 14 | pandas | pandas | framework | 5 | candidate | ml-scikit-learn |
+| 13 | scikit-learn | scikit-learn | framework | 4 | confirmed | ml-scikit-learn |
+| 14 | pandas | pandas | framework | 5 | confirmed | ml-scikit-learn |
 | 20 | python | Python | language | 1 | confirmed | pickleball-league |
 | 21 | html-css | HTML and CSS | language | 2 | confirmed | pickleball-league |
 | 22 | sql | SQL | language | 3 | confirmed | (setup: me) |
@@ -36,7 +36,7 @@ Categories: `ai-tool`, `framework`, `language`, `platform`, `concept` (labels in
 | 42 | spec-driven-development | Spec-driven development with AI | concept | 3 | confirmed | pickleball-league |
 | 43 | workflow-automation | Workflow automation | concept | 4 | confirmed | job-search-agent, handyman-agent |
 | 44 | ai-agents | AI agents and tool use | concept | 5 | confirmed | job-search-agent, handyman-agent, langchain-agent (also on resume) |
-| 45 | model-evaluation | Model training and evaluation | concept | 6 | candidate | ml-scikit-learn |
+| 45 | model-evaluation | Model training and evaluation | concept | 6 | confirmed | ml-scikit-learn |
 | 46 | requirements-gathering | Requirements gathering | concept | 7 | confirmed | pickleball-league |
 | 47 | valuation | Valuation | concept | 8 | confirmed | (setup: me) |
 | 48 | equity-research | Equity research | concept | 9 | confirmed | (setup: me) |

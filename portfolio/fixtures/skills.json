@@ -100,6 +100,28 @@
   },
   {
     "model": "portfolio.skill",
+    "pk": 13,
+    "fields": {
+      "name": "scikit-learn",
+      "slug": "scikit-learn",
+      "category": "framework",
+      "order": 4,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 14,
+    "fields": {
+      "name": "pandas",
+      "slug": "pandas",
+      "category": "framework",
+      "order": 5,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
     "pk": 20,
     "fields": {
       "name": "Python",
@@ -282,6 +304,17 @@
       "slug": "ai-agents",
       "category": "concept",
       "order": 5,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 45,
+    "fields": {
+      "name": "Model training and evaluation",
+      "slug": "model-evaluation",
+      "category": "concept",
+      "order": 6,
       "note": ""
     }
   },

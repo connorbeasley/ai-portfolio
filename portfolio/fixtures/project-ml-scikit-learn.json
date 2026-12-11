@@ -1,0 +1,59 @@
+[
+  {
+    "model": "portfolio.project",
+    "pk": 5,
+    "fields": {
+      "title": "Machine Learning: Digits and Game Ratings",
+      "slug": "ml-scikit-learn",
+      "order": 6,
+      "category": "ml",
+      "course_label": "Artificial Intelligence: Principles and Applications",
+      "summary": "Two scikit-learn models that recognize handwritten digits and predict a video game's ESRB rating from its content, each tested on data it hadn't seen.",
+      "business_problem": "Sorting things into categories by hand is slow when there are thousands of them, like the handwritten ZIP codes a postal service has to read on every letter. A classification model learns from examples that are already labeled, then sorts new ones on its own.\n\nThese two class models show the full process on two datasets: train on one part of the data, test on the rest, and check exactly where the model goes wrong. The same steps apply to other large data sets, from company-level data analysis to trading and investing decisions.",
+      "tools": [
+        13,
+        14,
+        20,
+        45
+      ],
+      "key_features": "Recognizes handwritten digits 0 to 9 from 8-by-8 pixel images\nPredicts a game's ESRB rating from its console and 31 content descriptors, like blood or crude humor\nTrains on one set of data and tests on data the model hasn't seen\nMeasures accuracy and lists every wrong prediction\nConfusion matrix heat maps that show which ratings or digits get mixed up",
+      "role": "I built both models solo in Python for class. My professor helped me understand the project most; I used AI afterward to explain more nuanced questions. The digits model follows the class walkthrough step by step. For the assignment, I applied the same steps to the professor's video game data: I loaded the CSV files with pandas, trained the model, turned the rating numbers into names, and charted where it went wrong.",
+      "challenge": "The hardest part was understanding what the packages we installed actually did, since we didn't have much class time to review them. The game ratings model also showed a challenge of its own: it got 82% of the 500 test games right, but it often mixed up neighboring ratings, like predicting Teen for 26 of 90 Mature games. My professor helped me understand it, and afterward I used AI to explain the more nuanced questions.",
+      "lessons_learned": "I learned how important training data is for these models, and how much bias or mistakes in that data can influence the results. Next time I would take more time on my own to read up on the packages we installed, especially their coding syntax, so I understand what I'm doing while I'm doing it.",
+      "image": "img/projects/ml-scikit-learn/01-cover.png",
+      "image_alt": "Heat map of the game ratings model's predictions: actual ratings down the side, predicted across the top, with most games on the diagonal and Mature games often predicted as Teen",
+      "github_url": "https://github.com/connorbeasley/ai-portfolio/tree/main/workspace/content/raw/ml-scikit-learn",
+      "demo_url": "https://colab.research.google.com/github/connorbeasley/ai-portfolio/blob/main/workspace/content/raw/ml-scikit-learn/ml-digits-and-game-ratings.ipynb",
+      "demo_label": "Run it in Colab",
+      "demo_note": "Opens both models in Google Colab. Choose Runtime > Run all; results appear in under a minute. Needs a Google sign-in.",
+      "related_project": null,
+      "related_label": "",
+      "accent_color": "#1D4ED8",
+      "featured": false,
+      "is_published": true,
+      "date_completed": "2026-11-01"
+    }
+  },
+  {
+    "model": "portfolio.screenshot",
+    "pk": 501,
+    "fields": {
+      "project": 5,
+      "image": "img/projects/ml-scikit-learn/02-digits-samples.png",
+      "alt_text": "A grid of 24 handwritten digit images from scikit-learn's digits dataset, each labeled with the digit it shows",
+      "caption": "Exploring the data first: 24 sample digits, each with the label the model learns from.",
+      "order": 1
+    }
+  },
+  {
+    "model": "portfolio.screenshot",
+    "pk": 502,
+    "fields": {
+      "project": 5,
+      "image": "img/projects/ml-scikit-learn/03-digits-confusion-matrix.png",
+      "alt_text": "Heat map of the digits model's predictions for digits 0 to 9, nearly all on the diagonal, with a few 8s predicted as other digits",
+      "caption": "The digits model got 97.78% of 450 test images right. 8s were the hardest, with 39 of 44 correct.",
+      "order": 2
+    }
+  }
+]
