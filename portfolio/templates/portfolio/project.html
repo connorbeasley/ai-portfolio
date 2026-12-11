@@ -59,7 +59,7 @@
       <h2 class="section-heading">Tools used</h2>
       <ul class="chip-list">
         {% for skill in tools %}
-          <li><a class="chip chip-link" href="{% url 'portfolio:skills' %}#{{ skill.slug }}">{{ skill.name }}</a></li>
+          <li><a class="chip chip-link" href="{% url 'portfolio:skills' %}#skill-{{ skill.slug }}">{{ skill.name }}</a></li>
         {% endfor %}
       </ul>
     </section>

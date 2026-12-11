@@ -453,7 +453,7 @@ button:focus-visible,
   scroll-margin-top: 1.5rem;
 }
 
-/* The skill a chip linked to (/skills/#django) gets an outline and a light background. CSS only. */
+/* The skill a chip linked to (/skills/#skill-django) gets an outline and a light background. CSS only. */
 .skill-card:target {
   outline: 2px solid var(--accent);
   background: var(--chip-bg);

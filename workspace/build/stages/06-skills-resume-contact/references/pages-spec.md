@@ -7,7 +7,7 @@ Header band: "Skills", subtitle "Tools and concepts I've used, linked to the pro
 - One section per category, in this order: AI tools, Frameworks and libraries, Languages, Platforms and dev tools, Concepts. Hide a category with no skills.
 - Each category: h2, then a responsive grid of skill cards (3 columns desktop, 2 tablet, 1 mobile).
 - Skill card: `id="<slug>"` on the card, name (h3), `note` if set, then "Used in:" followed by linked project titles (published only). If a skill has no published projects, leave the "Used in" line out.
-- `:target` style: when the URL ends in `#<slug>`, that card gets a 2px accent outline and a light accent background. Add `scroll-margin-top` so the navbar doesn't cover it.
+- `:target` style: when the URL ends in `#skill-<slug>` (ids are prefixed with `skill-` so a slug like `chatbase` never becomes a JavaScript global and breaks the Chatbase script), that card gets a 2px accent outline and a light accent background. Add `scroll-margin-top` so the navbar doesn't cover it.
 - View: get all skills ordered by category then order, and prefetch published projects (`Prefetch('projects', queryset=Project.objects.filter(is_published=True))`). Group in the view into a list of `(category label, skills)` so the template stays simple. One-line comment on the prefetch.
 
 ## Resume (`/resume/`, name `resume`)

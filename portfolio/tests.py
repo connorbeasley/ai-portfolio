@@ -165,7 +165,7 @@ class ProjectPagesTests(TestCase):
 
     def test_chips_link_to_skills_page(self):
         response = self.client.get(reverse('portfolio:project', args=['web-one']))
-        self.assertContains(response, 'href="/skills/#django"')
+        self.assertContains(response, 'href="/skills/#skill-django"')
 
     def test_tools_follow_skills_page_order(self):
         names = [skill.name for skill in self.web.tools_in_order()]
@@ -247,8 +247,15 @@ class SkillsResumeContactTests(TestCase):
 
     def test_skill_cards_have_anchor_ids_and_notes(self):
         response = self.client.get(reverse('portfolio:skills'))
-        self.assertContains(response, 'id="django"')
+        self.assertContains(response, 'id="skill-django"')
         self.assertContains(response, 'Powers the chat assistant.')
+
+    def test_no_skill_id_matches_the_chatbase_global(self):
+        # id="chatbase" would make window.chatbase an element and stop the chat bubble from loading.
+        # (setUp already creates the Chatbase skill.)
+        response = self.client.get(reverse('portfolio:skills'))
+        self.assertNotContains(response, 'id="chatbase"')
+        self.assertContains(response, 'id="skill-chatbase"')
 
     def test_resume_has_pdf_download_and_published_projects(self):
         response = self.client.get(reverse('portfolio:resume'))
@@ -303,7 +310,7 @@ class HomeAboutTests(TestCase):
 
     def test_home_top_skills_come_from_published_projects(self):
         response = self.client.get(reverse('portfolio:index'))
-        self.assertContains(response, 'href="/skills/#django"')
+        self.assertContains(response, 'href="/skills/#skill-django"')
         self.assertNotContains(response, 'Secret Tool')
 
     def test_about_profile_flow(self):

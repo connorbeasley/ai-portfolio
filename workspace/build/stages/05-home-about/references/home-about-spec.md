@@ -20,7 +20,7 @@ Sections, top to bottom:
 
 3. **What I work with** (light alt background)
    - h2 "What I work with"
-   - Up to 12 skill chips, chosen as the skills used by the most published projects (count `projects`), each linking to `/skills/#<slug>`
+   - Up to 12 skill chips, chosen as the skills used by the most published projects (count `projects`), each linking to `/skills/#skill-<slug>`
    - Link: "All skills"
 
 4. **Call to action** (dark band)

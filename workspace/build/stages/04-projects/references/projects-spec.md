@@ -26,7 +26,7 @@ Body sections in this exact order, each an `<h2>` with the accent bar:
 | # | Heading text | Field | Display |
 |---|---|---|---|
 | D3 | The business problem | `business_problem` | Paragraphs (`linebreaks` filter) |
-| D4 | Tools used | `tools` | Chips linking to `/skills/#<slug>`, in skill order |
+| D4 | Tools used | `tools` | Chips linking to `/skills/#skill-<slug>`, in skill order |
 | D5 | Key features | `features_list()` | Bulleted list |
 | D6 | My role | `role` | Paragraphs |
 | D7 | Biggest challenge | `challenge` | Paragraphs |

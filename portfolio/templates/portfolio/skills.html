@@ -14,8 +14,9 @@
         <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
           {% for skill in skills %}
             <div class="col">
-              {# The id lets project chips link straight here, like /skills/#django. #}
-              <article class="skill-card h-100" id="{{ skill.slug }}">
+              {# The id lets project chips link straight here, like /skills/#skill-django. #}
+              {# The "skill-" prefix matters: a bare id="chatbase" becomes window.chatbase and breaks the chat bubble. #}
+              <article class="skill-card h-100" id="skill-{{ skill.slug }}">
                 <h3 class="mb-1">{{ skill.name }}</h3>
                 {% if skill.note %}
                   <p class="text-small text-muted-light mb-2">{{ skill.note }}</p>
