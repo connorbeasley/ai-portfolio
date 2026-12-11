@@ -9,7 +9,7 @@ shopt -s nullglob
 # 1. Build the database tables.
 python manage.py migrate
 
-# 2. Load skills and every project in ONE call, so projects can point at skills. Never sample.json.
+# 2. Load skills and every project in ONE call, so projects can point at skills.
 python manage.py loaddata portfolio/fixtures/skills.json portfolio/fixtures/project-*.json
 
 # 3. Create my admin login from Render's DJANGO_SUPERUSER_* variables.

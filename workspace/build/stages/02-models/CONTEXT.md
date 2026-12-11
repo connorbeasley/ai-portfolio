@@ -15,7 +15,7 @@ Create the three models that hold all portfolio content, register them in the Dj
 1. Write the models in `portfolio/models.py` exactly as named in `models.md`. Field names must match because content fixtures depend on them.
 2. `makemigrations`, `migrate`.
 3. Register all three in `portfolio/admin.py` as described in `models.md` "Admin".
-4. Write `portfolio/fixtures/sample.json` per `models.md` "Sample fixture". It's fake data for local testing only and never loads on Render.
+4. (Done Dec 8, removed Dec 10.) A fake `sample.json` fixture was used to test layouts before real content existed. Once real projects loaded it was deleted; test with the real `project-*.json` fixtures instead.
 5. Add the tests listed in the Audit.
 6. Create a local superuser (`createsuperuser`) and check the admin by hand.
 7. Run the audit. Write `output/stage-notes.md`. Stop.
@@ -37,5 +37,4 @@ Create the three models that hold all portfolio content, register them in the Dj
 | Artifact | Location | Format |
 |---|---|---|
 | Models, migration, admin | `portfolio/` | Code |
-| Sample fixture | `portfolio/fixtures/sample.json` | Django fixture JSON |
 | Stage notes | `output/stage-notes.md` | Format in `../../CONTEXT.md` |

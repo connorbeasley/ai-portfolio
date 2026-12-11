@@ -7,7 +7,7 @@ The SQLite database is never committed. Every time Render starts the app, `start
 ## start.sh (what it must do, in order)
 
 1. `python manage.py migrate`
-2. Load `portfolio/fixtures/skills.json` and every `portfolio/fixtures/project-*.json` in **one** `loaddata` call (one call lets projects point at skills and at each other). Never load `sample.json`. If no project fixtures exist yet, load just skills and keep going.
+2. Load `portfolio/fixtures/skills.json` and every `portfolio/fixtures/project-*.json` in **one** `loaddata` call (one call lets projects point at skills and at each other). If no project fixtures exist yet, load just skills and keep going.
 3. Create the superuser from environment variables with `python manage.py createsuperuser --noinput`. Django reads `DJANGO_SUPERUSER_USERNAME`, `DJANGO_SUPERUSER_EMAIL`, `DJANGO_SUPERUSER_PASSWORD` on its own. If the user already exists, keep going instead of crashing (`|| true`, with a comment saying why).
 4. `gunicorn ai_portfolio.wsgi:application`
 

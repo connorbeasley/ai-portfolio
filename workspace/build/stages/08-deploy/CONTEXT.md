@@ -30,7 +30,7 @@ Two parts. **Part A (`build 08 rehearsal`)** runs the exact production setup on 
 | Part | Check | Pass condition |
 |---|---|---|
 | A | Fresh start | Delete `db.sqlite3`, run the start steps, every real project and skill appears |
-| A | No sample data | `sample.json` is never loaded by `start.sh` |
+| A | No sample data | No "Sample Project" on any page; `start.sh` loads only `skills.json` and `project-*.json` |
 | A | Re-run safe | Running the start steps twice in a row doesn't error or duplicate anything |
 | A | Production mode | With `RENDER=1` set, pages load under gunicorn with CSS, images, and resume PDF served by WhiteNoise |
 | A | Production 404 | A bad URL shows the styled 404, not the yellow debug page |

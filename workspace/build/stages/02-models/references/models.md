@@ -86,4 +86,4 @@ Default ordering: `order`.
 
 ## Sample fixture
 
-`portfolio/fixtures/sample.json`: 3 skills and 2 obviously fake projects ("Sample Project One", "Sample Project Two") with every field filled, 1 screenshot each, image paths pointing at `img/projects/sample/placeholder.png` (create a simple placeholder PNG). Lets stages 03 to 07 be tested before real content exists. Never loaded by `start.sh`.
+Removed Dec 10: `sample.json` (2 fake projects, 3 fake skills, a placeholder image) was deleted once the real projects were loaded. Stages test with the real fixtures; tests build their own data in code.

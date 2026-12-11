@@ -56,4 +56,3 @@ Django fixture JSON: a list of objects, each with `model`, `pk`, and `fields`. F
 - Skill `note`: from the skills registry's `note` column (blank cell = `""`).
 - Escape quotes inside strings (`\"`). Use straight quotes in the JSON syntax; curly quotes inside text are fine.
 - Fixtures load all together in one `loaddata` call, so a project can point at skills defined in `skills.json`.
-- `sample.json` is never touched by this stage.

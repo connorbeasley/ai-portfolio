@@ -11,7 +11,7 @@ Build the three remaining required pages. Skills is data-driven; Resume and Cont
 | Config | `../../../_config/voice-rules.md` | "Register by page", "Hard constraints" | Labels and short copy |
 | Config | `../../../_config/design-system.md` | "Components", "Accessibility and Responsive Rules" | Visual rules |
 | Assignment | `../../../shared/assignment.md` | R5, R6, R7, M2 | Required pages and optional Skills model |
-| Data | `portfolio/fixtures/` | `sample.json`, `skills.json` if it exists | Data to test with |
+| Data | `portfolio/fixtures/` | `skills.json` and every `project-*.json` | Data to test with |
 
 ## Process
 
