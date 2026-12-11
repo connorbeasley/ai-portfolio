@@ -18,7 +18,7 @@ Date: 2026-12-10
 | R1 to R7 pages load from the navbar | PASS | PASS | All 200; every page linked in the navbar |
 | R4 project detail pages | PASS | PASS | 6 published |
 | R8 models, views, templates, auth | PASS | PASS | Edit page redirects anonymous visitors to login; login page loads |
-| P1 Chatbase on every page | PASS | PENDING | Script on all 14 pages. Live Skills page still serves the old `id="chatbase"` until the fix deploys |
+| P1 Chatbase on every page | PASS | PASS | Script on all 14 pages; live Skills page now has `id="skill-chatbase"` (fix deployed) |
 | P1 test questions | PASS (Dec 10, build 10) | PASS | Connor confirmed answers; re-ask one before the interview |
 | P2 n8n | PASS | PASS | Job Search Agent and Handyman Agent |
 | P3 LangChain | PASS | PASS | LangChain Chatbot (Claude), Colab demo tested by Connor |
@@ -59,6 +59,5 @@ Date: 2026-12-10
 5. Ask the bubble: "What kind of job is Connor looking for?" and "What's a good lasagna recipe?"
 
 ## Open questions / TODOs
-- Render hasn't deployed commit 4ec3145 (Skills page fix) yet; use Manual Deploy if needed, then re-check /skills/.
 - Homecoming tool list to confirm.
 - Re-upload `knowledge.txt` in Chatbase if not done since the movie project loaded.
