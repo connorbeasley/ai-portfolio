@@ -78,6 +78,17 @@
   },
   {
     "model": "portfolio.skill",
+    "pk": 8,
+    "fields": {
+      "name": "Gemini",
+      "slug": "gemini",
+      "category": "ai-tool",
+      "order": 8,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
     "pk": 10,
     "fields": {
       "name": "Django",
@@ -392,6 +403,17 @@
       "slug": "api-integration",
       "category": "concept",
       "order": 12,
+      "note": ""
+    }
+  },
+  {
+    "model": "portfolio.skill",
+    "pk": 52,
+    "fields": {
+      "name": "AI image and video generation",
+      "slug": "image-video-generation",
+      "category": "concept",
+      "order": 13,
       "note": ""
     }
   }

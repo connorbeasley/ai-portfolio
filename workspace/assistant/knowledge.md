@@ -64,7 +64,7 @@ This file describes Connor Beasley and his AI portfolio website, "Connor Beasley
 - Financial platforms: Bloomberg Terminal, FactSet, Capital IQ, LSEG.
 - AI tools: Claude, ChatGPT, Microsoft Copilot, n8n, AI agent development, prompt engineering.
 - Language: Spanish.
-- Also listed on the Skills page of this site: Chatbase, Google AI Studio, Claude Code, LangChain, scikit-learn, pandas, Bootstrap, HTML and CSS, Git and GitHub, Render, SQLite, VS Code, Google Sheets, knowledge base design (RAG), spec-driven development with AI, model training and evaluation, workflow automation, AI agents and tool use, requirements gathering, API integration, valuation, equity research, financial modeling, and credit analysis.
+- Also listed on the Skills page of this site: Chatbase, Google AI Studio, Gemini, Claude Code, LangChain, scikit-learn, pandas, Bootstrap, HTML and CSS, Git and GitHub, Render, SQLite, VS Code, Google Sheets, knowledge base design (RAG), spec-driven development with AI, model training and evaluation, AI image and video generation, workflow automation, AI agents and tool use, requirements gathering, API integration, valuation, equity research, financial modeling, and credit analysis.
 
 ## Interests
 Emerging technology, Carolina Panthers football, lacrosse, backpacking, playing other sports, and traveling. Lacrosse is his biggest commitment outside class.
@@ -110,6 +110,14 @@ All projects are from Connor's course, Artificial Intelligence: Principles and A
 - It has no tools yet, so it answers and remembers the conversation but doesn't take actions.
 - Run it live: https://colab.research.google.com/github/connorbeasley/ai-portfolio/blob/main/workspace/content/raw/langchain-agent/langchain-chatbot.ipynb (Google Colab; needs an Anthropic API key in Colab Secrets)
 - Code: https://github.com/connorbeasley/ai-portfolio/tree/main/workspace/content/raw/langchain-agent
+
+### Homecoming: AI Movie Trailer
+- Page: https://connor-beasley-ai-portfolio.onrender.com/projects/ai-studio-media/
+- Category: Generative media
+- Summary: An AI-made mystery movie pitch starring my team: three posters and a 30-second trailer that turn us into characters at Baylor Homecoming.
+- Team project with Ryan, Jake, and Nate. Connor developed the movie idea as a whole, helped create the character images, and helped guide the posters. His character is Connor, "The Insider."
+- Tools: Google AI Studio, ChatGPT, Gemini, prompt engineering, AI image and video generation.
+- Watch the trailer: https://connor-beasley-ai-portfolio.onrender.com/static/files/projects/ai-studio-media/homecoming-trailer.mp4
 
 ### Machine Learning: Digits and Game Ratings
 - Page: https://connor-beasley-ai-portfolio.onrender.com/projects/ml-scikit-learn/

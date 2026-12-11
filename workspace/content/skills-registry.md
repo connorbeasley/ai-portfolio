@@ -11,8 +11,9 @@ Categories: `ai-tool`, `framework`, `language`, `platform`, `concept` (labels in
 | 3 | google-ai-studio | Google AI Studio | ai-tool | 3 | confirmed | ai-studio-media |
 | 4 | claude-code | Claude Code | ai-tool | 4 | confirmed | pickleball-league |
 | 5 | claude | Claude | ai-tool | 5 | confirmed | job-search-agent (Claude Haiku 5.5 inside n8n), handyman-agent (Claude Sonnet 4.6 inside n8n), pickleball-league |
-| 6 | chatgpt | ChatGPT | ai-tool | 6 | confirmed | (setup: me) |
+| 6 | chatgpt | ChatGPT | ai-tool | 6 | confirmed | (setup: me), ai-studio-media |
 | 7 | microsoft-copilot | Microsoft Copilot | ai-tool | 7 | confirmed | (setup: me) |
+| 8 | gemini | Gemini | ai-tool | 8 | confirmed | ai-studio-media |
 | 10 | django | Django | framework | 1 | confirmed | pickleball-league |
 | 11 | bootstrap | Bootstrap | framework | 2 | confirmed | pickleball-league |
 | 12 | langchain | LangChain | framework | 3 | confirmed | langchain-agent |
@@ -43,6 +44,7 @@ Categories: `ai-tool`, `framework`, `language`, `platform`, `concept` (labels in
 | 49 | financial-modeling | Financial modeling | concept | 10 | confirmed | (setup: me) |
 | 50 | credit-analysis | Credit analysis | concept | 11 | confirmed | (setup: me) |
 | 51 | api-integration | API integration | concept | 12 | confirmed | job-search-agent (Adzuna jobs API, Google OAuth) |
+| 52 | image-video-generation | AI image and video generation | concept | 13 | confirmed | ai-studio-media |
 
 ## Rules
 

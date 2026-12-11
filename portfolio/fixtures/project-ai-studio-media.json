@@ -1,0 +1,71 @@
+[
+  {
+    "model": "portfolio.project",
+    "pk": 4,
+    "fields": {
+      "title": "Homecoming: AI Movie Trailer",
+      "slug": "ai-studio-media",
+      "order": 5,
+      "category": "media",
+      "course_label": "Artificial Intelligence: Principles and Applications",
+      "summary": "An AI-made mystery movie pitch starring my team: three posters and a 30-second trailer that turn us into characters at Baylor Homecoming.",
+      "business_problem": "Marketing teams produce posters and video for every campaign, and that takes time and money. Generative AI can draft that content fast, but only if someone can direct it: keep characters consistent, name the right details, and revise when the first result misses.\n\nFor this class challenge, my team acted as a movie studio pitching a $100 million film. We turned ourselves into the cast and built the posters and trailer with several AI tools, the kind of AI-assisted marketing work that goes beyond chatting with an LLM.",
+      "tools": [
+        3,
+        8,
+        6,
+        40,
+        52
+      ],
+      "key_features": "An original mystery movie set during Baylor Homecoming, with a story, conflict, and stakes\nFour teammates turned into AI characters from our own photos, built to stay recognizable in every image\nThree posters (Hero, World, Mystery), each with its own tagline\nA 30-second AI-generated trailer\nTwo documented prompt revisions showing what changed and why",
+      "role": "We were a team of four: Ryan, Jake, Nate, and me. I developed the movie idea as a whole, helped create our character images, and helped guide how we made the posters. In the movie I'm Connor, \"The Insider,\" who knows everyone, including the influencer's circle.",
+      "challenge": "The hardest part was keeping our characters consistent across every scene and poster. We solved it by taking as many photos of ourselves as possible and being extra descriptive in our prompts. On the Mystery poster, \"put a red X over Nate\" kept landing on Ryan until we described Nate by his look and position: the blonde-haired character on the far left.",
+      "lessons_learned": "We learned that it takes a lot more information than we expected to make an AI movie feasible, at least on free plans. Our prompt revisions showed it: naming real Baylor landmarks, like the bonfire and Pat Neff Hall, fixed a generic-looking campus better than a longer prompt would have. With more time, I'd want credits for a paid video model to see if it could handle the same work with less information.",
+      "image": "img/projects/ai-studio-media/01-cover.jpg",
+      "image_alt": "Homecoming hero poster: four friends at night in front of a lit Baylor tower, a hooded figure in the sky above, tagline \"This year, everyone is on the list.\"",
+      "github_url": "",
+      "demo_url": "https://connor-beasley-ai-portfolio.onrender.com/static/files/projects/ai-studio-media/homecoming-trailer.mp4",
+      "demo_label": "Watch the trailer",
+      "demo_note": "The 30-second trailer opens in your browser's video player.",
+      "related_project": null,
+      "related_label": "",
+      "accent_color": "#BE185D",
+      "featured": false,
+      "is_published": true,
+      "date_completed": "2026-10-01"
+    }
+  },
+  {
+    "model": "portfolio.screenshot",
+    "pk": 401,
+    "fields": {
+      "project": 4,
+      "image": "img/projects/ai-studio-media/02-cast.jpg",
+      "alt_text": "Four character cards at a nighttime Baylor Homecoming: Ryan the Leader, Jake the Skeptic, Connor the Insider, and Nate the Investigator",
+      "caption": "Meet the cast: each of us became a character, built from our own photos.",
+      "order": 1
+    }
+  },
+  {
+    "model": "portfolio.screenshot",
+    "pk": 402,
+    "fields": {
+      "project": 4,
+      "image": "img/projects/ai-studio-media/03-poster-world.jpg",
+      "alt_text": "Homecoming world poster: a huge bonfire and crowd in front of a green-lit Baylor tower, tagline \"The biggest night. The darkest secrets.\"",
+      "caption": "The World poster: Homecoming night at Baylor.",
+      "order": 2
+    }
+  },
+  {
+    "model": "portfolio.screenshot",
+    "pk": 403,
+    "fields": {
+      "project": 4,
+      "image": "img/projects/ai-studio-media/04-poster-mystery.jpg",
+      "alt_text": "Homecoming mystery poster: a worn photo of the four friends with a red X over Nate, tagline \"They came to celebrate. Some left early.\"",
+      "caption": "The Mystery poster. Getting the red X onto Nate, not Ryan, took three prompts.",
+      "order": 3
+    }
+  }
+]
