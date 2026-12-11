@@ -7,7 +7,7 @@ Last updated: 2026-12-10
 | File | What it is | Use for |
 |---|---|---|
 | `raw/langchain-agent/simple_chatbot_1.py` | My one-question chatbot, copied from `C:\Users\conno\Documents\LangChain\langchain_project_1` (the professor's `langchain_project_1` repo with my work added, Oct 27) | Facts, code |
-| `raw/langchain-agent/simple_chatbot_2.py` | My interactive chat version (saved without `.py` in my folder) | Facts, code |
+| `raw/langchain-agent/simple_chatbot_2.py` | My interactive chat version (saved without `.py` in my folder). Fixed Dec 10: printed `.content`, which showed a raw list with a thinking `signature` when Claude thought before answering; now prints `.text`, like `simple_chatbot_1.py`. Tested with the question that broke | Facts, code |
 | `raw/langchain-agent/check_models.py` | Lists the Claude models my API key can use | Context |
 | `raw/langchain-agent/simple_chatbot_1-output-2026-12-10.txt` | Full output of `simple_chatbot_1.py`, run by Claude on Dec 10 with my new key | Evidence |
 | `raw/langchain-agent/langchain-run.png` | Terminal-style image of that run (command plus the first part of the real answer) | Cover |

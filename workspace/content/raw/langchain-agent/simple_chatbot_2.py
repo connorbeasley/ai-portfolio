@@ -38,7 +38,7 @@ while True:
     result = agent.invoke({"messages": messages})
 
     try:
-        reply = result["messages"][-1].content
+        reply = result["messages"][-1].text
     except Exception as e:
         reply = str(e)
 

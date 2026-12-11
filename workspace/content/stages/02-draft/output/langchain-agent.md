@@ -85,4 +85,5 @@ In class we learned how to build an agent in code with LangChain and an LLM API.
 - My business answer mentioned retrieval and testing; this project has memory but no retrieval or tests. Don't claim those for this project.
 - The project started from my professor's `langchain_project_1` repo; my files are the two chatbots.
 - My first API key stopped working; I made a new one on Dec 10. Colab needs the key in Secrets, and each run costs a few cents.
+- Bug found Dec 10 in Colab: the chat printed `.content`, so when Claude "thought" first, the reply showed as a raw list with a `signature`. Fixed by printing `.text` (what `simple_chatbot_1.py` already did). Good story: testing found it, one-word fix.
 - Small quirks if asked: `simple_chatbot_2` was saved without `.py` in my folder, and `input("You:".strip())` strips the prompt text, not the user's input.
