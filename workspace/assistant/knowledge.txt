@@ -64,7 +64,7 @@ This file describes Connor Beasley and his AI portfolio website, "Connor Beasley
 - Financial platforms: Bloomberg Terminal, FactSet, Capital IQ, LSEG.
 - AI tools: Claude, ChatGPT, Microsoft Copilot, n8n, AI agent development, prompt engineering.
 - Language: Spanish.
-- Also listed on the Skills page of this site: Chatbase, Google AI Studio, Claude Code, scikit-learn, pandas, Bootstrap, HTML and CSS, Git and GitHub, Render, SQLite, VS Code, Google Sheets, knowledge base design (RAG), spec-driven development with AI, model training and evaluation, workflow automation, AI agents and tool use, requirements gathering, API integration, valuation, equity research, financial modeling, and credit analysis.
+- Also listed on the Skills page of this site: Chatbase, Google AI Studio, Claude Code, LangChain, scikit-learn, pandas, Bootstrap, HTML and CSS, Git and GitHub, Render, SQLite, VS Code, Google Sheets, knowledge base design (RAG), spec-driven development with AI, model training and evaluation, workflow automation, AI agents and tool use, requirements gathering, API integration, valuation, equity research, financial modeling, and credit analysis.
 
 ## Interests
 Emerging technology, Carolina Panthers football, lacrosse, backpacking, playing other sports, and traveling. Lacrosse is his biggest commitment outside class.
@@ -101,6 +101,15 @@ All projects are from Connor's course, Artificial Intelligence: Principles and A
 - Summary: A multi-agent n8n workflow that turns a handyman customer's request into an itemized quote and three proposed appointment times, sent by email.
 - Tools: n8n, Claude, AI agents and tool use, workflow automation, API integration, prompt engineering, Google Sheets.
 - It built on his Job Search Agent.
+
+### LangChain Chatbot (Claude)
+- Page: https://connor-beasley-ai-portfolio.onrender.com/projects/langchain-agent/
+- Category: AI agent
+- Summary: A Python chatbot built with LangChain and Claude that answers questions and remembers the conversation, written as code instead of in a visual tool.
+- Tools: Claude, LangChain, Python, prompt engineering, AI agents and tool use, API integration.
+- It has no tools yet, so it answers and remembers the conversation but doesn't take actions.
+- Run it live: https://colab.research.google.com/github/connorbeasley/ai-portfolio/blob/main/workspace/content/raw/langchain-agent/langchain-chatbot.ipynb (Google Colab; needs an Anthropic API key in Colab Secrets)
+- Code: https://github.com/connorbeasley/ai-portfolio/tree/main/workspace/content/raw/langchain-agent
 
 ### Machine Learning: Digits and Game Ratings
 - Page: https://connor-beasley-ai-portfolio.onrender.com/projects/ml-scikit-learn/

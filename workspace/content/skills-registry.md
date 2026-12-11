@@ -15,7 +15,7 @@ Categories: `ai-tool`, `framework`, `language`, `platform`, `concept` (labels in
 | 7 | microsoft-copilot | Microsoft Copilot | ai-tool | 7 | confirmed | (setup: me) |
 | 10 | django | Django | framework | 1 | confirmed | pickleball-league |
 | 11 | bootstrap | Bootstrap | framework | 2 | confirmed | pickleball-league |
-| 12 | langchain | LangChain | framework | 3 | candidate | langchain-agent |
+| 12 | langchain | LangChain | framework | 3 | confirmed | langchain-agent |
 | 13 | scikit-learn | scikit-learn | framework | 4 | confirmed | ml-scikit-learn |
 | 14 | pandas | pandas | framework | 5 | confirmed | ml-scikit-learn |
 | 20 | python | Python | language | 1 | confirmed | pickleball-league |

@@ -1,0 +1,50 @@
+[
+  {
+    "model": "portfolio.project",
+    "pk": 3,
+    "fields": {
+      "title": "LangChain Chatbot (Claude)",
+      "slug": "langchain-agent",
+      "order": 4,
+      "category": "agent",
+      "course_label": "Artificial Intelligence: Principles and Applications",
+      "summary": "A Python chatbot built with LangChain and Claude that answers questions and remembers the conversation, written as code instead of in a visual tool.",
+      "business_problem": "Companies adding AI features to their own products can't always use visual tools like n8n or Chatbase, because the assistant has to live inside their software and follow their own logic. That takes developers who can write the code around an LLM themselves.\n\nThis chatbot is that foundation in about 50 lines of Python: it connects to Claude through the Anthropic API, sets the assistant's behavior with a system prompt, and keeps the chat history so follow-up questions make sense. Because it's plain code, it can live in version control and grow with custom logic, which matters most where reliability and customization count more than build speed.",
+      "tools": [
+        12,
+        5,
+        20,
+        44,
+        51,
+        40
+      ],
+      "key_features": "Built in Python with LangChain's agent framework and Claude through the Anthropic API\nA system prompt that keeps answers clear, concise, and professional\nRemembers the conversation by sending the chat history with each new message\nChats live in the terminal; type \"bye\" or \"exit\" to stop\nKeeps the API key in a .env file, out of the code",
+      "role": "I built it solo in class while we learned the fundamentals of building an agent with LangChain and an LLM API, with help from my professor. I wrote two versions: one that sends a single question and prints Claude's answer, and one that runs a live chat and keeps the history. The agent has no tools yet, so it answers and remembers but doesn't take actions.",
+      "challenge": "The hardest part was that I had never used LangChain before. I worked through it by asking questions in class and, in my own time, using AI to learn more about what I had built.",
+      "lessons_learned": "I learned how to work with LangChain, and how writing an agent in code is a different way of building one than n8n or Chatbase. Instead of connecting blocks in a visual tool, every step, from the model to the chat history, is a line of Python I can read and change. It was my first time using it, so I focused on doing my best with the fundamentals.",
+      "image": "img/projects/langchain-agent/01-cover.png",
+      "image_alt": "Terminal running simple_chatbot_1.py, with Claude's answer to \"Explain Machine Learning for a college student\" starting with what machine learning is and its three main types",
+      "github_url": "https://github.com/connorbeasley/ai-portfolio/tree/main/workspace/content/raw/langchain-agent",
+      "demo_url": "https://colab.research.google.com/github/connorbeasley/ai-portfolio/blob/main/workspace/content/raw/langchain-agent/langchain-chatbot.ipynb",
+      "demo_label": "Run it in Colab",
+      "demo_note": "Needs an Anthropic API key saved in Colab Secrets as ANTHROPIC_API_KEY. The last cell is a live chat.",
+      "related_project": null,
+      "related_label": "",
+      "accent_color": "#047857",
+      "featured": false,
+      "is_published": true,
+      "date_completed": "2026-10-01"
+    }
+  },
+  {
+    "model": "portfolio.screenshot",
+    "pk": 301,
+    "fields": {
+      "project": 3,
+      "image": "img/projects/langchain-agent/02-code.png",
+      "alt_text": "The 50 lines of simple_chatbot_2.py: the Claude model, the agent with its system prompt, and a chat loop that saves each message to the chat history",
+      "caption": "The chat version: the model, the agent's system prompt, and a loop that saves every message to the chat history.",
+      "order": 1
+    }
+  }
+]
